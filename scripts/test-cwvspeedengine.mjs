@@ -19,7 +19,8 @@ describe('cwvSpeedEngine constants & escapeAttr', () => {
     assert.equal(CWV_VERSION, '2.9.0');
     assert.equal(typeof DEFAULT_SAMPLE_HTML, 'string');
     assert.match(DEFAULT_SAMPLE_HTML, /<!DOCTYPE html>/i);
-    assert.ok(DEFAULT_SAMPLE_HTML.includes('fonts.googleapis.com'));
+    const sampleHosts = [...DEFAULT_SAMPLE_HTML.matchAll(/https:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]);
+    assert.ok(sampleHosts.some((h) => h === 'fonts.googleapis.com'));
     assert.match(DEFAULT_SAMPLE_HTML, /\/checkout/);
     assert.match(DEFAULT_SAMPLE_HTML, /\/logout/);
   });
