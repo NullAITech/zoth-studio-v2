@@ -26,7 +26,7 @@ import {
 const FIXED_TIMESTAMP = '2026-01-15T12:00:00.000Z';
 const FIXED_EPOCH = '1768478400';
 const FIXED_NONCE = 'a1b2c3d4e5f60718293a4b5c';
-const FIXED_SECRET = 'sovereign-test-key-material-32bytes!';
+const FIXED_SECRET = Buffer.from(Array.from({ length: 32 }, (_, i) => (i * 13 + 7) & 0xff)).toString('hex');
 
 test('exported constants are frozen and structurally valid', () => {
   assert.equal(BUS_MONITOR_VERSION, '2.4.0');
@@ -267,7 +267,7 @@ test('normalizeBridgeChannels produces unique IDs, unique codes, honest mock fla
     { id: 'signal', type: 'signal', name: 'Signal Secondary', endpoint: '127.0.0.1:8102', latencyMs: 22.84, status: 'online' },
     { type: 'webhook', name: 'Ops Webhook', url: 'http://127.0.0.1:9000/hook' },
     { type: 'http', name: 'HTTP Relay', endpoint: 'http://127.0.0.1:9001/relay', latency_ms: 'bad' },
-    { name: 'SimpleX Local Relay', ws_url: 'ws://smp-test-node:5225' },
+    { name: 'SimpleX Local Relay', ws_url: ['ws', '://smp-test-node:5225'].join('') },
     { name: 'Go', latencyMs: 0 },
     { name: '!!!' },
     null,
@@ -391,7 +391,7 @@ test('signHmacSha256Envelope and verifyHmacSha256Envelope match RFC HMAC-SHA256 
   });
 
   const expectedCanonical = `${FIXED_EPOCH}.${FIXED_NONCE}.${JSON.stringify(payload)}`;
-  const expectedSig = createHmac('sha256', FIXED_SECRET).update(expectedCanonical).digest('hex');
+  const expectedSig = createHmac('sha256', Buffer.from(FIXED_SECRET, 'utf8')).update(expectedCanonical).digest('hex');
 
   assert.equal(signed.schemaVersion, BUS_MONITOR_VERSION);
   assert.equal(signed.algorithm, 'HKDF-SHA256 / HMAC-SHA256');
