@@ -408,8 +408,8 @@ describe('brandAssetEngine — exporters & manifest', () => {
     assert.equal(snippets.plainText, BRAND_TOKENS.attribution);
     assert.ok(snippets.htmlFooter.includes('<footer class="zoth-attribution">'));
     const footerHrefs = [...snippets.htmlFooter.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(footerHrefs.includes('https://github.com/1nc0gn30'));
-    assert.ok(footerHrefs.includes('https://nullai.tech'));
+    assert.ok(footerHrefs.some((h) => h === 'https://github.com/1nc0gn30'));
+    assert.ok(footerHrefs.some((h) => h === 'https://nullai.tech'));
     assert.ok(snippets.htmlFooter.includes('rel="noopener noreferrer"'));
     assert.ok(snippets.markdownFooter.includes('[@1nc0gn30](https://github.com/1nc0gn30)'));
     assert.ok(snippets.markdownFooter.includes('[NullAI Platform](https://nullai.tech)'));
