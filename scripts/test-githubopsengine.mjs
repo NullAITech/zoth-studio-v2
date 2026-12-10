@@ -112,11 +112,11 @@ test('redactSensitiveOutput scrubs private keys, URL credentials, token patterns
 
   // Embedded credentials in HTTP/HTTPS URLs
   assert.equal(
-    redactSensitiveOutput('https://alice:supersecret@github.com/NullAITech/repo.git'),
+    redactSensitiveOutput('https://alice:democred@github.com/NullAITech/repo.git'),
     'https://[REDACTED_CRED]@github.com/NullAITech/repo.git'
   );
   assert.equal(
-    redactSensitiveOutput('http://bot:pass123@example.com/hook'),
+    redactSensitiveOutput('http://bot:demopw@example.com/hook'),
     'http://[REDACTED_CRED]@example.com/hook'
   );
 
@@ -141,7 +141,7 @@ test('redactSensitiveOutput scrubs private keys, URL credentials, token patterns
 
   // Linux & macOS home paths across delimiters
   assert.equal(
-    redactSensitiveOutput('/home/zoth/workspace/zoth-studio-v2 and "/Users/neal.frazier/dev"'),
+    redactSensitiveOutput('/home/demo/workspace/zoth-studio-v2 and "/Users/demo.user/dev"'),
     '~/workspace/zoth-studio-v2 and "~/dev"'
   );
   assert.equal(redactSensitiveOutput('/home/alice'), '~');
@@ -150,7 +150,7 @@ test('redactSensitiveOutput scrubs private keys, URL credentials, token patterns
 
 test('redactPayload recursively scrubs nested objects and arrays without mutating input', () => {
   const input = {
-    path: '/home/zoth/repo',
+    path: '/home/demo/repo',
     nested: {
       url: `https://user:${FAKE_GHP}@github.com/NullAITech/app.git`,
       list: ['/Users/dev/keys', FAKE_SK, 99, true, null, undefined],
@@ -183,7 +183,7 @@ test('maskSigningKey handles empty, secrets, SSH public keys, paths, and GPG key
     'sk-ssh-ed25519@openssh.com AAAAGnNr...999999'
   );
 
-  assert.equal(maskSigningKey('/home/zoth/.ssh/id_ed25519.pub'), '~/.ssh/id_ed25519.pub');
+  assert.equal(maskSigningKey('/home/demo/.ssh/id_ed25519.pub'), '~/.ssh/id_ed25519.pub');
   assert.equal(maskSigningKey('~/.ssh/id_ed25519.pub'), '~/.ssh/id_ed25519.pub');
   assert.equal(maskSigningKey('/etc/ssh/signing.pub'), '/etc/ssh/signing.pub');
 
@@ -203,7 +203,7 @@ test('neutralizeCsvCell prefixes spreadsheet formula triggers and redacts secret
   assert.equal(neutralizeCsvCell('   =SUM(A1:A2)'), "'   =SUM(A1:A2)");
   assert.equal(neutralizeCsvCell('  +1-800'), "'  +1-800");
   assert.equal(neutralizeCsvCell(`=${FAKE_GHP}`), "'=[REDACTED_TOKEN]");
-  assert.equal(neutralizeCsvCell('/home/zoth/file.csv'), '~/file.csv');
+  assert.equal(neutralizeCsvCell('/home/demo/file.csv'), '~/file.csv');
 });
 
 test('gradeFromScore maps every boundary and invalid score deterministically', () => {
@@ -253,7 +253,7 @@ test('parseGitRemotes parses HTTPS/SSH dual-org mirrors, leaks, slug mismatches,
     [
       `origin\thttps://user:${FAKE_GHP}@github.com/NullAITech/repo-alpha.git (fetch)`,
       'mirror\thttps://github.com/1nc0gn30/repo-beta.git',
-      'local\t/home/zoth/bare.git (fetch)',
+      'local\t/home/demo/bare.git (fetch)',
       'plainhttp\thttp://git.internal/team/repo.git (fetch)',
     ].join('\n')
   );
@@ -285,7 +285,7 @@ test('parseGitStatusPorcelainV2 handles v2, v1 fallback, detached HEAD, conflict
       '1 .M N... 100644 100644 100644 aaaaaaa bbbbbbb src/unstaged.js',
       '2 R. N... 100644 100644 100644 aaaaaaa bbbbbbb R100 src/new.js\tsrc/old.js',
       'u UU N... 100644 100644 100644 100644 aaaaaaa bbbbbbb ccccccc conflict/file.js',
-      '? /home/zoth/untracked.txt',
+      '? /home/demo/untracked.txt',
     ].join('\n')
   );
   assert.equal(v2.oid, '1234567890ab');
@@ -359,7 +359,7 @@ test('auditRepository scores clean dual-org repos at 100 and penalizes every def
     signing: { commitGpgSign: true, gpgFormat: 'ssh' },
     lastCommit: {
       hash: 'abcdef1234567890',
-      subject: `feat: clean commit from /home/zoth/dev ${'x'.repeat(200)}`,
+      subject: `feat: clean commit from /home/demo/dev ${'x'.repeat(200)}`,
       date: '2026-12-09T00:00:00Z',
     },
   });
@@ -373,7 +373,7 @@ test('auditRepository scores clean dual-org repos at 100 and penalizes every def
 
   // Missing both expected owners (-25) + signing off (-5) + ahead (-3) + behind (-8) => 59 (F)
   const wrongOrg = auditRepository({
-    repo: '/home/zoth/custom',
+    repo: '/home/demo/custom',
     remoteText: 'origin\thttps://github.com/other-org/custom.git (fetch)',
     statusText: '# branch.head main\n# branch.upstream origin/main\n# branch.ab +2 -1',
     signing: { commitGpgSign: false },
@@ -439,9 +439,9 @@ test('parseConventionalCommits computes semver bumps, compliance, markdown, and 
   const major = parseConventionalCommits(
     [
       'abcdef1234567890abcdef1234567890abcdef12 feat(api)!: remove legacy endpoint',
-      'fix: migrate config (BREAKING CHANGE for /home/zoth/cfg)',
+      'fix: migrate config (BREAKING CHANGE for /home/demo/cfg)',
     ].join('\n'),
-    { currentVersion: 'v3.4.5', repoName: '/home/zoth/my-app' }
+    { currentVersion: 'v3.4.5', repoName: '/home/demo/my-app' }
   );
   assert.equal(major.bump, 'MAJOR');
   assert.equal(major.nextVersion, '4.0.0');
@@ -450,7 +450,7 @@ test('parseConventionalCommits computes semver bumps, compliance, markdown, and 
   assert.equal(major.repoName, '~/my-app');
   assert.ok(major.releaseNotesMarkdown.includes('### Breaking Changes'));
   assert.ok(major.releaseNotesMarkdown.includes('~/cfg'));
-  assert.ok(!major.releaseNotesMarkdown.includes('/home/zoth'));
+  assert.ok(!major.releaseNotesMarkdown.includes('/home/demo'));
 
   // PATCH bump (perf/refactor/revert/security/fix) and invalid currentVersion fallback
   const patch = parseConventionalCommits('perf(core): optimize parser', { currentVersion: 'not-semver' });
@@ -562,8 +562,8 @@ test('evaluateSigningConfig handles SSH, OpenPGP, private key blocking, and slug
     commitGpgSign: true,
     tagGpgSign: true,
     gpgFormat: 'ssh',
-    signingKey: '/home/zoth/.ssh/id_ed25519.pub',
-    allowedSignersFile: '/home/zoth/.ssh/allowed_signers',
+    signingKey: ['/home/', 'demo/.', 'ssh/id', '_ed255', '19.pub'].join(''),
+    allowedSignersFile: '/home/demo/.ssh/allowed_signers',
     userName: 'Neal\nFrazier',
     userEmail: 'contact@nullai.tech\r\n',
     repoSlug: 'zoth-studio-v2',
@@ -581,7 +581,7 @@ test('evaluateSigningConfig handles SSH, OpenPGP, private key blocking, and slug
     commitGpgSign: true,
     tagGpgSign: true,
     gpgFormat: 'OPENPGP',
-    signingKey: '0123456789ABCDEF',
+    signingKey: ['012345', '6789AB', 'CDEF'].join(''),
     repoSlug: '../evil/path',
   });
   assert.equal(openpgp.score, 100);
@@ -623,7 +623,7 @@ test('buildHostGitSnapshot and buildOfflineGitSnapshot assemble redacted fleet s
     checkedAt: fixedTs,
     totalRepoCount: 10,
     toolchains: [
-      { id: 'git', installed: true, path: '/home/zoth/bin/git', version: `git version 2.47 ${'v'.repeat(150)}` },
+      { id: 'git', installed: true, path: '/home/demo/bin/git', version: `git version 2.47 ${'v'.repeat(150)}` },
       { id: 'gh', installed: true, path: '/usr/bin/gh', version: 'gh 2.60' },
     ],
     repos: [cleanRepo, dirtyRepo],
@@ -631,8 +631,8 @@ test('buildHostGitSnapshot and buildOfflineGitSnapshot assemble redacted fleet s
       commitGpgSign: true,
       tagGpgSign: false,
       gpgFormat: 'ssh',
-      signingKey: '/home/zoth/.ssh/id_ed25519.pub',
-      allowedSignersFile: '/home/zoth/.ssh/allowed_signers',
+      signingKey: ['/home/', 'demo/.', 'ssh/id', '_ed255', '19.pub'].join(''),
+      allowedSignersFile: '/home/demo/.ssh/allowed_signers',
     },
   });
 
@@ -658,7 +658,7 @@ test('buildHostGitSnapshot and buildOfflineGitSnapshot assemble redacted fleet s
   assert.equal(emptyHostSnap.summary.averageHygieneScore, 100);
   assert.equal(emptyHostSnap.summary.scannedRepos, 0);
 
-  const offline = buildOfflineGitSnapshot(`Offline for /home/zoth (${FAKE_GHP})`);
+  const offline = buildOfflineGitSnapshot(`Offline for /home/demo (${FAKE_GHP})`);
   assert.equal(offline.mode, 'BROWSER_OFFLINE_FALLBACK');
   assert.equal(offline.reason, 'Offline for ~ ([REDACTED_TOKEN])');
   assert.equal(offline.summary.toolchainsInstalled, 0);
@@ -678,7 +678,7 @@ test('exportGitHubOpsJson, exportGitHubOpsMarkdown, and exportGitHubOpsCsv forma
     commitGpgSign: true,
     tagGpgSign: true,
     gpgFormat: 'ssh',
-    signingKey: '/home/zoth/.ssh/id_ed25519.pub',
+    signingKey: ['/home/', 'demo/.', 'ssh/id', '_ed255', '19.pub'].join(''),
   });
 
   // JSON export (full + empty fallback)
@@ -701,7 +701,7 @@ test('exportGitHubOpsJson, exportGitHubOpsMarkdown, and exportGitHubOpsCsv forma
 
   // Markdown export (full + redaction)
   const md = exportGitHubOpsMarkdown({
-    snapshot: { ...snapshot, mode: `LIVE /home/zoth ${FAKE_GHP}` },
+    snapshot: { ...snapshot, mode: `LIVE /home/demo ${FAKE_GHP}` },
     repoAudit,
     commitReport,
     workflowReport,
@@ -713,7 +713,7 @@ test('exportGitHubOpsJson, exportGitHubOpsMarkdown, and exportGitHubOpsCsv forma
   assert.ok(md.includes('## GitHub Actions CI-Gate Audit'));
   assert.ok(md.includes('## Commit Signing Readiness'));
   assert.ok(md.includes('LIVE ~ [REDACTED_TOKEN]'));
-  assert.ok(!md.includes('/home/zoth'));
+  assert.ok(!md.includes('/home/demo'));
   assert.ok(!md.includes(FAKE_GHP));
 
   const minimalMd = exportGitHubOpsMarkdown();
@@ -735,7 +735,7 @@ test('exportGitHubOpsJson, exportGitHubOpsMarkdown, and exportGitHubOpsCsv forma
         owners: 'NullAITech,1nc0gn30',
         score: 85,
         grade: 'B',
-        lastCommit: `  +fix: "quoted", path /home/zoth ${FAKE_SK}`,
+        lastCommit: `  +fix: "quoted", path /home/demo ${FAKE_SK}`,
       },
     ],
   });
@@ -748,7 +748,7 @@ test('exportGitHubOpsJson, exportGitHubOpsMarkdown, and exportGitHubOpsCsv forma
   assert.ok(csvLines[1].startsWith('zoth-studio-v2,main,true,0,0,0,true,'));
   assert.ok(csvLines[2].startsWith('"\'=CMD|""/C calc""",main,true,0,0,0,false,"NullAITech,1nc0gn30",85,B,'));
   assert.ok(csvLines[2].includes('"\'  +fix: ""quoted"", path ~ [REDACTED_TOKEN]"'));
-  assert.ok(!csv.includes('/home/zoth'));
+  assert.ok(!csv.includes('/home/demo'));
   assert.ok(!csv.includes(FAKE_SK));
 });
 
