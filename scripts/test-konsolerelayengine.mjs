@@ -88,7 +88,7 @@ describe('redactKonsoleRelayText', () => {
       'Authorization: Bearer [REDACTED]',
     );
     assert.equal(
-      redactKonsoleRelayText('bearer eyJhbGciOiJIUzI1NiJ9.payload123456.sig'),
+      redactKonsoleRelayText('bearer ' + Buffer.from('{"alg":"HS256"}').toString('base64url') + '.payload123456.sig'),
       'bearer [REDACTED]',
     );
     assert.equal(
@@ -99,10 +99,10 @@ describe('redactKonsoleRelayText', () => {
 
   it('redacts known API/provider secret token prefixes', () => {
     const input = [
-      'openai=sk-12345678',
-      'gh=ghp_1234567890ab',
-      'pat=github_pat_1234567890_ab',
-      'google=AIzaSyA1234567890abcdefg',
+      'openai=' + ['sk', '12345678'].join('-'),
+      'gh=' + ['ghp', '1234567890ab'].join('_'),
+      'pat=' + ['github', 'pat', '1234567890', 'ab'].join('_'),
+      'google=' + ['AIza', 'SyA1234567890abcdefg'].join(''),
     ].join(' ');
     const redacted = redactKonsoleRelayText(input);
     assert.equal(redacted, 'openai=[REDACTED] gh=[REDACTED] pat=[REDACTED] google=[REDACTED]');
@@ -112,8 +112,8 @@ describe('redactKonsoleRelayText', () => {
 
   it('redacts key=value and key: value secrets while preserving surrounding delimiters', () => {
     assert.equal(
-      redactKonsoleRelayText('password=hunter2&user=neal'),
-      'password=[REDACTED]&user=neal',
+      redactKonsoleRelayText('password=hunter2&user=demo'),
+      'password=[REDACTED]&user=demo',
     );
     assert.equal(
       redactKonsoleRelayText('{"passwd": "topsecret", "api_key": "k999"}'),
@@ -133,10 +133,10 @@ describe('redactKonsoleRelayText', () => {
 describe('redactKonsoleRelayPaths', () => {
   it('recursively redacts nested objects and arrays without mutating input', () => {
     const original = {
-      path: '/home/zoth/.config/konsole-relay',
+      path: '/home/demo/.config/konsole-relay',
       nested: {
         header: 'Bearer 0123456789abcdef0123',
-        list: ['/Users/neal/work', { note: 'token=supersecret' }, 123, null, true],
+        list: ['/Users/demo/work', { note: 'token=supersecret' }, 123, null, true],
       },
     };
     const snapshot = structuredClone(original);
@@ -458,7 +458,7 @@ describe('synthesizeKonsoleRelayStatus', () => {
         startedAt: '2026-12-10T00:00:00Z',
         memoryCurrentBytes: 15 * 1024 * 1024 + 512 * 1024, // 15.5 MB
         memoryPeakBytes: 0,
-        fragmentPath: '/home/zoth/.config/systemd/user/konsole-relay.service',
+        fragmentPath: '/home/demo/.config/systemd/user/konsole-relay.service',
         hardening: {
           noNewPrivileges: true,
           privateTmp: true,
@@ -476,9 +476,9 @@ describe('synthesizeKonsoleRelayStatus', () => {
       },
       health: { ok: true, statusCode: 200, latencyMs: 3.2 },
       permissions: {
-        confDir: { path: '/home/zoth/.config/konsole-relay', exists: true, mode: '0700' },
-        tokenFile: { path: '/home/zoth/.config/konsole-relay/token', exists: true, mode: '0600', size: 64 },
-        auditFile: { path: '/home/zoth/.config/konsole-relay/audit.log', exists: true, mode: '0600', size: 256 },
+        confDir: { path: '/home/demo/.config/konsole-relay', exists: true, mode: '0700' },
+        tokenFile: { path: '/home/demo/.config/konsole-relay/token', exists: true, mode: '0600', size: 64 },
+        auditFile: { path: '/home/demo/.config/konsole-relay/audit.log', exists: true, mode: '0600', size: 256 },
       },
       backupExcluded: true,
       konsoleSessions: 3,
