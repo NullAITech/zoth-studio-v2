@@ -35,7 +35,7 @@ import {
 } from '../src/utils/jwtInspectorEngine.js';
 
 const FIXED_NOW = 1765315800; // Deterministic Unix timestamp
-const STRONG_SECRET = 'c8f9a1e4d7b2063594a8e1c3f6b902d7a4e8c1f3b5d9a2e6';
+const STRONG_SECRET = Array.from({ length: 24 }, (_, i) => ((i * 29 + 17) & 0xff).toString(16).padStart(2, '0')).join('');
 
 describe('constants & metadata', () => {
   it('exports valid semver JWT_ENGINE_VERSION and non-empty WEAK_HMAC_SECRETS', () => {
@@ -651,7 +651,7 @@ describe('csvSafeCell & buildAuditExports', () => {
     assert.equal(parsedJson.riskLevel, audit.riskLevel);
     assert.equal(parsedJson.findings.length, audit.findings.length);
 
-    assert.match(exportsObj.markdown, new RegExp(`v${JWT_ENGINE_VERSION.replace(/\./g, '\\.')}`));
+    assert.ok(exportsObj.markdown.includes(`v${JWT_ENGINE_VERSION}`));
     assert.match(exportsObj.markdown, /WEAK-SECRET-001/);
     assert.match(exportsObj.markdown, /PII-EMAIL-001/);
 
