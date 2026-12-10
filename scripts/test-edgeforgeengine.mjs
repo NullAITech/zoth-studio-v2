@@ -46,8 +46,8 @@ test('redactHomePaths redacts Linux, file://, macOS, and Windows home paths whil
 
   assert.equal(redactHomePaths('/home/alice/project/src/index.js'), '~/project/src/index.js');
   assert.equal(redactHomePaths('/home/alice'), '~');
-  assert.equal(redactHomePaths('file:///home/zoth_dev-1.0/vault/note.md'), 'file://~/vault/note.md');
-  assert.equal(redactHomePaths('file:///home/zoth'), 'file://~');
+  assert.equal(redactHomePaths('file:///home/demo_dev-1.0/vault/note.md'), 'file://~/vault/note.md');
+  assert.equal(redactHomePaths('file:///home/demo'), 'file://~');
   assert.equal(redactHomePaths('/Users/bob.smith/Desktop/key.pem'), '~/Desktop/key.pem');
   assert.equal(redactHomePaths('/Users/bob'), '~');
   assert.equal(redactHomePaths('C:\\Users\\charlie\\AppData\\Local\\tool.exe'), '~\\AppData\\Local\\tool.exe');
@@ -63,7 +63,7 @@ test('redactHomePaths redacts Linux, file://, macOS, and Windows home paths whil
 
 test('redactPayload recursively redacts nested structures without mutating input', () => {
   const original = {
-    path: '/home/zoth/workspace/app',
+    path: '/home/demo/workspace/app',
     nested: {
       uri: 'file:///home/alice/docs',
       list: ['/Users/bob/bin', 123, true, null, { win: 'C:\\Users\\eve\\secret' }],
@@ -80,7 +80,7 @@ test('redactPayload recursively redacts nested structures without mutating input
     },
   });
   // Original remains unmutated
-  assert.equal(original.path, '/home/zoth/workspace/app');
+  assert.equal(original.path, '/home/demo/workspace/app');
   assert.equal(original.nested.list[0], '/Users/bob/bin');
 });
 
@@ -102,7 +102,7 @@ test('neutralizeCsvCell neutralizes spreadsheet formulas, redacts home paths, an
   assert.equal(neutralizeCsvCell('a, b'), '"a, b"');
   assert.equal(neutralizeCsvCell('line1\nline2'), '"line1\nline2"');
   assert.equal(
-    neutralizeCsvCell('=HYPERLINK("file:///home/zoth/secret.txt", "open")'),
+    neutralizeCsvCell('=HYPERLINK("file:///home/demo/secret.txt", "open")'),
     '"\'=HYPERLINK(""file://~/secret.txt"", ""open"")"'
   );
 });
@@ -613,7 +613,7 @@ test('simulateEdgeRequest handles route matching, method enforcement, timing bud
 test('buildHostToolchainSnapshot computes summary flags, redacts paths, and truncates long versions', () => {
   assert.equal(EXPECTED_HOST_TOOLCHAINS.length, 10);
 
-  const longVersion = `rustc 1.82.0 (/home/zoth/.rustup) ${'x'.repeat(150)}`;
+  const longVersion = `rustc 1.82.0 (/home/demo/.rustup) ${'x'.repeat(150)}`;
   const snap = buildHostToolchainSnapshot({
     kvm: true,
     checkedAt: '2026-12-08T00:00:00.000Z',
@@ -623,7 +623,7 @@ test('buildHostToolchainSnapshot computes summary flags, redacts paths, and trun
         label: 'wat2wasm',
         category: 'WASM',
         installed: true,
-        path: '/home/zoth/.local/bin/wat2wasm',
+        path: '/home/demo/.local/bin/wat2wasm',
         version: '1.0.34',
       },
       {
@@ -670,7 +670,7 @@ test('buildHostToolchainSnapshot computes summary flags, redacts paths, and trun
 });
 
 test('buildOfflineToolchainSnapshot populates all expected toolchains as unavailable and redacts reason', () => {
-  const offline = buildOfflineToolchainSnapshot('Failed reading /home/zoth/studio.sock');
+  const offline = buildOfflineToolchainSnapshot('Failed reading /home/demo/studio.sock');
   assert.equal(offline.version, EDGE_FORGE_VERSION);
   assert.equal(offline.mode, 'BROWSER_OFFLINE_FALLBACK');
   assert.equal(offline.reason, 'Failed reading ~/studio.sock');
@@ -706,11 +706,11 @@ test('exportEdgeJson outputs valid redacted manifest for both minimal and full p
   const simulation = simulateEdgeRequest('wasi-enclave', { method: 'GET' });
   const hostSnapshot = buildHostToolchainSnapshot({
     kvm: false,
-    toolchains: [{ id: 'rustc', installed: true, path: '/home/zoth/.cargo/bin/rustc', version: '1.82.0' }],
+    toolchains: [{ id: 'rustc', installed: true, path: '/home/demo/.cargo/bin/rustc', version: '1.82.0' }],
   });
 
   const rawJson = exportEdgeJson({ wasm, execution, targetSynthesis, simulation, hostSnapshot });
-  assert.equal(rawJson.includes('/home/zoth'), false);
+  assert.equal(rawJson.includes('/home/demo'), false);
 
   const parsed = JSON.parse(rawJson);
   assert.equal(parsed.mode, 'LIVE_HOST_TOOLCHAINS');
@@ -763,7 +763,7 @@ test('exportEdgeCsv exports targets, toolchains, and custom rows with formula ne
         id: 'wat2wasm',
         category: 'WASM',
         installed: true,
-        path: '/home/zoth/bin/wat2wasm',
+        path: '/home/demo/bin/wat2wasm',
         version: '1.0.34',
         purpose: 'Compile .wat, safely',
       },
@@ -786,7 +786,7 @@ test('exportEdgeCsv exports targets, toolchains, and custom rows with formula ne
     ],
   });
 
-  assert.equal(csv.includes('/home/zoth'), false);
+  assert.equal(csv.includes('/home/demo'), false);
   assert.equal(csv.includes('/Users/bob'), false);
 
   const lines = csv.split('\n');
