@@ -597,7 +597,7 @@ test('compileAxBundle produces deterministic 100/A+ contracts and honors custom 
 
   // Trailing slashes stripped
   assert.match(custom.files['llms.txt'], /Canonical URL: https:\/\/custom\.example\.org\n/);
-  assert.doesNotMatch(custom.files['llms.txt'], /custom\.example\.org\/\//);
+  assert.equal(custom.files['llms.txt'].includes('custom.example.org//'), false);
   // Solana wallet included & non-open-access policy reflected
   assert.match(custom.files['llms.txt'], /Solana Tip Address: `SolanaWalletAddr123`/);
   assert.match(custom.files['llms.txt'], /Documented licensing terms on canonical domain\./);
