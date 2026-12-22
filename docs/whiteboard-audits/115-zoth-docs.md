@@ -1,6 +1,6 @@
 # #115 zoth-docs — 9.6/10 PASS (Node removed from renderer + CSP + responsive)
 
-- slug: `zoth-docs` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-docs`
+- slug: `zoth-docs` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-docs`
   (synced live to `/opt/zoth-docs/`; `tests/` stays repo-only)
 - version: `1.0.0` → `1.1.0` · shape: Electron offline docs codex (static page,
   zero IPC, zero network), on-demand — no standing port, no daemon.

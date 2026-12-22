@@ -1,6 +1,6 @@
 # #136 `zoth-npm` — Zoth CLI + Sovereign TUI Harness (`npm`)
 
-- **Roster:** `#136` · Ecosystem Repo · `npm` · repo `~/NullAITech/zoth-npm`
+- **Roster:** `#136` · Ecosystem Repo · `npm` · repo `/opt/zoth-npm`
   (**no git repo / no remote** — plain directory; working tree only)
 - **Surface audited:** `bin/zoth.js` (85-line zero-dep CLI: status/list/
   pull/studio), `bin/zoth-npm-tui` (Braille TUI + benchmark + `--json`),

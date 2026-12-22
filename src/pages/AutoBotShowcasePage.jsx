@@ -507,7 +507,7 @@ export default function AutoBotShowcasePage() {
         'zoth-autobot scan --table && zoth-autobot calibration',
         '',
         '# Route a task, audit Bot Fleet Studio & inspect OpenAPI 3.1 (56 routes)',
-        'zoth-autobot route "Harden JWT verifier in ~/NullAITech/zoth-studio-v2"',
+        'zoth-autobot route "Harden JWT verifier in /opt/zoth-studio-v2"',
         'zoth-autobot studio --list && curl -s http://127.0.0.1:8192/api/openapi.json | head',
         '',
         '# Launch loopback workstation (:8192) or attach 18 Annotated MCP Tools',

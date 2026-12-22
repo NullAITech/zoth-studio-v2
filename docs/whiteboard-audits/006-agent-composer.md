@@ -8,7 +8,7 @@
 | **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Repo source files untouched (`git status` clean except audit docs). |
 | **Audit Start (EST / UTC)** | `2026-11-25 23:08:18 EST` / `2026-11-26 04:08:18 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-25 23:12:44 EST` / `2026-11-26 04:12:44 UTC` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `9bbb61b`, Studio Workstation — no standalone repo; `origin=https://github.com/NullAITech/zoth-studio-v2.git`, `personal=https://github.com/1nc0gn30/zoth-studio-v2.git`) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `9bbb61b`, Studio Workstation — no standalone repo; `origin=https://github.com/NullAITech/zoth-studio-v2.git`, `personal=https://github.com/1nc0gn30/zoth-studio-v2.git`) |
 | **Live Server Inspected** | `http://127.0.0.1:3000` (`server/serve.mjs`, PID `1573`, untouched) |
 | **Live Loopback Services Observed** | `:3000` Studio (`200`), `:8094` Neuro-Memory (`200`), `:8102` Sovereign Agent Bridge (`200`), `:8136` Azoth Local Agent (`200`), `:8768` Signal Bridge (`200`), `:8787` Vault (`200`), `:11434` Ollama (`200`), `:18000` AGY-Hermes (`200`) |
 | **Observed Versions (Drift)** | `2.2.0` (`package.json`, navbar `v2.2`) vs synthetic `v3.3.0` badge rendered on `/tools/agent-composer` (`RealToolWorkspacePage.jsx:335`) |
@@ -43,7 +43,7 @@
 | `GET /api/composer/status`, `/api/workflows`, `/api/providers`, `/api/ollama`, `/api/hermes` | All return **`HTTP 200 OK` with SPA `index.html`** (`serve.mjs:48-50` only routes `/api/studio/*` and `/api/swarm/*` to `studioMiddleware`, and non-dotted paths fall through to `index.html`). |
 | `GET /api/studio/composer`, `/api/studio/workflows` | **`HTTP 404`** `{"error":"Unknown studio API route."}` (`studio-api.mjs:1049`). |
 | `GET /api/studio/status` | `HTTP 200 OK` JSON: `memory (:8094) up:true`, `bridge (:8102) up:true`, `vault (:8787) up:true`, `ollama (:11434) up:true`. |
-| `GET /api/studio/agent/triad` | **`HTTP 500`** `{"error":"Command failed: '~/NullAITech/bin/zoth-agent-conductor' agents --json\n"}` (actual response leaked the literal home-directory path; binary lives at `/usr/local/bin/zoth-agent-conductor`, not `~/NullAITech/bin/`). |
+| `GET /api/studio/agent/triad` | **`HTTP 500`** `{"error":"Command failed: '/opt/bin/zoth-agent-conductor' agents --json\n"}` (actual response leaked the literal home-directory path; binary lives at `/usr/local/bin/zoth-agent-conductor`, not `/opt/bin/`). |
 | `POST /api/studio/agent/dispatch` (`Origin: https://evil.example`) | **`HTTP 403 Forbidden`** `{"error":"Cross-origin request blocked."}` ✅ (`studio-api.mjs:445-448`). |
 | Live local daemons (direct `curl` on `127.0.0.1`) | `:8094/health` → `200` (`neuro-memory-daemon`); `:11434/api/tags` → `200` (Ollama, e.g. `hermes3-64k:latest`); `:18000/health` → `200` (`models_count: 6`); `:8768/health` → `200` (`zoth-signal-bridge`); `:8136/health` (`Origin: http://127.0.0.1:3000`) → `200` (`azoth-local-agent`, `ACAO: http://127.0.0.1:3000`, `Vary: Origin`). |
 
@@ -72,7 +72,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-006/cdp_probe.mjs`, res
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` (exit `0`):
+Command: `cd /opt/zoth-studio-v2 && npm test` (exit `0`):
 - `registry-check.py`, `test-arsenal.mjs`, `test-ground-truth.mjs`, and `test-serve.mjs` + `test-routes.mjs` all passed (`37/37` routes hydrated, `0` console errors).
 - **Coverage gap:** `test-routes.mjs` checks `/workstations/cockpit` and `/workstations/mission-control`, **not `/workstations/agent-composer` or `/tools/agent-composer`**. Zero unit tests exist for DAG topological sort, cycle detection, node CRUD, or workflow import/export.
 
@@ -176,7 +176,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` (exit `0`):
 | :--- | :--- |
 | **Remediation Start (EST / UTC)** | `2026-11-25 23:16:47 EST` / `2026-11-26 04:16:47 UTC` |
 | **Remediation Completion (EST / UTC)** | `2026-11-25 23:36:46 EST` / `2026-11-26 04:36:46 UTC` |
-| **Live Server Reloaded** | `zoth-studio.service` (`active`, serving `~/NullAITech/zoth-studio-v2/server/serve.mjs --port 3000`, synced `dist/` + `server/` to `/opt/zoth-studio/`) |
+| **Live Server Reloaded** | `zoth-studio.service` (`active`, serving `/opt/zoth-studio-v2/server/serve.mjs --port 3000`, synced `dist/` + `server/` to `/opt/zoth-studio/`) |
 | **Automated Test Gate (`npm test`)** | **100% PASS** — `registry-check.py` (85 tools, 43 workstations, 0 collisions), `test-dag-engine.mjs` (`8/8`), `test-arsenal.mjs` (`85/85`), `test-ground-truth.mjs` (`12/12`), `test-serve.mjs` (all API/CSRF/404 checks + `test-routes.mjs` **`39/39`** routes hydrated, **`0`** console errors) |
 | **Secrets Scan (`bash tools/scan-secrets.sh`)** | **`0 leaks`** (Gitleaks clean; zero literal home paths) |
 | **Final v2 Verdict** | **`PASS`** — **`9.52 / 10`** (`+5.82` over v1 baseline `3.70 / 10`) |

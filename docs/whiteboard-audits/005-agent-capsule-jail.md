@@ -8,8 +8,8 @@
 | **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Target repo source untouched (`git status` clean at completion). |
 | **Audit Start (EST / UTC)** | `2026-11-25 22:31:44 EST` / `2026-11-26 03:31:44 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-25 22:39:31 EST` / `2026-11-26 03:39:31 UTC` |
-| **Repo & Git State** | `~/NullAITech/agent-capsule-jail` (`main` @ `237b57b`, clean; `origin=https://github.com/1nc0gn30/agent-capsule-jail.git`; **no `NullAITech` remote**) |
-| **Sibling Repos Inspected** | `~/NullAITech/zoth-studio-v2` (`main` @ `6a0a754`), `~/NullAITech/zoth-os` (`main` @ `3411040b`) |
+| **Repo & Git State** | `/opt/agent-capsule-jail` (`main` @ `237b57b`, clean; `origin=https://github.com/1nc0gn30/agent-capsule-jail.git`; **no `NullAITech` remote**) |
+| **Sibling Repos Inspected** | `/opt/zoth-studio-v2` (`main` @ `6a0a754`), `/opt/zoth-os` (`main` @ `3411040b`) |
 | **Observed Versions (3-way drift)** | `2.5.0` (`package.json`, `cli.py:192,249`, `toolsData.js:752`, `/usr/local/bin/agent-capsule-jail`) vs `0.1.0` (`pyproject.toml:7`, `server.py:82` `server_version`, `server.py:128` `/health` body) vs `v2.5 SOVEREIGN` (UI badge) |
 | **Temporary Daemon** | `python3 -u server.py --port 8105`, `PID 429564`, bound `127.0.0.1:8105` only, startup `0.14 s` to first `/health 200`, `RSS 23.5 MB` idle → `28.1 MB` after 24 capsules. Terminated with `SIGTERM` at completion; `ss` shows no `:8105` listener, `curl` → `000`. |
 | **Sandbox Runtime** | `bubblewrap 0.12.0` (`/usr/bin/bwrap`), `prlimit` present → `/health` reports `"sandbox": "bwrap"` |
@@ -278,7 +278,7 @@ No `Vary: Origin` on any response. `OPTIONS` never returns `403`. Every response
    - `OPTIONS /api/exec` with `Origin: http://127.0.0.1:8105.example.invalid` → **`403`**; `Origin: https://example.invalid` → **`403`**; `GET /api/stats` with foreign `Host: evil.example.invalid` → **`403`**.
    - Input validation & traversal hardening: `GET /api/capsules?limit=abc` → **`400`**, `POST /api/exec` body `[1]` → **`400`**, `GET /../server.py` (`--path-as-is`) → **`404`** (`Path.is_relative_to()`).
    - Policy gates: `POST /api/exec` with `allow_network: true` → **`403`** unless operator sets `CAPSULE_ALLOW_NETWORK=1`; `SENSITIVE_PATTERNS` enforced even on `allowed_env`; per-capsule `systemd-run --user --scope -p TasksMax=<max_procs+2> -p MemoryMax=` caps forked children strictly (`test_max_procs_enforced_per_capsule` passes with `forked <= 16`).
-   - Unified `v2.6.0` CLI wrapper & live `agent-capsule-jail-tui` (`--once` / `--json`, zero `math.sin()` / `-14.0 LUFS` boilerplate) verified bit-identical (`sha256sum`) across `/usr/local/bin`, `~/.local/bin`, and `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/` (with consistent symlinks for `agent-capsule` & `zoth-capsule-jail`).
+   - Unified `v2.6.0` CLI wrapper & live `agent-capsule-jail-tui` (`--once` / `--json`, zero `math.sin()` / `-14.0 LUFS` boilerplate) verified bit-identical (`sha256sum`) across `/usr/local/bin`, `~/.local/bin`, and `/opt/zoth-os/config/includes.chroot/usr/local/bin/` (with consistent symlinks for `agent-capsule` & `zoth-capsule-jail`).
    - Real zero-dependency stdio MCP server (`src/agent_capsule_jail/mcp_server.py`, `agent-capsule-jail mcp`) verified via JSON-RPC `initialize` + `tools/list` + `tools/call` → `['capsule_jail_exec', 'capsule_jail_status']`.
    - Hardened `agent-capsule-jail.service` (`NoNewPrivileges=yes`, `ProtectSystem=strict`, `PrivateTmp=yes`, `KillMode=control-group`), synced chroot `/opt/agent-capsule-jail`, deleted 72 unused `gpu-*` assets (~45 MB), fake `public/api/*`, `capsule_jail.log`, `public/og-banner.jpg`, and `serve:public`.
 2. **L2 & L3 Execution Integrity, Per-Run rusage & Tests (`5.4 → 9.5`, `5.8 → 9.6 / 10`)**:

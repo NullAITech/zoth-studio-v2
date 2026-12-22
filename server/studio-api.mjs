@@ -151,7 +151,17 @@ import {
 
 const STUDIO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME_DIR = process.env.ZOTH_HOME || os.homedir();
-const NULLAITECH_ROOT = process.env.NULLAITECH_ROOT || path.join(HOME_DIR, 'NullAITech');
+
+function productRoot() {
+  const explicit = (process.env.NULLAITECH_ROOT || '').trim();
+  if (explicit) return explicit;
+  const dev = (process.env.ZOTH_SRC_ROOT || process.env.ZOTH_DEV_ROOT || '/mnt/zoth-dev').trim() || '/mnt/zoth-dev';
+  if (fs.existsSync(path.join(dev, 'zoth-studio-v2')) || fs.existsSync(path.join(dev, 'zoth-os'))) return dev;
+  if (fs.existsSync('/opt/zoth-studio-v2') || fs.existsSync('/opt/zoth-os')) return '/opt';
+  return '/opt/zoth';
+}
+
+const NULLAITECH_ROOT = productRoot();
 const LOCAL_BIN = process.env.ZOTH_LOCAL_BIN || path.join(HOME_DIR, '.local', 'bin');
 const GROK_BIN_DIR = process.env.ZOTH_GROK_BIN_DIR || path.join(HOME_DIR, '.grok', 'bin');
 const AGY_BIN_DIR = path.join(HOME_DIR, '.gemini', 'antigravity-cli', 'bin');
@@ -1435,13 +1445,15 @@ async function readKonsoleRelayStatus({ bypassCache = false } = {}) {
 }
 
 export async function probeStatus() {
-  const [memoryPrimary, memorySec, bridgePrimary, bridgeSec, swarmPrimary, swarmSec, ollama, agyHermesHealth, agyHermesModels, vault, egress, mock, firewall, flight, capsule, policy, civ, webgen, chronicleVault, chronicleSyncTimer, hermesGateway, hermesWebchat, konsoleRelay] = await Promise.all([
+  const [memoryPrimary, memorySec, bridgePrimary, bridgeSec, swarmCatalog, swarmLegacy, swarmBundled, azothProbe, ollama, agyHermesHealth, agyHermesModels, vault, egress, mock, firewall, flight, capsule, policy, civ, webgen, chronicleVault, chronicleSyncTimer, hermesGateway, hermesWebchat, konsoleRelay] = await Promise.all([
     requestJson(8094, '/health'),
     requestJson(8788, '/health'),
     requestJson(8102, '/api/health'),
     requestJson(8789, '/api/health'),
+    requestJson(8141, '/status'),
     requestJson(8989, '/status'),
     requestJson(8790, '/status'),
+    requestJson(8136, '/health'),
     requestJson(11434, '/api/tags'),
     requestJson(18000, '/health', { timeout: 1100 }),
     requestJson(18000, '/v1/models', { timeout: 1100 }),
@@ -1471,8 +1483,8 @@ export async function probeStatus() {
   const bridgeUp = bridgePrimary.up || bridgeSec.up;
   const bridgePort = bridgePrimary.up ? 8102 : (bridgeSec.up ? 8789 : 8102);
 
-  const swarmUp = swarmPrimary.up || swarmSec.up;
-  const swarmPort = swarmPrimary.up ? 8989 : (swarmSec.up ? 8790 : 8989);
+  const swarmUp = swarmCatalog.up || swarmLegacy.up || swarmBundled.up;
+  const swarmPort = swarmCatalog.up ? 8141 : (swarmLegacy.up ? 8989 : (swarmBundled.up ? 8790 : 8141));
 
   return {
     checkedAt: new Date().toISOString(),
@@ -1482,7 +1494,7 @@ export async function probeStatus() {
         name: 'Swarm multiplexer',
         port: swarmPort,
         up: swarmUp,
-        detail: swarmPrimary.json || swarmSec.json,
+        detail: swarmCatalog.json || swarmLegacy.json || swarmBundled.json,
       },
       memory: {
         name: 'Neuro memory daemon',
@@ -1540,9 +1552,9 @@ export async function probeStatus() {
       },
       azoth: {
         name: 'Azoth local agent',
-        port: 8790,
-        up: swarmSec.up,
-        detail: swarmSec.json,
+        port: 8136,
+        up: azothProbe.up,
+        detail: azothProbe.json,
       },
       ollama: {
         name: 'Ollama',
@@ -2577,10 +2589,10 @@ function inspectLocalGitRepo(repoSlug, { gitBin, safeEnv, signing, includeDetail
   const resolvedRoot = path.resolve(NULLAITECH_ROOT);
   const resolvedRepo = path.resolve(resolvedRoot, repoSlug);
   if (!resolvedRepo.startsWith(resolvedRoot + path.sep)) {
-    return { errorStatus: 403, error: 'Path traversal outside ~/NullAITech/ blocked.' };
+    return { errorStatus: 403, error: 'Path traversal outside /opt/ blocked.' };
   }
   if (!fs.existsSync(path.join(resolvedRepo, '.git'))) {
-    return { errorStatus: 404, error: `Repository "${repoSlug}" not found under ~/NullAITech/.` };
+    return { errorStatus: 404, error: `Repository "${repoSlug}" not found under /opt/.` };
   }
   const bin = gitBin || resolveBinaryOnPath('git');
   if (!bin) {
@@ -3599,15 +3611,20 @@ export function studioMiddleware() {
 
       if (req.method === 'GET' && (url.pathname === '/api/studio/swarm/status' || url.pathname === '/api/swarm/status')) {
         const t0 = Date.now();
-        const swarmRes = await requestJson(8989, '/status', { timeout: 800 });
-        if (swarmRes.up) {
-          send(res, 200, { up: true, port: 8989, latency: Date.now() - t0, ...swarmRes.json });
+        const catalog = await requestJson(8141, '/status', { timeout: 800 });
+        if (catalog.up) {
+          send(res, 200, { up: true, port: 8141, latency: Date.now() - t0, ...catalog.json });
         } else {
-          const azothRes = await requestJson(8790, '/status', { timeout: 800 });
-          if (azothRes.up) {
-            send(res, 200, { up: true, port: 8790, latency: Date.now() - t0, ...azothRes.json });
+          const legacy = await requestJson(8989, '/status', { timeout: 800 });
+          if (legacy.up) {
+            send(res, 200, { up: true, port: 8989, latency: Date.now() - t0, ...legacy.json });
           } else {
-            send(res, 200, { up: false, port: 8989, message: 'Daemon offline. Run zoth-swarm or python3 swarm_daemon.py on port 8989.' });
+            const bundled = await requestJson(8790, '/status', { timeout: 800 });
+            if (bundled.up) {
+              send(res, 200, { up: true, port: 8790, latency: Date.now() - t0, ...bundled.json });
+            } else {
+              send(res, 200, { up: false, port: 8141, message: 'Catalog multiplexer offline on 127.0.0.1:8141. Start it with python3 server.py --port 8141 in the zoth-swarm-multiplexer checkout.' });
+            }
           }
         }
         return;

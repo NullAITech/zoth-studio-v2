@@ -26,7 +26,7 @@ GRAY = '\033[90m'
 
 STATE_DIR = os.path.expanduser('~/.zoth')
 PID_FILE = os.path.join(STATE_DIR, 'fleet-pids.json')
-REGISTRY_PATH = os.path.expanduser('~/NullAITech/zoth-studio-v2/public/api/tools.json')
+REGISTRY_PATH = next((p for p in (os.path.join((os.environ.get('ZOTH_DEV_ROOT') or '/mnt/zoth-dev').strip() or '/mnt/zoth-dev', 'zoth-studio-v2/public/api/tools.json'), '/opt/zoth-studio-v2/public/api/tools.json', '/opt/zoth/zoth-studio-v2/public/api/tools.json') if os.path.exists(p)), '/opt/zoth-studio-v2/public/api/tools.json')
 
 def load_registry():
     if os.path.exists(REGISTRY_PATH):
@@ -218,8 +218,8 @@ def up():
     tools = registry.get('tools', [])
     pids = read_pids()
 
-    base_tools_dir = os.path.expanduser('~/NullAITech')
-    studio_dist_tools = os.path.expanduser('~/NullAITech/zoth-studio-v2/dist/tools')
+    base_tools_dir = next((p for p in ((os.environ.get('ZOTH_DEV_ROOT') or '/mnt/zoth-dev').strip() or '/mnt/zoth-dev', '/opt', '/opt/zoth') if os.path.exists(p)), '/opt/zoth')
+    studio_dist_tools = next((p for p in (os.path.join((os.environ.get('ZOTH_DEV_ROOT') or '/mnt/zoth-dev').strip() or '/mnt/zoth-dev', 'zoth-studio-v2/dist/tools'), '/opt/zoth-studio-v2/dist/tools', '/opt/zoth/zoth-studio-v2/dist/tools') if os.path.exists(p)), '/opt/zoth-studio-v2/dist/tools')
 
     spawned = 0
     for t in tools:

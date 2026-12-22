@@ -1,8 +1,8 @@
-# Netlify Production Deployment & 149-Route AEO Specification
+# Netlify Production Deployment & 184-Route AEO Specification
 
 ## Overview
 
-Zoth Studio v2 combines a modern React 19.3 Single-Page Application (SPA) with a build-time static prerendering engine. This produces a production build optimized for **Netlify Edge** deployment, featuring 149 prerendered static routes, full Answer Engine Optimization (AEO), Agent Experience (AX) discovery endpoints, and strict security headers.
+Zoth Studio v2 combines a modern React 19.3 Single-Page Application (SPA) with a build-time static prerendering engine. This produces a production build optimized for **Netlify Edge** deployment, featuring 184 prerendered static routes, full Answer Engine Optimization (AEO), Agent Experience (AX) discovery endpoints, and strict security headers.
 
 ---
 
@@ -19,21 +19,13 @@ npm run build
 
 Under the hood, `npm run build` triggers a two-stage compilation pipeline:
 1. `vite build`: Compiles the React 19.3 application, bundles ESM chunks, minifies CSS/JS assets, and generates the initial `dist/index.html` shell.
-2. `node scripts/prerender.mjs`: Parses the static route manifest (`src/config/site.js`), generates route-specific `<title>`, `<meta>`, Open Graph, Twitter cards, and Schema.org JSON-LD `@graph` structures, and writes 149 distinct static HTML files into `dist/`.
+2. `node scripts/prerender.mjs`: Parses the static route manifest (`src/config/site.js`), generates route-specific `<title>`, `<meta>`, Open Graph, Twitter cards, and Schema.org JSON-LD `@graph` structures, and writes 184 distinct static HTML files into `dist/`.
 
 ---
 
-## 2. The 149 Prerendered Static Routes
+## 2. The 184 Prerendered Static Routes
 
-The prerendering engine guarantees instant Time-To-First-Byte (TTFB) and crawlability for search engines (Google, Bing) and AI answer engines (ChatGPT, Claude, Perplexity):
-
-| Route Category | Count | Route Patterns |
-| :--- | :--- | :--- |
-| **Core Hub & Pages** | 20 | `/`, `/docs`, `/memory`, `/swarm`, `/bridges`, `/consensus`, `/hexstrike`, `/zoth-os`, `/webgen`, `/adytum`, `/faqs`, `/ax`, `/workstations`, `/tools`, `/arsenal`, `/math-pillars`, `/matrix`, `/gallery`, `/voice`, `/showcase/*` |
-| **Workstations** | 43 | `/workstations/agent-composer`, `/workstations/brand-seals`, `/workstations/cyberpunk-hud`, `/workstations/ide`, etc. |
-| **Micro-Tools & WebMCP** | 80 | `/tools/jwt-inspector-guard`, `/tools/payload-entropy-studio`, `/tools/webmcp-protocol-inspector`, `/tools/zoth-x-connector`, etc. |
-| **Math Pillars** | 6 | `/docs/math/linear`, `/docs/math/calculus`, `/docs/math/probability`, `/docs/math/hessian`, `/docs/math/lyapunov`, `/docs/math/stdp` |
-| **Total** | **149** | Fully prerendered with dedicated semantic HTML fallback shells in `dist/` |
+The prerendering engine writes one static HTML file per route. The current build list is `public/sitemap.xml` and `dist/sitemap.xml`: **184** `<loc>` entries, including the hub pages, 45 workstation routes, 88 tool routes, and the math-pillar docs. That sitemap is the route list.
 
 ---
 

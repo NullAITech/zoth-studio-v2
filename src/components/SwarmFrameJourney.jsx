@@ -246,7 +246,7 @@ export default function SwarmFrameJourney({ onEnterCockpit, onBackToFunnel }) {
                 ml: 1,
               }}
             >
-              Cockpit (:8989)
+              Cockpit (:8141)
             </Button>
           </Stack>
         </Stack>
@@ -406,7 +406,7 @@ export default function SwarmFrameJourney({ onEnterCockpit, onBackToFunnel }) {
                           ✔ 100% Loopback Zero-Egress Boundary
                         </Typography>
                         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                          All communication executes on 127.0.0.1 across ports 8989, 8102, 8094, and 11434. Network egress is blocked at the kernel level via cgroupv2.
+                          All communication executes on 127.0.0.1 across ports 8141, 8102, 8094, and 11434. Network egress is blocked at the kernel level via cgroupv2.
                         </Typography>
                       </Box>
                       <Box>
@@ -613,7 +613,7 @@ export default function SwarmFrameJourney({ onEnterCockpit, onBackToFunnel }) {
               <Grid container spacing={2.5}>
                 {[
                   {
-                    port: ':8989',
+                    port: ':8141',
                     name: 'Swarm Multiplexer Daemon',
                     desc: 'Central task broker and Server-Sent Events (SSE) telemetry multiplexer. Dispatches parallel AST mutation requests to all 21 agents.',
                     protocol: 'HTTP/2 Loopback & SSE',
@@ -748,7 +748,7 @@ export default function SwarmFrameJourney({ onEnterCockpit, onBackToFunnel }) {
                       . If entropy exceeds 7.2 bits/byte, the payload is rejected as an obfuscated shell injection attack.
                     </Typography>
                     <Paper sx={{ p: 2, bgcolor: isDark ? '#000000' : '#F8FAFC', fontFamily: mono, fontSize: '0.78rem', color: 'var(--zs-emerald)' }}>
-                      [SENTINEL :8989] Payload verified: 421 bytes · Shannon Entropy: 4.31 bits/byte (SAFE) · Forwarding to Architects Cadre.
+                      [SENTINEL :8141] Payload verified: 421 bytes · Shannon Entropy: 4.31 bits/byte (SAFE) · Forwarding to Architects Cadre.
                     </Paper>
                   </Box>
                 )}
@@ -932,7 +932,7 @@ export default function SwarmFrameJourney({ onEnterCockpit, onBackToFunnel }) {
                         '&:hover': { bgcolor: '#F5E6AB' },
                       }}
                     >
-                      Enter Live Cockpit (:8989)
+                      Enter Live Cockpit (:8141)
                     </Button>
                   </Card>
                 </Grid>
@@ -958,13 +958,13 @@ export default function SwarmFrameJourney({ onEnterCockpit, onBackToFunnel }) {
                         Start Swarm Daemon Locally
                       </Typography>
                       <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6, mb: 2 }}>
-                        Start the Python multiplexer daemon on port 8989 to stream real-time agent state into the browser with zero cloud overhead.
+                        Start the catalog multiplexer on port 8141 to stream agent state into the browser with zero cloud overhead.
                       </Typography>
                     </Box>
                     <Button
                       variant="outlined"
                       onClick={() => {
-                        navigator.clipboard.writeText('cd zoth-micro-repos/zoth-swarm-multiplexer && python3 swarm_daemon.py');
+                        navigator.clipboard.writeText('cd /opt/zoth-swarm-multiplexer && python3 server.py --port 8141');
                         setCopiedCmd(true);
                         setTimeout(() => setCopiedCmd(false), 2200);
                       }}

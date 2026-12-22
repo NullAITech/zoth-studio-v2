@@ -4,7 +4,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#063` — `nous-hermes-collab` (**Nous Hermes Collab `v1.0.0`**, Node `http` static + `/health` server in `~/NullAITech/nous-hermes-zoth-collab` — standing user unit `nous-hermes-collab.service`, live `pid=1531` on `:8188`) |
+| **Audit Item** | `#063` — `nous-hermes-collab` (**Nous Hermes Collab `v1.0.0`**, Node `http` static + `/health` server in `/opt/nous-hermes-zoth-collab` — standing user unit `nous-hermes-collab.service`, live `pid=1531` on `:8188`) |
 | **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across the repo, an isolated ephemeral server (`:18097`, repo code), and live read-only probes of standing `:8188`. Zero kills, zero restarts, zero config changes to the live service. Zero git pushes executed by this report step (coordinator dual-push). |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 08:29:00 EST` / `2026-11-28T13:29:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `5.40 / 10` (`L1: 4.5`, `L2: 7.0`, `L3: 3.0`, `L4: 5.0`, `L5: 7.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.64 / 10`** (`L1: 9.6`, `L2: 9.7`, `L3: 9.5`, `L4: 9.7`, `L5: 9.7`, **`PASS`**). |

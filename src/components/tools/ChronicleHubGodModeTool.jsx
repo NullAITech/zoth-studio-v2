@@ -1265,7 +1265,7 @@ curl -s http://127.0.0.1:3000/api/studio/chronicle/summary`}
           index="05"
           eyebrow="VERIFIED REPOSITORY CHRONICLE"
           title="Zoth Studio Engineering Horizon (v2.0 → v2.3.0)"
-          subtitle="Grounded in verified repository milestones (85 tools, 45 workstations, Whiteboard Audits #001–#023) with zero fabricated hashes."
+          subtitle="Grounded in verified repository milestones (88 tools, 45 workstations, Whiteboard Audits #001–#023) with zero fabricated hashes."
           accent={gold}
         >
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>

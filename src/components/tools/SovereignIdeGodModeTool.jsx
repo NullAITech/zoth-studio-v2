@@ -1255,10 +1255,10 @@ export default function SovereignIdeGodModeTool() {
             <Grid xs={12} md={6}>
               <Box sx={{ p: 2, borderRadius: 2, bgcolor: tk.card, border: `1px solid ${tk.border}`, height: '100%' }}>
                 <Typography component="h4" sx={{ fontFamily: MONO, fontSize: '0.84rem', fontWeight: 700, color: tk.gold, mb: 1.25 }}>
-                  READ-ONLY LOOPBACK FILE INSPECTOR (~/NullAITech/)
+                  READ-ONLY LOOPBACK FILE INSPECTOR (/opt/)
                 </Typography>
                 <Typography sx={{ fontSize: '0.82rem', color: tk.muted, mb: 1.5 }}>
-                  Strict containment inside <code>~/NullAITech/&lt;repo&gt;</code> with <code>fs.realpathSync</code> symlink verification, 64 KB cap, and mandatory secret-file denylist (<code>.env*</code>, <code>*.pem</code>, <code>*.key</code>, <code>id_rsa*</code>, <code>*.db</code>).
+                  Strict containment inside <code>/opt/&lt;repo&gt;</code> with <code>fs.realpathSync</code> symlink verification, 64 KB cap, and mandatory secret-file denylist (<code>.env*</code>, <code>*.pem</code>, <code>*.key</code>, <code>id_rsa*</code>, <code>*.db</code>).
                 </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
@@ -1267,7 +1267,7 @@ export default function SovereignIdeGodModeTool() {
                       select
                       fullWidth
                       size="small"
-                      label="Local Repository (~/NullAITech/)"
+                      label="Local Repository (/opt/)"
                       value={selectedRepo}
                       onChange={(e) => {
                         const slug = e.target.value;

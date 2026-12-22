@@ -14,7 +14,7 @@ the ZothOS chroot, where the computation yields ``/usr`` / ``~/.local`` -- so
 
 Fix: prepend an idempotent shim (marker ``# zothos-repo-shim``) to the repo's
 canonical launcher.  The shim re-executes the canonical repo copy
-(``$ZOTH_REPO_DIR`` override, else ``~/NullAITech/<repo>``) whenever the
+(``$ZOTH_REPO_DIR`` override, else ``/opt/<repo>``) whenever the
 running file is NOT the repo copy, so repo-relative paths always resolve.  When
 the repo copy itself runs, the shim is a no-op -- no recursion.
 
@@ -39,9 +39,9 @@ import parity_probe as pp  # noqa: E402
 
 MARK = "# zothos-repo-shim"
 QUOTES = ('"""', "'''")
-ROOT = "~/NullAITech"
+ROOT = "/opt"
 SURFACES_USER = ["~/.local/bin",
-                 "~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin"]
+                 "/opt/zoth-os/config/includes.chroot/usr/local/bin"]
 SURFACE_ROOT = "/usr/local/bin"
 SANE = {"HOME": "~",
         "PATH": "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",

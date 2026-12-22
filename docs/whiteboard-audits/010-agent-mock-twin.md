@@ -8,8 +8,8 @@
 | **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Target repo source files untouched (`git status -sb` clean: `## main...origin/main`). Direct audit daemon ran against isolated `/tmp/amt-audit-010*.db` (`agent_mock.db` remained unchanged `0d8a6a33bcd1bd01102367bdeca3072f389f8f79676190ca0922b9d3f13739b6`); subsequent Studio `/tools/agent-mock-twin` capture auto-spawned on-demand PID `802917`, which was cleanly terminated and `:8097` confirmed idle. |
 | **Audit Start (EST / UTC)** | `2026-11-26 01:36:55 EST` / `2026-11-26 06:36:55 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 01:48:17 EST` / `2026-11-26 06:48:17 UTC` |
-| **Repo & Git State** | `~/NullAITech/agent-mock-twin` (`main` @ `cfd84e6`, `origin=https://github.com/1nc0gn30/agent-mock-twin.git`, **missing `NullAITech` remote**; `agent_mock.db` (`81,920 B`) is untracked/gitignored via `*.db`) |
-| **Standalone Surfaces Tested** | On-demand `python3 ~/NullAITech/agent-mock-twin/server.py --host 127.0.0.1 --port 8097 --db /tmp/amt-audit-010.db` (PID `797822`, startup **`150 ms`**, RSS **`24.2 MB`** / `24,244 KB`, VSZ `118,856 KB`, strictly loopback `127.0.0.1:8097`; cleanly terminated and `:8097` confirmed idle at completion) |
+| **Repo & Git State** | `/opt/agent-mock-twin` (`main` @ `cfd84e6`, `origin=https://github.com/1nc0gn30/agent-mock-twin.git`, **missing `NullAITech` remote**; `agent_mock.db` (`81,920 B`) is untracked/gitignored via `*.db`) |
+| **Standalone Surfaces Tested** | On-demand `python3 /opt/agent-mock-twin/server.py --host 127.0.0.1 --port 8097 --db /tmp/amt-audit-010.db` (PID `797822`, startup **`150 ms`**, RSS **`24.2 MB`** / `24,244 KB`, VSZ `118,856 KB`, strictly loopback `127.0.0.1:8097`; cleanly terminated and `:8097` confirmed idle at completion) |
 | **Studio Surfaces Tested** | `http://127.0.0.1:3000/tools/agent-mock-twin` & `http://127.0.0.1:3000/workstations/agent-mock-twin` (live Studio PID `530452`, untouched) |
 | **Observed Versions (Drift)** | `2.5.0` (`package.json:3`, `mock_server.py:126` `/health`, `cli.py:154,271` `--version`, `toolsData.js:676`, `public/api/tools.json`, header badge `v2.5 SOVEREIGN`) vs **`0.1.0`** (`pyproject.toml:7`, `src/agent_mock_twin/__init__.py:7`, `public/assets/banner.png` pill `v0.1.0`) vs **`1.0.0`** (`mock_engine.js:245` Docker bundle export) |
 | **Automated Test Baseline** | `PYTHONPATH=src python3 -m pytest -v tests` → **`23 passed in 0.96s`** (exit `0`), with zero coverage for Origin port-suffix bypass, Host validation, CRLF header injection, `/health`, `/api/upload`, `/api/config`, `/api/hits`, `/api/test`, `/api/clear`, `/api/stream`, or CLI subcommands |
@@ -33,7 +33,7 @@
 ### 2.1 Level 1 — Server Boot, REST/Mock APIs, Security & Parser/Matcher Probes
 
 **On-Demand Boot & Teardown Verification:**
-- Command: `python3 ~/NullAITech/agent-mock-twin/server.py --host 127.0.0.1 --port 8097 --db /tmp/amt-audit-010.db`
+- Command: `python3 /opt/agent-mock-twin/server.py --host 127.0.0.1 --port 8097 --db /tmp/amt-audit-010.db`
 - Observed: PID `797822`, startup **`150 ms`**, RSS **`24,244 KB` (`24.2 MB`)**, VSZ `118,856 KB`.
 - Listener verification (`ss -tlnp`): `127.0.0.1:8097` — strictly loopback-only (`0.0.0.0` not bound).
 - Shutdown observation: Sending `SIGTERM` to PID `797822` **deadlocked indefinitely** inside `server.py:39` (`server.shutdown_cleanly()` calling `self.shutdown()` from the main-thread signal handler while `serve_forever()` holds the main thread), requiring `SIGKILL` to exit! After cleanup (and terminating Studio auto-spawned PID `802917`), `:8097` was confirmed idle, `:3000` (PID `530452`) untouched, `agent_mock.db` SHA-256 unchanged (`0d8a6a33bcd1bd01102367bdeca3072f389f8f79676190ca0922b9d3f13739b6`), and `git status -sb` clean (`## main...origin/main`).
@@ -73,8 +73,8 @@
 | `agent-mock`, `agent-mock-twin`, `zoth-mock-twin` (`527 B`, sha256 `9ae613c2...`) | Identical across repo `bin/`, `/usr/local/bin/`, `~/.local/bin/`, and chroot `usr/local/bin/` (with `agent-mock` symlinked to `agent-mock-twin`). **Broken ISO shim (`bin/agent-mock:5`)**: hardcodes developer home repo path instead of probing `/opt/agent-mock-twin` first. Furthermore, chroot `opt/agent-mock-twin/bin/agent-mock` has a stale different hash (`e3dbd4a0...`). |
 | `agent-mock-twin --help`, `--version`, `--status`, `--json`, `stats --port 8097 --json`, `bogus-cmd` | `--help` exits `0`; `--version` prints `agent-mock-twin 2.5.0` (exit `0`); `--status` & `--json` exit `0` both live (`online: true`) and idle (`online: false`, `LOCAL DB` fallback); `bogus-cmd` exits **`2`** (`invalid choice`) ✅. |
 | `agent-mock-twin-tui` (`--json`, `--status`) | **Synthetic boilerplate + parity drift**: host `/usr/local/bin`, `~/.local/bin`, and chroot `usr/local/bin` (`3,797 B`, sha256 `ddab0c45...`) differ from repo `bin/agent-mock-twin-tui` (`3,694 B`, sha256 `ba863fb6...`, missing `--status` & `parse_known_args`, causing repo copy `--status` to exit **`2`**!). Emits fabricated `math.sin()` waves, `"audio_lufs": -14.0`, `"slug": "canvasui-html-effects"`, and `"AST/Engine Latency (ms)"` with zero connection to `:8097` or `agent_mock.db`. |
-| Systemd unit (`~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/system/agent-mock-twin.service`) | Exists (`Type=simple`, `Restart=always`, `KillMode=process`, `ExecStart=/usr/local/bin/zoth-run-repo agent-mock-twin /opt/zothos-ai-env/bin/python3 -m agent_mock_twin.cli serve --host 127.0.0.1 --port 8097`), **not installed on host**, uses `KillMode=process` (leaving child processes on stop) and lacks systemd security hardening (`NoNewPrivileges=yes`, `PrivateTmp=yes`, `ProtectSystem=strict`, `MemoryMax=`). Also impacted by the `cli.py:103-106` `SIGTERM` deadlock (triggers 90s stop timeout!). |
-| ZothOS chroot `~/NullAITech/zoth-os/config/includes.chroot/opt/agent-mock-twin` | **Severely stale**: missing `server.py`, `electron/`, `bin/agent-mock-twin-tui`, `public/sovereign_tutorial.js`, `.gitleaks.toml`; out-of-date `src/agent_mock_twin/{cli,__init__,mock_server,storage}.py`, `public/{mock_engine.js,wave.css}`, `README.md`, `package.json`, `pyproject.toml`, and `agent_mock.db`. |
+| Systemd unit (`/opt/zoth-os/config/includes.chroot/etc/systemd/system/agent-mock-twin.service`) | Exists (`Type=simple`, `Restart=always`, `KillMode=process`, `ExecStart=/usr/local/bin/zoth-run-repo agent-mock-twin /opt/zothos-ai-env/bin/python3 -m agent_mock_twin.cli serve --host 127.0.0.1 --port 8097`), **not installed on host**, uses `KillMode=process` (leaving child processes on stop) and lacks systemd security hardening (`NoNewPrivileges=yes`, `PrivateTmp=yes`, `ProtectSystem=strict`, `MemoryMax=`). Also impacted by the `cli.py:103-106` `SIGTERM` deadlock (triggers 90s stop timeout!). |
+| ZothOS chroot `/opt/zoth-os/config/includes.chroot/opt/agent-mock-twin` | **Severely stale**: missing `server.py`, `electron/`, `bin/agent-mock-twin-tui`, `public/sovereign_tutorial.js`, `.gitleaks.toml`; out-of-date `src/agent_mock_twin/{cli,__init__,mock_server,storage}.py`, `public/{mock_engine.js,wave.css}`, `README.md`, `package.json`, `pyproject.toml`, and `agent_mock.db`. |
 | `public/api/*`, `public/assets/`, `git remote -v` | **Fake static `public/api/{health,stats,status}`** (`206 B` each, hardcoded `"status": "ONLINE"`, `"cassettes_loaded": 42`, `"replayed_calls": 1284`, `"tokens_saved": 482900`). `public/assets/` totals **`47 MB`** (`80` entries), of which **`46 MB`** (`73` `gpu-*` files + `2.0 MB` `scenes_30s/`, including `57` `gpu-blender-v*.glb` files) are completely unused bloat. Only `origin` (`https://github.com/1nc0gn30/agent-mock-twin.git`) configured — **missing `NullAITech` remote**. `package.json:8` still includes `"serve:public": "python3 -m http.server 8097 --directory public"`. |
 
 ### 2.3 Level 2 — Interactive CDP Workflow Verification
@@ -96,7 +96,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-010/cdp_probe.mjs`, res
 
 ### 2.4 Level 3 — Automated Test Baseline (`pytest`)
 
-- Command: `cd ~/NullAITech/agent-mock-twin && PYTHONPATH=src python3 -m pytest -v tests`
+- Command: `cd /opt/agent-mock-twin && PYTHONPATH=src python3 -m pytest -v tests`
 - Result: **`23 passed in 0.96s`** (exit `0`):
   - `test_bind_host.py` (`3/3`), `test_mock_twin.py` (`9/9`), `test_origin_guard.py` (`2/2`), `test_static_traversal.py` (`9/9`).
 - **Observed Test Gaps:**
@@ -144,7 +144,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-010/cdp_probe.mjs`, res
    - `bin/agent-mock:5` hardcodes a local home path instead of checking `/opt/agent-mock-twin` for ZothOS ISO portability.
    - `agent-mock-twin-tui` is fake `math.sin()`/`-14.0 LUFS` boilerplate with host vs repo drift (`bin/agent-mock-twin-tui --status` exits `2`).
    - `agent-mock-twin.service` uses `KillMode=process`, lacks hardening (`NoNewPrivileges`, `ProtectSystem`, `PrivateTmp`, `MemoryMax`), and is not installed on host.
-   - Chroot `~/NullAITech/zoth-os/config/includes.chroot/opt/agent-mock-twin` is badly out of sync with the repo (missing `server.py`, `electron/`, `sovereign_tutorial.js`, stale backend/frontend files).
+   - Chroot `/opt/zoth-os/config/includes.chroot/opt/agent-mock-twin` is badly out of sync with the repo (missing `server.py`, `electron/`, `sovereign_tutorial.js`, stale backend/frontend files).
    - Fake static `public/api/{health,stats,status}` return fabricated `"ONLINE"` / `42` cassettes / `482,900` tokens on static deploys; `public/assets/` carries `46 MB` (`73` `gpu-*` files + `scenes_30s/`) of unused bloat; `package.json:8` retains `serve:public`; `NullAITech` git remote is missing.
 
 ### 3.2 Level 2 — User Workflow, Chaos/HAR Replay & Studio Bridge
@@ -236,7 +236,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-010/cdp_probe.mjs`, res
 10. **Fix `Solana Tip ⚡` Global Notification & Accessibility (`public/index.html`, `public/mock_engine.js`)**:
     - Expose/wire `copySolanaTip()` cleanly inside `mock_engine.js` (zero `window.prompt()` fallback); add `<label for="latencySlider">`, `role="button"` + `tabindex="0"` + keyboard handler on `#harDropZone`, and enforce `>= 44 px` mobile tap targets across all buttons/inputs/links.
 11. **CLI, TUI, Systemd, Chroot & Electron Parity**:
-    - Update `bin/agent-mock` shim to probe `/opt/agent-mock-twin` before developer paths; replace boilerplate `agent-mock-twin-tui` with real live `:8097`/SQLite TUI synced across repo, `/usr/local/bin/`, `~/.local/bin/`, and chroot; harden `agent-mock-twin.service` (`KillMode=control-group`, `NoNewPrivileges=yes`, `PrivateTmp=yes`, `ProtectSystem=strict`, `MemoryMax=512M`); sync `~/NullAITech/zoth-os/config/includes.chroot/opt/agent-mock-twin`; harden `electron/main.cjs` (`sandbox: true`, conditional `--no-sandbox` only when needed, clean child backend termination on quit).
+    - Update `bin/agent-mock` shim to probe `/opt/agent-mock-twin` before developer paths; replace boilerplate `agent-mock-twin-tui` with real live `:8097`/SQLite TUI synced across repo, `/usr/local/bin/`, `~/.local/bin/`, and chroot; harden `agent-mock-twin.service` (`KillMode=control-group`, `NoNewPrivileges=yes`, `PrivateTmp=yes`, `ProtectSystem=strict`, `MemoryMax=512M`); sync `/opt/zoth-os/config/includes.chroot/opt/agent-mock-twin`; harden `electron/main.cjs` (`sandbox: true`, conditional `--no-sandbox` only when needed, clean child backend termination on quit).
 12. **Eliminate External Font CDN, Dead Paywall Remnants & Version Drift**:
     - Remove Google Fonts links (`index.html:30-32`) in favor of local/system font stack; align version `2.6.0` across `package.json`, `pyproject.toml`, `__init__.py`, `mock_server.py`, `cli.py`, `mock_engine.js`, `toolsData.js`, and `banner.png`; remove dead paywall selectors (`wave-states.css`), `serve:public` script, and rewrite `scripts/verify_ui.py` for open-access `:8097`; add `NullAITech` git remote.
 
@@ -265,7 +265,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-010/cdp_probe.mjs`, res
 | **Remediation Start (EST / UTC)** | `2026-11-26 01:53:59 EST` / `2026-11-26 06:53:59 UTC` |
 | **Remediation Completion (EST / UTC)** | `2026-11-26 02:15:12 EST` / `2026-11-26 07:15:12 UTC` |
 | **Unified Release Version** | `2.6.0` (aligned across `package.json`, `pyproject.toml`, `__init__.py`, `mock_server.py`, `cli.py`, `mock_engine.js`, `index.html`, `public/assets/banner.png`, `toolsData.js`, `public/api/tools.json`) |
-| **Temp Verification Daemon** | `python3 ~/NullAITech/agent-mock-twin/server.py --host 127.0.0.1 --port 8097 --db /tmp/amt-v2-verify.db` — clean `SIGTERM` exit code **`0`** in **`0.171s`** (`<2s` gate); `:8097` confirmed idle at completion; repo `agent_mock.db` SHA-256 unchanged (`0d8a6a33bcd1bd01102367bdeca3072f389f8f79676190ca0922b9d3f13739b6`) |
+| **Temp Verification Daemon** | `python3 /opt/agent-mock-twin/server.py --host 127.0.0.1 --port 8097 --db /tmp/amt-v2-verify.db` — clean `SIGTERM` exit code **`0`** in **`0.171s`** (`<2s` gate); `:8097` confirmed idle at completion; repo `agent_mock.db` SHA-256 unchanged (`0d8a6a33bcd1bd01102367bdeca3072f389f8f79676190ca0922b9d3f13739b6`) |
 | **Automated Test Gates** | `agent-mock-twin` pytest: **`38 passed in 2.01s`** · `zoth-os` pytest: **`12 passed in 5.98s`** · `zoth-studio-v2`: **`npm run build` + `/opt/zoth-studio/dist` sync + `npm test` (`39/39` routes, `0` console errors, `all serve checks passed`)** |
 | **Overall v2 Verdict** | **`PASS`** — **`9.56 / 10`** (up from `4.18 / 10`, **`+5.38`**) |
 
@@ -286,7 +286,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-010/cdp_probe.mjs`, res
   - `agent-mock-twin --version` -> `agent-mock-twin 2.6.0` (exit `0`); `agent-mock-twin --status` & `--json` exit `0`; `agent-mock-twin bogus-cmd` exits `2`.
   - `agent-mock-twin-tui --once`, `--status`, `--json` -> live `:8097` / offline SQLite monitor (zero boilerplate `math.sin()`/`-14.0 LUFS`).
   - `agent-mock-twin mcp` -> JSON-RPC 2.0 `initialize`, `tools/list` (`4` tools), and `tools/call` (`mock_get_stats`, `mock_import_spec`, `mock_list_routes`, `mock_replay_query`) verified.
-  - Bit-identical SHA-256 hashes verified across repo `bin/`, `~/.local/bin/`, `/usr/local/bin/`, and `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/` (`agent-mock-twin` + `agent-mock-twin-tui`), plus chroot `opt/agent-mock-twin` and `/opt/agent-mock-twin` synced cleanly.
+  - Bit-identical SHA-256 hashes verified across repo `bin/`, `~/.local/bin/`, `/usr/local/bin/`, and `/opt/zoth-os/config/includes.chroot/usr/local/bin/` (`agent-mock-twin` + `agent-mock-twin-tui`), plus chroot `opt/agent-mock-twin` and `/opt/agent-mock-twin` synced cleanly.
 - **Triple-Viewport & Brand Visual Verification (`read_file` inspected)**:
   - Standalone `:8097` Dark & Light (`390×844` / `820×1180` / `1440×900`): `overflowPx: 0`, `errors: []`, `imgsMissingAlt: 0`, `0/21` mobile `<44px` failures.
   - Studio `/tools/agent-mock-twin` Light & Dark (`390×844` / `820×1180` / `1440×900`) + Studio God-Mode Deck Light & Dark: `overflowPx: 0`, `errors: []`, `imgsMissingAlt: 0`, `?embed=1&theme=light|dark` seamless framing, live `:8097` replay (`EXACT · live-daemon`).

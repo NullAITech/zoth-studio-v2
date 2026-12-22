@@ -1,6 +1,6 @@
 # #108 zoth-bounty — 9.7/10 PASS (Host/CORS/POST/CSP hardening)
 
-- slug: `zoth-bounty` · repo: `~/NullAITech/zoth-bounty` (node, zero deps)
+- slug: `zoth-bounty` · repo: `/opt/zoth-bounty` (node, zero deps)
 - audited surface: `server.js` API + `public/` page + `electron/main.cjs`;
   live `:9494` has no occupant (on-demand — all proof on ephemeral `:18099`)
 - verdict: **PASS 9.7/10** — L1 9.7 · L2 9.7 · L3 9.8 · L4 9.7 · L5 9.6.

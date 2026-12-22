@@ -4,7 +4,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#072` — `polyglot-framework-exporter` (**Polyglot Framework Exporter `npm 2.0.0` / `py 0.1.0`**, zero-dependency Python `ThreadingHTTPServer` + framework generators/transpiler/MCP server in `~/NullAITech/polyglot-framework-exporter`, Studio route `/tools/polyglot-framework-exporter`) |
+| **Audit Item** | `#072` — `polyglot-framework-exporter` (**Polyglot Framework Exporter `npm 2.0.0` / `py 0.1.0`**, zero-dependency Python `ThreadingHTTPServer` + framework generators/transpiler/MCP server in `/opt/polyglot-framework-exporter`, Studio route `/tools/polyglot-framework-exporter`) |
 | **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across the repo, an isolated ephemeral server (`:18099`, repo code + real `public/`), live read-only checks, and the Studio route suite. No standing daemon on `:8126` exists (on-demand tool). Standing `:8094`, `:8799`, `:8188`, `:11434`, Studio `:3000` service, OBS untouched. |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 14:26:00 EST` / `2026-11-28T19:26:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `6.00 / 10` (`L1: 4.0`, `L2: 7.0`, `L3: 7.0`, `L4: 4.5`, `L5: 7.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.68 / 10`** (`L1: 9.6`, `L2: 9.8`, `L3: 9.7`, `L4: 9.6`, `L5: 9.7`, **`PASS`**). |

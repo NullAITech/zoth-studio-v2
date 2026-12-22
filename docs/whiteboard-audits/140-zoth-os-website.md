@@ -1,6 +1,6 @@
 # #140 `zoth-os-website` — ZothOS Public Portal (React + Vite, Netlify)
 
-- **Roster:** `#140` · Ecosystem Repo · `web` · repo `~/NullAITech/zoth-os-website`
+- **Roster:** `#140` · Ecosystem Repo · `web` · repo `/opt/zoth-os-website`
   (own git repo, `origin NullAITech/zoth-os-website` — pushes reliable)
 - **Surface audited:** `src/` React tree (pages, components, intro director),
   `public/` (llms.txt/ai.txt/api JSON/SEO), `netlify.toml`, `tests/`

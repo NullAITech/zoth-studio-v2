@@ -1,7 +1,7 @@
 # #158 `zoth-ui-kit` — Zoth UI Kit (working tree, no repo)
 
 - **Roster:** `#158` · Ecosystem Repo · `library` · repo ·
-  `~/NullAITech/zoth-ui-kit`
+  `/opt/zoth-ui-kit`
 - **Surface audited:** `server.py` (loopback demo/API server) +
   `zoth-ui.js` library (11 `innerHTML` sinks) + `public/index.html` demo
   + `netlify.toml`; no git repo — working tree only, nothing to push

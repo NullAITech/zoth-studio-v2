@@ -245,7 +245,7 @@ export default function DocsPage() {
       },
       {
         id: 'sec-netlify',
-        title: '8. Netlify Edge & 149 Prerendered Routes',
+        title: '8. Netlify Edge & 184 Prerendered Routes',
         topics: ['Enclaves & Netlify', 'Invariants'],
         kicker: 'EDGE & AEO DISCOVERY'
       },
@@ -369,7 +369,7 @@ Shannon entropy gatekeeper active on all inter-process channels.`,
 
     `npm run zoth -- pull --all
 
-Clones the 79 public catalog entries (of 80) into ./tools.
+Clones the 87 public catalog entries (of 88) into ./tools.
 Runs local invariant verification before staging tools.`
   ];
 
@@ -398,7 +398,7 @@ Runs local invariant verification before staging tools.`
                 />
                 <Chip
                   icon={<HubIcon sx={{ fontSize: '14px !important', color: `${textSecondary} !important` }} />}
-                  label={`${microTools.length} TOOLS · 79 PUBLIC REPOS`}
+                  label={`${microTools.length} TOOLS · 87 PUBLIC REPOS`}
                   size="small"
                   sx={{
                     bgcolor: dark ? '#14141E' : '#F2F4F7',
@@ -472,7 +472,7 @@ Runs local invariant verification before staging tools.`
               >
                 Comprehensive architectural blueprint for Zoth Studio v2: local-first agent orchestration,
                 biomorphic STDP synaptic memory, Lucy Cognitive Oracle, 3-agent Byzantine consensus,
-                Adytum Hardware Sanctum, and production Netlify deployment with 149 prerendered static routes.
+                Adytum Hardware Sanctum, and production Netlify deployment with 184 prerendered static routes.
               </Typography>
             </HeroItem>
 
@@ -872,7 +872,7 @@ Runs local invariant verification before staging tools.`
                         { icon: <GavelIcon sx={{ mb: 0.5, color: dark ? '#C084FC' : '#7C3AED' }} />, title: '3-Agent Byzantine', desc: 'Triadic AST Socratic Debate' },
                         { icon: <ShieldIcon sx={{ mb: 0.5, color: dark ? '#34D399' : '#047857' }} />, title: 'Zero-Egress Invariants', desc: 'Shannon Entropy & Loopback' },
                         { icon: <LockIcon sx={{ mb: 0.5, color: dark ? '#F59E0B' : '#D97706' }} />, title: 'Adytum Planner', desc: '22 Keys & 15-Rule Gatekeeper' },
-                        { icon: <CloudDoneIcon sx={{ mb: 0.5, color: dark ? '#38BDF8' : '#0369A1' }} />, title: 'Netlify Edge AEO', desc: '149 Prerendered Static Routes' },
+                        { icon: <CloudDoneIcon sx={{ mb: 0.5, color: dark ? '#38BDF8' : '#0369A1' }} />, title: 'Netlify Edge AEO', desc: '184 Prerendered Static Routes' },
                       ].map((item, i) => (
                         <Paper
                           key={i}
@@ -1362,7 +1362,7 @@ console.log("Byzantine Consensus Verdict:", verdict.sealed ? "UNANIMOUS APPROVAL
                 </Paper>
               )}
 
-              {/* SECTION 8: Netlify Edge Deployment & 149 Prerendered Routes */}
+              {/* SECTION 8: Netlify Edge Deployment & 184 Prerendered Routes */}
               {visibleSectionIds.has('sec-netlify') && (
                 <Paper
                   id="sec-netlify"
@@ -1380,13 +1380,13 @@ console.log("Byzantine Consensus Verdict:", verdict.sealed ? "UNANIMOUS APPROVAL
                       sx={{ bgcolor: 'rgba(56,189,248,0.12)', color: 'var(--zs-sky)', fontWeight: 700 }}
                     />
                     <Typography variant="h5" sx={{ fontWeight: 700, color: textPrimary }}>
-                      8. Netlify Edge Deployment & 149 Prerendered Routes
+                      8. Netlify Edge Deployment & 184 Prerendered Routes
                     </Typography>
                   </Box>
 
                   <Typography variant="body1" color="text.secondary" paragraph>
                     Production deployment compiles with <code>npm run build</code>, running Vite and the
-                    static prerender engine (<code>scripts/prerender.mjs</code>). This emits 149 distinct
+                    static prerender engine (<code>scripts/prerender.mjs</code>). This emits 184 distinct
                     static HTML routes into <code>dist/</code>, complete with Schema.org JSON-LD graphs and
                     machine-readable endpoints for AI answer engines.
                   </Typography>
@@ -1788,21 +1788,15 @@ export ZOTH_DEFAULT_MODEL="qwen2.5-coder:32b"`}
                   </Typography>
                   <CodeSnippet
                     title="GLOBAL PATH INSTALLATION"
-                    code={`# Symlink all local micro-tool CLI executables into /usr/local/bin
-cd zoth-micro-repos
-for tool in */; do
-  if [ -f "$tool/package.json" ]; then
-    (cd "$tool" && npm link)
-  fi
-done
+                    code={`# Studio checkout
+git clone https://github.com/NullAITech/zoth-studio-v2.git
+cd zoth-studio-v2
+npm install
+npm run build
+node server/serve.mjs --port 3000
 
-# Alternatively, symlink the unified zoth CLI binary
-sudo ln -sf "$(pwd)/bin/zoth" /usr/local/bin/zoth
-
-# Verify global installation
-zoth --version
-subsweep --help
-envguard --help`}
+# One-command launcher
+npx @nullaitech/zoth studio`}
                   />
                 </Paper>
               )}
@@ -1883,7 +1877,7 @@ curl -s https://zothos.nullai.tech/.well-known/mcp.json | jq .mcpServers`}
         <RevealOnScroll preset="fadeUp">
           <SovereignFunnel
             title="Install Zoth Studio v2 & Sovereign Zoth OS"
-            subtitle="Full documentation and deployment pipeline for zero-telemetry development, local loopback enclaves, 43 workstations, and bare-metal OS hypervisors."
+            subtitle="Full documentation and deployment pipeline for zero-telemetry development, local loopback enclaves, 45 workstations, and bare-metal OS hypervisors."
             toolTitle="Option 1: Zero-Egress CLI Suite"
             toolTag="DOCS & RUNTIME"
             toolDescription="Download the offline documentation suite, offline CLI diagnostic toolbench, and local IPC verification harness."

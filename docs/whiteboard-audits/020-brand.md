@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#020` — `brand` (**Zoth Studio Brand Assets & Alchemical Seals Kit**) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2`, `~/NullAITech/zoth-os`, or any other repository (`git status` clean except this audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2`, `/opt/zoth-os`, or any other repository (`git status` clean except this audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 09:14:42 EST` / `2026-11-26T14:14:42Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 09:21:11 EST` / `2026-11-26T14:21:11Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `d9c6de88ce2da7d31f355d5ebfdce2fc343a4731`, Studio-native workstation — no standalone repo) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `d9c6de88ce2da7d31f355d5ebfdce2fc343a4731`, Studio-native workstation — no standalone repo) |
 | **Live Server Inspected** | `http://127.0.0.1:3000` (`node server/serve.mjs`, `pid=954611`, untouched and healthy throughout audit; `GET /api/studio/status` → `200 OK`) |
 | **Live Surfaces Audited** | `GET /workstations/brand`, `HEAD /workstations/brand`, `GET /studio/brand.html`, `HEAD /studio/brand.html`, `GET /tools/brand`, `HEAD /tools/brand`, `GET /brand/ghostbyte-dark.png`, `GET /mascot/antigravity.jpg`, `GET /assets/lucy.png`, `GET /og-banner.jpg`, `GET /robots.txt`, `GET /sitemap.xml`, `GET /api/workstations.json`, `GET /api/tools.json`, `GET /api/index.json`, `GET /api/services.json`, `GET /api/studio/brand`, `GET /api/studio/status` |
 | **Automated Test Baseline (`npm test`)** | `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `83` unique ports / `0` collisions / `45` unique workstations; `test-dag-engine.mjs`: `8/8`; `test-ax-engine.mjs`: `10/10`; `test-arsenal.mjs`: `85/85`; `test-ground-truth.mjs`: `12/12`; `test-serve.mjs` + `test-routes.mjs`: `41/41` routes, `0` console errors) — **omits `/workstations/brand`, `/tools/brand`, and any Brand Forge / SVG seal / design-token unit tests** |
@@ -56,7 +56,7 @@
 | `node ./bin/zoth.js open brand --json` | `exit 0` ✅ — outputs canonical JSON: `{"ok":true,"id":"brand","name":"Zoth Studio Brand Assets & Alchemical Seals Kit","kind":"workstation","route":"/workstations/brand","localUrl":"http://127.0.0.1:3000/workstations/brand","productionUrl":"https://zoth.nullai.tech/workstations/brand"}`. |
 | `which -a brand zoth-brand` | Not found (`exit 1`) — Studio-native workstation (no standalone CLI binary). |
 | `zoth run brand --input ./params.json` | Advertised by `toolsDocumentation.js:3687` fallback on `/workstations/brand`, **does not exist** in `bin/zoth.js`. |
-| `~/NullAITech/zoth-os` references | Referenced in Obsidian Vault skeleton notes (`MOC Workstations.md:21`, `Studio/Workstations/Workstation brand.md:4`). |
+| `/opt/zoth-os` references | Referenced in Obsidian Vault skeleton notes (`MOC Workstations.md:21`, `Studio/Workstations/Workstation brand.md:4`). |
 
 ### 2.3 Level 2 — Interactive CDP, Injection & Network-Egress Probe (`/tmp/whiteboard-audit-020/cdp_probe.mjs`)
 
@@ -74,7 +74,7 @@ Executed read-only against live `http://127.0.0.1:3000` (full telemetry saved in
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
+Command: `cd /opt/zoth-studio-v2 && npm test` → **`exit 0`**:
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools declared, `83` unique loopback ports, `0` collisions, `45` unique workstations).
 - `node --test scripts/test-dag-engine.mjs`: **PASS** (`8/8`).
 - `node --test scripts/test-ax-engine.mjs`: **PASS** (`10/10`, zero AX drift on `85` tools / `45` workstations).

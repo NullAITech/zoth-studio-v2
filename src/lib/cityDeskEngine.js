@@ -1,7 +1,7 @@
 /**
  * City Desk Canonical Engine (v2.6.0)
  * Pure testable module shared by CityDeskGodModeTool and Node unit tests.
- * Exact parity with ~/NullAITech/city-desk/data.js (20 trades x 50 US cities = 1,000 pages).
+ * Exact parity with /opt/city-desk/data.js (20 trades x 50 US cities = 1,000 pages).
  */
 
 export const CITY_DESK_VERSION = '2.6.0';

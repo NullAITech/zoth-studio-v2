@@ -165,7 +165,7 @@ const SIM_PRESETS = [
   {
     id: 'sweep',
     label: '5-Repo Sweep',
-    prompt: 'Inspect ~/NullAITech/a ~/NullAITech/b ~/NullAITech/c ~/NullAITech/d ~/NullAITech/e',
+    prompt: 'Inspect /opt/a /opt/b /opt/c /opt/d /opt/e',
     runtime: 'agy',
     fillPct: 42,
     turns: 4,
@@ -177,7 +177,7 @@ const SIM_PRESETS = [
   {
     id: 'sprint',
     label: 'Deep Sprint',
-    prompt: 'Upgrade Unity combat AI steering and GLSL water shaders in ~/NullAITech/war-of-zoth',
+    prompt: 'Upgrade Unity combat AI steering and GLSL water shaders in /opt/war-of-zoth',
     runtime: 'agy',
     fillPct: 44,
     turns: 6,
@@ -189,7 +189,7 @@ const SIM_PRESETS = [
   {
     id: 'muse',
     label: 'Muse VR',
-    prompt: 'Compile Unity Meta Quest OpenXR haptics in ~/NullAITech/emberfall-vr',
+    prompt: 'Compile Unity Meta Quest OpenXR haptics in /opt/emberfall-vr',
     runtime: 'muse',
     fillPct: 62,
     turns: 5,
@@ -201,7 +201,7 @@ const SIM_PRESETS = [
   {
     id: 'rescue',
     label: '74% Rescue',
-    prompt: 'Harden JWT firewall and YARA rules in ~/NullAITech/orbital-sentinel before compaction',
+    prompt: 'Harden JWT firewall and YARA rules in /opt/orbital-sentinel before compaction',
     runtime: 'hermes',
     fillPct: 74,
     turns: 3,
@@ -543,7 +543,7 @@ export default function ZothAutoBotGodModeTool() {
       `# ${bp.name || bp.id}`,
       '',
       `- **Archetype**: ${bp.archetype_label || bp.archetype || 'Specialist'}`,
-      `- **Engine / Model**: ${bp.default_engine || 'agy'} · ${bp.default_model || ''}`,
+      `- **Engine / Model**: ${bp.default_engine || 'hermes'} · ${bp.default_model || ''}`,
       `- **Memory Tag**: \`${bp.memory_tag || ''}\``,
       `- **Workspace**: \`${bp.project_path || ''}\``,
       '',
@@ -561,7 +561,7 @@ export default function ZothAutoBotGodModeTool() {
   const cliSnippet = useMemo(() => {
     switch (cliTab) {
       case 'route':
-        return 'zoth-autobot route "Harden JWT verifier in ~/NullAITech/zoth-studio-v2"\n# Auto-Router scores repo family gravity, stack tags & active bots';
+        return 'zoth-autobot route "Harden JWT verifier in /opt/zoth-studio-v2"\n# Auto-Router scores repo family gravity, stack tags & active bots';
       case 'studio':
         return 'zoth-autobot studio --list\nzoth-autobot studio --inspect <bot_id>  # Bot Fleet Studio dossier';
       case 'backfill':
@@ -581,7 +581,7 @@ export default function ZothAutoBotGodModeTool() {
       case 'replay':
         return 'zoth-autobot replay <session_id>\n# Step-by-step Schmitt-Trigger checkpoints & exact tipping point';
       case 'sweep':
-        return 'zoth-autobot sweep --prompt "Build Unity OpenXR haptics in ~/NullAITech/emberfall-vr" \\\n  --runtime muse --turns 5 --mutations 5 --errors 2';
+        return 'zoth-autobot sweep --prompt "Build Unity OpenXR haptics in /opt/emberfall-vr" \\\n  --runtime muse --turns 5 --mutations 5 --errors 2';
       case 'backup':
         return 'zoth-autobot backup --out autobot-state.json\nzoth-autobot restore autobot-state.json\nzoth-autobot metrics  # Prometheus 0.0.4 exposition';
       case 'timeline':
@@ -589,7 +589,7 @@ export default function ZothAutoBotGodModeTool() {
       case 'handoffs':
         return 'zoth-autobot handoffs\nzoth-autobot continuity';
       case 'simulate':
-        return 'zoth-autobot simulate "Build Unity OpenXR haptics in ~/NullAITech/emberfall-vr" \\\n  --runtime muse --fill 0.62 --writes 5 --handoff agy,muse';
+        return 'zoth-autobot simulate "Build Unity OpenXR haptics in /opt/emberfall-vr" \\\n  --runtime muse --fill 0.62 --writes 5 --handoff agy,muse';
       case 'proof':
         return 'zoth-autobot calibration && zoth-autobot audit';
       case 'policy':

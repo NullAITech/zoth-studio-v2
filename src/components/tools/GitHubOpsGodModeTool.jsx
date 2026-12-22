@@ -553,7 +553,7 @@ export default function GitHubOpsGodModeTool() {
       >
         <Typography sx={{ fontFamily: MONO, fontSize: '0.78rem', color: tk.text, lineHeight: 1.55 }}>
           {snapshot.mode === 'LIVE_HOST_GIT'
-            ? `Connected to read-only loopback /api/studio/github (${snapshot.summary?.scannedRepos} scanned of ${snapshot.summary?.totalReposDiscovered} local repos under ~/NullAITech/). Zero token files (GH_TOKEN, ~/.config/gh/hosts.yml, ~/.git-credentials, ~/.ssh/id_*) are ever read; all paths redacted to ~/.`
+            ? `Connected to read-only loopback /api/studio/github (${snapshot.summary?.scannedRepos} scanned of ${snapshot.summary?.totalReposDiscovered} local repos under /opt/). Zero token files (GH_TOKEN, ~/.config/gh/hosts.yml, ~/.git-credentials, ~/.ssh/id_*) are ever read; all paths redacted to ~/.`
             : `${snapshot.reason || 'Loopback Studio API (:3000) not detected.'} Showing representative offline fleet samples — all pasted git status/remote audits, Conventional Commit release notes, GitHub Actions CI linting, and SSH/GPG signing generators run 100% client-side in your browser.`}
         </Typography>
       </Alert>

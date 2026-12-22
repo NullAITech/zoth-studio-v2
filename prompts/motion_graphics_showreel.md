@@ -18,11 +18,11 @@ Scene Breakdown & Exact On-Screen Copy:
 - Scene 1 (0:00 - 0:02): Darkness fractures with a 2px #D4AF37 gold horizon flare. Kinetic serif display drop in Celtic Garamond.
   Text: "CLOUD LOCK-IN ENDS ON 127.0.0.1."
 - Scene 2 (0:02 - 0:05): Aperture seam opens cleanly into the Zoth Studio v2 command deck with tactile corner-tick Bento plates.
-  Text: "80 FREE OPEN-ACCESS TOOLS · 56 WEBGPU + 24 CLI"
-- Scene 3 (0:05 - 0:08): Rapid isometric snap-zoom across live loopback ports (:3000 Studio, :8094 STDP Neuro-Memory, :5173 Zoth Bolt WebGen, :8888 HexStrike AI).
-  Text: "79 PUBLIC GITHUB REPOS · 43 STUDIO WORKSTATIONS"
+  Text: "88 FREE OPEN-ACCESS TOOLS · 42 BROWSER · 1 WEBGPU · 4 HYBRID · 32 CLI · 9 DAEMON"
+- Scene 3 (0:05 - 0:08): Rapid isometric snap-zoom across live loopback ports (:3000 Studio, :8094 STDP Neuro-Memory, :5173 Zoth Bolt WebGen, :8138 HexStrike AI).
+  Text: "87 PUBLIC GITHUB REPOS · 45 STUDIO WORKSTATIONS"
 - Scene 4 (0:08 - 0:11): Dual-theme split wipe — Obsidian Gold (#08080B / #D4AF37) on left, Editorial Alabaster Ivory (#FAF8F3 / #B8860B) on right — bridged by the Sovereign Ecosystem Matrix.
-  Text: "ZOTHOS v3.4.0 · ZOTHOS-LITE v1.2 · CIVILIZATION v3.0"
+  Text: "ZOTHOS v3.4.0 · ZOTHOS-LITE v1.3 · CIVILIZATION v3.0"
 - Scene 5 (0:11 - 0:13): Telemetry counters lock to 0 WAN Egress, 23 ZothOS Loopback Daemons, 56 Curated Models, and 23 Pantheon Agents.
   Text: "100% UNLOCKED. ZERO PAYWALLS. ZERO TELEMETRY."
 - Scene 6 (0:13 - 0:15): Gold horizon seam converges into the 3D Orbital Z Sigil lockup on warm ivory title card for clean route handoff.
@@ -47,10 +47,10 @@ Narrative Arc:
    - Text: "Your code, prompts, and keys belong on your own silicon."
 2. The Sovereign Studio (0:06 - 0:13):
    - The Gold Aperture Seam opens into Zoth Studio v2 running locally on 127.0.0.1:3000.
-   - Showcase instant `npx @nullaitech/zoth studio` launch, searchable 80-tool Arsenal (56 in-browser/WebGPU + 24 CLI/daemon across 79 public GitHub repos), and 43 interactive Studio workstations.
+   - Showcase instant `npx @nullaitech/zoth studio` launch, searchable 88-tool Arsenal (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repos), and 45 interactive Studio workstations.
 3. The Connected Ecosystem (0:13 - 0:23):
    - Card 1 (3.5s): ZothOS v3.4.0 (zothos.nullai.tech) — Debian 13 + KDE Plasma 6 live workstation OS with 23 resident loopback daemons.
-   - Card 2 (3.5s): ZothOS-Lite v1.2 (zothos-lite.nullai.tech) — Amnesic Monotone Live USB/ISO (`toram`) with 56 curated models across 8 providers.
+   - Card 2 (3.5s): ZothOS-Lite v1.3 (zothos-lite.nullai.tech) — Amnesic Monotone Live USB/ISO (`toram`) with 58 curated models across 9 providers.
    - Card 3 (3.0s): Zoth Civilization v3.0 (zoth-civilization.netlify.app) — 23 Pantheon Agents, 22-Key Sanctuary, DeepSeek Flash × Hermes BYOK, plus ZothNet (zothnet.nullai.tech) & FieldKit (nullai.tech/fieldkit).
 4. Resolve & Open-Access Guarantee (0:23 - 0:30):
    - Floating dual-theme Studio showcase resolves into the 24K Gold Z Sigil.

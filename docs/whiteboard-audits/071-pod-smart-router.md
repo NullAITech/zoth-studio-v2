@@ -4,7 +4,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#071` — `pod-smart-router` (**POD Smart Router `v2.5`**, zero-dependency Python `ThreadingHTTPServer` + routing/dispatch engines + MCP server in `~/NullAITech/pod-smart-router`, Studio route `/tools/pod-smart-router`) |
+| **Audit Item** | `#071` — `pod-smart-router` (**POD Smart Router `v2.5`**, zero-dependency Python `ThreadingHTTPServer` + routing/dispatch engines + MCP server in `/opt/pod-smart-router`, Studio route `/tools/pod-smart-router`) |
 | **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across the repo, an isolated ephemeral server (`:18099`, repo code + real `public/`), live read-only checks (including the standing `:8117` unit), and the Studio route suite. The standing `:8117` unit (systemd user-unit child, up 2 days) was never signaled or restarted. Zero git pushes executed by this report step (coordinator dual-push). |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 11:16:00 EST` / `2026-11-28T16:16:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `6.00 / 10` (`L1: 4.5`, `L2: 7.0`, `L3: 6.5`, `L4: 4.5`, `L5: 7.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.68 / 10`** (`9.6 / 9.8 / 9.7 / 9.6 / 9.7`, **`PASS`**). |

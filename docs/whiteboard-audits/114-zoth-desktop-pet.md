@@ -1,6 +1,6 @@
 # #114 zoth-desktop-pet — 9.7/10 PASS (launch-pin + input hardening + CSP delegation)
 
-- slug: `zoth-desktop-pet` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-desktop-pet`
+- slug: `zoth-desktop-pet` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-desktop-pet`
   (synced live to `/opt/zoth-desktop-pet/`; `tests/` stays repo-only)
 - version: `1.0.0` → `1.1.0` · shape: Electron desktop companion (340×480
   transparent always-on-top pet), on-demand — no standing port, no daemon.

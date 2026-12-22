@@ -8,8 +8,8 @@
 | **Audit Mode** | Baseline Read-Only 5-Level Verification Audit (target repos untouched; live daemon `PID 2003` preserved) |
 | **Audit Start (EST / UTC)** | `2026-11-25 21:30:45 EST` / `2026-11-26 02:30:45 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-25 21:37:24 EST` / `2026-11-26 02:37:24 UTC` |
-| **Repo & Git State** | `~/NullAITech/agent-budget-sentinel` (`main` @ `16071b8`, clean working tree; `origin=https://github.com/1nc0gn30/agent-budget-sentinel.git`; **missing `nullai` remote**) |
-| **Sibling Repos Inspected** | `~/NullAITech/zoth-studio-v2` (`main` @ `a979e4a`), `~/NullAITech/zoth-os` (`main` @ `e8e77f36`) |
+| **Repo & Git State** | `/opt/agent-budget-sentinel` (`main` @ `16071b8`, clean working tree; `origin=https://github.com/1nc0gn30/agent-budget-sentinel.git`; **missing `nullai` remote**) |
+| **Sibling Repos Inspected** | `/opt/zoth-studio-v2` (`main` @ `a979e4a`), `/opt/zoth-os` (`main` @ `e8e77f36`) |
 | **Observed Versions (3-Way Drift)** | `2.5.0` (`package.json`, `toolsData.js`, `cli.py:143,243`, `/usr/local/bin/agent-budget-sentinel`) vs `v2.5` (`public/index.html:109`) vs `1.0.0` (`pyproject.toml:7`, `server.py:78`, `cli.py:55`) |
 | **Live Daemons Preserved** | `PID 2003` (`127.0.0.1:8110` Web/REST/SSE + `127.0.0.1:8111` Inline Proxy, `RSS 28,648 KB`, `0.0%` CPU, uptime `12:29:49`, `breaker_state: "CLOSED"`) |
 | **Automated Test Baseline** | `PYTHONPATH=src python3 -m pytest -q tests` → **`34 passed in 3.68s`** (`EXIT=0`) |
@@ -35,7 +35,7 @@
 2. **Unit Test Suite**: `PYTHONPATH=src python3 -m pytest -q tests` → `34 passed in 3.68s` (`EXIT=0`).
 3. **Live Read-Only Probes (`:8110` & `:8111`)**: Verified `/health`, `/api/health`, `/api/stats`, `/api/transactions`, `/api/pricing`, `/api/stream` (SSE), `:8111/health`, `:8111/status`, CORS `OPTIONS`/`GET` with `Origin: https://evil.example.com` and `Origin: http://127.0.0.1:8110.evil.com` / `http://127.0.0.1:8111.evil.com`, and `--path-as-is` traversal.
 4. **Isolated Destructive & SSRF Probes (`18110`/`18111` + Temp SQLite DB)**: Spawned temporary isolated instances (`--web-port 18110 --proxy-port 18111 --db-path /tmp/audit-004-iso*/budget.db`) to test `?limit=abc`, `?limit=-1`, `max_budget_usd=-5`/`NaN`, `/api/simulate`, `/api/simulate_runaway`, `HTTP 429` tripped enforcement, `/api/reset`, `X-Target-Url` SSRF (`http://127.0.0.1:18110/api/stats` & `file:///etc/passwd`), and `Authorization: Bearer sk-...` non-persistence in SQLite; cleanly terminated temp PIDs and removed temp dirs.
-5. **CLI & ZothOS Chroot Parity Probes**: Verified `which -a`, `diff -u` across `/usr/local/bin`, `~/.local/bin`, and `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/`, and executed `--help`, `-v`, `--status`, `status`, `--json`, `bogus-cmd-xyz`, `run -- echo ...`, `run echo ...`, and `agent-budget-sentinel-tui --json`.
+5. **CLI & ZothOS Chroot Parity Probes**: Verified `which -a`, `diff -u` across `/usr/local/bin`, `~/.local/bin`, and `/opt/zoth-os/config/includes.chroot/usr/local/bin/`, and executed `--help`, `-v`, `--status`, `status`, `--json`, `bogus-cmd-xyz`, `run -- echo ...`, `run echo ...`, and `agent-budget-sentinel-tui --json`.
 6. **Headless Triple-Viewport & CDP Interactive Audit**: Executed `capture.mjs` across mobile (`390×844`), tablet (`768×1024`), and desktop (`1440×900`) on `:8110/`, `:3000/tools/agent-budget-sentinel`, and `:3000/workstations/agent-budget-sentinel`, plus custom CDP audit measuring tap targets, DOM a11y, `localStorage` writes, network requests to `:8110`/`:8111`, and Light/Dark Mode Studio workspaces.
 
 ### Visually Inspected Screenshots & Brand Assets (All Verified via `read_file`)

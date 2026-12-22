@@ -4,8 +4,8 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#060` — `neuro-memory-rest.service` (**Neuro-Memory REST API user systemd unit**, `neuro-memory-rest.service` → `neuro-memory-daemon serve --host 127.0.0.1 --port 8094` in `~/NullAITech/neuro-memory-daemon` + Zoth Studio v2 `RUNBOOK.md` + ZothOS chroot `/opt/neuro-memory-daemon` parity) |
-| **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across `~/NullAITech/neuro-memory-daemon`, `~/NullAITech/zoth-studio-v2/RUNBOOK.md`, `~/.config/systemd/user/neuro-memory-rest.service`, `/opt/neuro-memory-daemon`, and ZothOS chroot `config/includes.chroot/opt/neuro-memory-daemon`. Zero git commits or pushes executed by this report step (reserved for coordinator dual-push). |
+| **Audit Item** | `#060` — `neuro-memory-rest.service` (**Neuro-Memory REST API user systemd unit**, `neuro-memory-rest.service` → `neuro-memory-daemon serve --host 127.0.0.1 --port 8094` in `/opt/neuro-memory-daemon` + Zoth Studio v2 `RUNBOOK.md` + ZothOS chroot `/opt/neuro-memory-daemon` parity) |
+| **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across `/opt/neuro-memory-daemon`, `/opt/zoth-studio-v2/RUNBOOK.md`, `~/.config/systemd/user/neuro-memory-rest.service`, `/opt/neuro-memory-daemon`, and ZothOS chroot `config/includes.chroot/opt/neuro-memory-daemon`. Zero git commits or pushes executed by this report step (reserved for coordinator dual-push). |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 07:41:00 EST` / `2026-11-28T12:41:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `6.40 / 10` (`L1: 4.5`, `L2: 5.5`, `L3: 6.0`, `L4: 9.5`, `L5: 6.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.70 / 10`** (`L1: 9.7`, `L2: 9.7`, `L3: 9.7`, `L4: 9.7`, `L5: 9.7`, **`PASS`**). |
 | **Standing Daemon Safety (`:8094`)** | Standing live daemon `127.0.0.1:8094` (**`pid=2004`**) was **intentionally left running undisturbed** — zero kills, zero restarts, zero mutating HTTP requests. All `v2` server-surface proof ran against an isolated ephemeral server on `127.0.0.1:18095` (`HOME=/tmp/nmd-060`, fresh substrate), cleanly shut down and verified closed (`ss -ltn`). Live OBS (`pid=139364`) untouched throughout. |
@@ -55,7 +55,7 @@
 | # | Severity | Finding (`v1`) | Fix (`v2`) | Files |
 | :---: | :---: | :--- | :--- | :--- |
 | F-060-01 | **P1** | `serve` default port `8765` collided with `zoth-relay :8765` and contradicted the unit's `--port 8094` + #059's "unified `:8094` default" claim | Default → `8094` + canonical help text; regression test locks it | `src/neuro_memory_daemon/cli.py`, `tests/test_cli.py` |
-| F-060-02 | **P1** | `RUNBOOK.md` documented a phantom `:8788` REST port (topology diagram + Core Units), implying a two-port architecture that does not exist | Both spots → `:8094`; Core Units entry now states the standby role + do-not-enable warning | `~/NullAITech/zoth-studio-v2/RUNBOOK.md` |
+| F-060-02 | **P1** | `RUNBOOK.md` documented a phantom `:8788` REST port (topology diagram + Core Units), implying a two-port architecture that does not exist | Both spots → `:8094`; Core Units entry now states the standby role + do-not-enable warning | `/opt/zoth-studio-v2/RUNBOOK.md` |
 | F-060-03 | **P2** | No in-repo record that `neuro-memory-rest.service` is a disabled standby alias — an operator could enable it into a port fight with the standing daemon | Standby `Comment=` in unit + `README.md` callout block | `~/.config/systemd/user/neuro-memory-rest.service`, `README.md` |
 | F-060-04 | **P2** | No test pinned the canonical serve port (regression risk) | `test_serve_default_port_matches_rest_unit` (default + explicit-override assertions) | `tests/test_cli.py` |
 

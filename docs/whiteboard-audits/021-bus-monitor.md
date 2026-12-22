@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#021` — `bus-monitor` (**Zoth Swarm NOC & Signal Bridge**) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2`, `~/NullAITech/sovereign-agent-bridge`, `~/NullAITech/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2`, `/opt/sovereign-agent-bridge`, `/opt/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 09:53:41 EST` / `2026-11-26T14:53:41Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 10:01:32 EST` / `2026-11-26T15:01:32Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `f6b7528930f73273598f2f0052639c18587f9c71`); companion daemon repo inspected read-only at `~/NullAITech/sovereign-agent-bridge` (`pyproject.toml` `v0.1.0`, zero edits) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `f6b7528930f73273598f2f0052639c18587f9c71`); companion daemon repo inspected read-only at `/opt/sovereign-agent-bridge` (`pyproject.toml` `v0.1.0`, zero edits) |
 | **Live Daemons Observed (Untouched)** | `http://127.0.0.1:3000` (`node server/serve.mjs`, `pid=1040345`, healthy); `http://127.0.0.1:8102` (`sovereign-agent-bridge` `Python/3.12.13`, `pid=1535`, `v0.1.0`, `uptime ~89,274s`); `127.0.0.1:5225` (`simplex-chat`, `pid=1758`); `127.0.0.1:8094` (`neuro-memory-daemon`, `pid=2004`); `127.0.0.1:8787` (`zoth-vault-daemon`, `pid=2615`); `127.0.0.1:11434` (`ollama`); `127.0.0.1:18000` (`agy-hermes-proxy`, `pid=894001`); `127.0.0.1:8989` (`swarm` offline). Total `/api/studio/fleet`: `29` live / `59` dark of `88` ports. |
 | **Live Surfaces Audited** | `GET`/`HEAD` `/workstations/bus-monitor`, `/bridges`, `/tools/bus-monitor`, `/studio/bus-monitor.html`, `/robots.txt`, `/sitemap.xml`, `/api/workstations.json`, `/api/tools.json`, `/api/index.json`, `/api/studio/ax/audit`, `/api/studio/bridge`, `/api/studio/status`, `/api/studio/fleet`, `/api/studio/swarm/status`, `/api/studio/swarm/mux-status`, `/api/studio/composer/providers`, `/api/studio/bus`, `/api/studio/bridges`, cross-origin/DNS-rebinding `POST /api/studio/bridge/send` & `GET /api/studio/bridge`, and read-only `:8102` `/`, `/api/health`, `/api/channels`, `/api/stats`, `/api/agents/live`. |
 | **Automated Test Baseline (`npm test`)** | `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `0` port collisions / `45` unique workstations; `test-dag-engine.mjs`: `8/8`; `test-ax-engine.mjs`: `10/10`; `test-brand-engine.mjs`: `7/7`; `test-arsenal.mjs`: `85/85`; `test-ground-truth.mjs`: `12/12`; `test-serve.mjs` + `test-routes.mjs`: `43/43` routes, `0` console errors; AX `zeroDriftScore: 100` / `A+`). **Omits `/workstations/bus-monitor`, `/tools/bus-monitor`, and any Bus Monitor / Signal Bridge telemetry or DNS-rebinding unit tests.** |
@@ -56,7 +56,7 @@
 | `node ./bin/zoth.js open bus-monitor --json` | `exit 0` ✅ — outputs `{"ok":true,"id":"bus-monitor","name":"Zoth Swarm NOC & Signal Bridge","kind":"workstation","route":"/workstations/bus-monitor","localUrl":"http://127.0.0.1:3000/workstations/bus-monitor","productionUrl":"https://zoth.nullai.tech/workstations/bus-monitor"}`. |
 | `which -a bus-monitor zoth-bus-monitor` | Not found (`exit 1`) — Studio-native workstation (no standalone `bus-monitor` binary). |
 | `which -a sovereign-agent-bridge` | Found at `~/.local/bin/sovereign-agent-bridge` and `/usr/local/bin/sovereign-agent-bridge` (companion Python daemon on `:8102`). |
-| `~/NullAITech/zoth-os/config/` references | Referenced in Obsidian Vault skeleton notes (`MOC Workstations.md:53`, `Studio/Legacy/Legacy bus-monitor.md:2-10`, `Studio/Workstations/Workstation bus-monitor.md:4,15,19` — still cites stale `Static Entrypoint: /studio/bus-monitor.html`). |
+| `/opt/zoth-os/config/` references | Referenced in Obsidian Vault skeleton notes (`MOC Workstations.md:53`, `Studio/Legacy/Legacy bus-monitor.md:2-10`, `Studio/Workstations/Workstation bus-monitor.md:4,15,19` — still cites stale `Static Entrypoint: /studio/bus-monitor.html`). |
 
 ### 2.3 Level 2 — Interactive CDP, Telemetry & Network-Egress Audit (`/tmp/whiteboard-audit-021/cdp_probe_v2.mjs`)
 
@@ -74,7 +74,7 @@ Executed strictly read-only against live `http://127.0.0.1:3000` (no mutating `P
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
+Command: `cd /opt/zoth-studio-v2 && npm test` → **`exit 0`**:
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools == `catalog.json`, `0` port collisions, `45` unique workstations).
 - `node --test scripts/test-dag-engine.mjs`: **PASS** (`8/8`).
 - `node --test scripts/test-ax-engine.mjs`: **PASS** (`10/10`, `zeroDriftScore: 100`).
@@ -107,11 +107,11 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 3. **DNS-rebinding `GET` bypass on Studio loopback API (`server/studio-api.mjs:928-947,1632-1654`, P1 — empirically verified).** `studioMiddleware()` only runs `isLocalRequest(req)` when `req.method !== 'GET' && req.method !== 'HEAD'` (`:944`). Empirically verified: `GET /api/studio/bridge` with `Host: evil.example.invalid` returns **`HTTP 200 OK`** (`1,209 B`), leaking local bridge health, channel endpoints, and counters (same applies to `/api/studio/status`, `/api/studio/fleet`, and `/api/studio/host`).
 4. **Missing dedicated Studio Bus NOC API & direct calls to wildcard-CORS `:8102` (`server/studio-api.mjs:1632-1654`; `src/components/tools/SovereignBridgeGodModeTool.jsx:123,141,152,177,215,822`, P1).**
    - No `/api/studio/bus` or `/api/studio/bridges` NOC telemetry endpoint exists (`404`).
-   - `SovereignBridgeGodModeTool` calls `http://127.0.0.1:8102/api/*` directly instead of Studio's same-origin `/api/studio/bridge*` routes; live `:8102` emits wildcard `Access-Control-Allow-Origin: *` (`~/NullAITech/sovereign-agent-bridge/src/sovereign_agent_bridge/ui_server.py:378`), allowing any browser tab on the internet to read/mutate `:8102`.
+   - `SovereignBridgeGodModeTool` calls `http://127.0.0.1:8102/api/*` directly instead of Studio's same-origin `/api/studio/bridge*` routes; live `:8102` emits wildcard `Access-Control-Allow-Origin: *` (`/opt/sovereign-agent-bridge/src/sovereign_agent_bridge/ui_server.py:378`), allowing any browser tab on the internet to read/mutate `:8102`.
 5. **Missing `FAQPage` JSON-LD & unprerendered `/tools/bus-monitor` (`src/config/site.js:56-61,263-269,629-833`, P1).**
    - Neither `/workstations/bus-monitor` nor `/bridges` emits `FAQPage` in its Schema.org `@graph`.
    - `/tools/bus-monitor` is absent from `getAllStaticRoutes()` (`site.js:263-269`), so raw `GET /tools/bus-monitor` returns homepage `<title>` and `canonical: https://zoth.nullai.tech`.
-6. **External Google Fonts egress via `:8102` iframe (`~/NullAITech/sovereign-agent-bridge/src/sovereign_agent_bridge/ui_server.py`, P1 — empirically verified).** While Studio `:3000` self-hosts WOFF2 fonts (`0` external requests on `/bridges`), visiting `/workstations/bus-monitor` or `/tools/bus-monitor` triggers **`7` external requests** to `fonts.googleapis.com` and `fonts.gstatic.com` inside the auto-embedded `:8102` iframe.
+6. **External Google Fonts egress via `:8102` iframe (`/opt/sovereign-agent-bridge/src/sovereign_agent_bridge/ui_server.py`, P1 — empirically verified).** While Studio `:3000` self-hosts WOFF2 fonts (`0` external requests on `/bridges`), visiting `/workstations/bus-monitor` or `/tools/bus-monitor` triggers **`7` external requests** to `fonts.googleapis.com` and `fonts.gstatic.com` inside the auto-embedded `:8102` iframe.
 
 ### L2 — Real Loopback NOC & Bus Telemetry vs Hardcoded / Fabricated Stats
 1. **CRITICAL: Undefined `fetchLiveState()` runtime crash on Gatekeeper toggle (`src/components/tools/SovereignBridgeGodModeTool.jsx:820-829`, P0).** Clicking any of the 8 AI Tool Gatekeeper chips fires `POST http://127.0.0.1:8102/api/agents/policy` and then calls `fetchLiveState()` (`:827`), which does not exist in the file (actual function is `fetchAgentMesh` at `:121`), throwing an uncaught `ReferenceError` silently swallowed by `catch {}` so the UI never refreshes.
@@ -156,7 +156,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 
 ### L5 — Copy, Honesty, Docs & Discoverability
 1. **CRITICAL: Broken Node.js quickstart commands for a Python repository (`src/pages/BridgesPage.jsx:45-52`; `server/studio-api.mjs:1648,1840`, P0).**
-   - `BridgesPage.jsx:48,51` prints `cd sovereign-agent-bridge && npm install` and `node server.js --help`. `~/NullAITech/sovereign-agent-bridge` has **zero `package.json` and zero `server.js`** — it is a zero-dependency Python package (`pyproject.toml`, `server.py`, `sovereign-agent-bridge` CLI).
+   - `BridgesPage.jsx:48,51` prints `cd sovereign-agent-bridge && npm install` and `node server.js --help`. `/opt/sovereign-agent-bridge` has **zero `package.json` and zero `server.js`** — it is a zero-dependency Python package (`pyproject.toml`, `server.py`, `sovereign-agent-bridge` CLI).
    - `server/studio-api.mjs:1648,1840` emits broken error hint `node server/bridge.js --port 8102` (file does not exist).
 2. **CRITICAL: Fabricated API routes, wrong crypto stack & missing `'bus-monitor'` entry in `toolsDocumentation.js:288-323` (P0).**
    - Describes `sovereign-agent-bridge` as `"Python asyncio WebSocket daemon ... with libsodium/Ed25519"` — actual implementation is stdlib `http.server` + `crypto_envelope.py` (`HKDF-SHA256` + `SHA256-CTR` + `HMAC-SHA256`, `dependencies = []`).
@@ -200,7 +200,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 
 - **Remediation Completed (EST / UTC):** `2026-11-26 10:27:07 EST` / `2026-11-26T15:27:07Z`
 - **Target Version:** `v2.3.0` (canonical route `/workstations/bus-monitor`, prerendered alias `/tools/bus-monitor` → canonical `https://zoth.nullai.tech/workstations/bus-monitor`, plus repaired `/bridges`)
-- **Live Daemons Safety:** `~/NullAITech/sovereign-agent-bridge` (`:8102`) and all sibling loopback daemons (`:8094`, `:5225`, `:8787`, `:11434`, `:18000`, `:8136`, etc.) remained untouched and running continuously; only `zoth-studio.service` (`:3000`) was synced (`dist/*` + `server/*` → `/opt/zoth-studio/`) and restarted (`active`).
+- **Live Daemons Safety:** `/opt/sovereign-agent-bridge` (`:8102`) and all sibling loopback daemons (`:8094`, `:5225`, `:8787`, `:11434`, `:18000`, `:8136`, etc.) remained untouched and running continuously; only `zoth-studio.service` (`:3000`) was synced (`dist/*` + `server/*` → `/opt/zoth-studio/`) and restarted (`active`).
 
 ### 6.1 P0 / P1 / P2 Closure Matrix
 
@@ -216,7 +216,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 
 ### 6.2 Post-Remediation Live Verification Evidence
 
-1. **Automated Tests & Secret Scan (`cd ~/NullAITech/zoth-studio-v2`)**:
+1. **Automated Tests & Secret Scan (`cd /opt/zoth-studio-v2`)**:
    - `npm test` → **`exit 0`**: `registry-check.py` (`85` tools / `0` collisions / `45` workstations), `test-dag-engine.mjs` (`8/8`), `test-ax-engine.mjs` (`10/10`, `zeroDriftScore: 100`), `test-brand-engine.mjs` (`7/7`), `test-bus-monitor-engine.mjs` (`8/8`), `test-arsenal.mjs` (`85/85`), `test-ground-truth.mjs` (`12/12`), `test-serve.mjs` (`all serve checks passed` incl. `GET` DNS-rebinding `403` + SSRF `400`), `test-routes.mjs` (`45/45` routes, `0` console errors).
    - `bash tools/scan-secrets.sh` → **`exit 0`** (`~70.01 MB` scanned, **`no leaks found`**).
 2. **Live `:3000` API, Security & Prerender Probes**:

@@ -8,8 +8,8 @@
 | **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Target repo source files and tracked/local `flight_recorder.db` untouched (`git status -sb` clean: `## main...origin/main`; `flight_recorder.db` SHA-256 unchanged: `9061045b8b75b751e93eeba9b99b0bcdaf7700214f72e1a0166b0bab3b73dcf9`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 00:17:36 EST` / `2026-11-26 05:17:36 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 00:22:50 EST` / `2026-11-26 05:22:50 UTC` |
-| **Repo & Git State** | `~/NullAITech/agent-flight-recorder` (`main` @ `137f163`, `origin=https://github.com/1nc0gn30/agent-flight-recorder.git`, **missing `NullAITech` remote**; `flight_recorder.db` (`147,456 B`) is untracked/gitignored) |
-| **Standalone Surfaces Tested** | On-demand `python3 ~/NullAITech/agent-flight-recorder/server.py --host 127.0.0.1 --port 8104 --db /tmp/afr-audit-008.db` (isolated temp SQLite DB; startup `140 ms`, RSS `23.4 MB`, strictly loopback `127.0.0.1:8104`; cleanly terminated and `:8104` confirmed idle at completion) |
+| **Repo & Git State** | `/opt/agent-flight-recorder` (`main` @ `137f163`, `origin=https://github.com/1nc0gn30/agent-flight-recorder.git`, **missing `NullAITech` remote**; `flight_recorder.db` (`147,456 B`) is untracked/gitignored) |
+| **Standalone Surfaces Tested** | On-demand `python3 /opt/agent-flight-recorder/server.py --host 127.0.0.1 --port 8104 --db /tmp/afr-audit-008.db` (isolated temp SQLite DB; startup `140 ms`, RSS `23.4 MB`, strictly loopback `127.0.0.1:8104`; cleanly terminated and `:8104` confirmed idle at completion) |
 | **Studio Surfaces Tested** | `http://127.0.0.1:3000/tools/agent-flight-recorder` & `http://127.0.0.1:3000/workstations/agent-flight-recorder` (live Studio PID `530452`, untouched) |
 | **Observed Versions (Drift)** | `2.5.0` (`package.json`, `cli.py --version`, `toolsData.js`, `public/api/*`, header badge `v2.5 SOVEREIGN`) vs **`0.1.0`** (`pyproject.toml:7`, `server.py:95` `/health` & `/api/health`, `public/index.html:952` header subtitle, `public/flight_deck.js:424` offline bundle generator) |
 | **Automated Test Baseline** | `PYTHONPATH=src python3 -m pytest -v tests` → **`23 passed in 1.53s`** (exit `0`), with zero coverage for `/api/ingest`, malformed query/JSON bodies, Origin port-suffix bypass, Host header validation, exporter XSS, or CLI subcommands |
@@ -33,7 +33,7 @@
 ### 2.1 Level 1 — Server Boot, REST APIs, Security & Storage Probes
 
 **On-Demand Boot Verification:**
-- Command: `python3 ~/NullAITech/agent-flight-recorder/server.py --host 127.0.0.1 --port 8104 --db /tmp/afr-audit-008.db`
+- Command: `python3 /opt/agent-flight-recorder/server.py --host 127.0.0.1 --port 8104 --db /tmp/afr-audit-008.db`
 - Observed: PID `691089`, startup **`140 ms`**, RSS **`23,380 KB` (`23.4 MB`)**, VSZ `192,408 KB`.
 - Listener verification (`ss -tlnp`): `127.0.0.1:8104` — strictly loopback-only (`0.0.0.0` not bound).
 - Shutdown verification: Terminated temporary PID `691089` cleanly via `trap` (and terminated Studio auto-spawned on-demand PID `693420` after Studio capture); confirmed `:8104` idle, `:3000` (PID `530452`) untouched, `flight_recorder.db` SHA-256 identical (`9061045b8b75b751e93eeba9b99b0bcdaf7700214f72e1a0166b0bab3b73dcf9`), and `git status -sb` clean (`## main...origin/main`).
@@ -70,12 +70,12 @@
 
 | Surface / Command | Observed Result |
 | :--- | :--- |
-| `agent-flight-recorder` (`4,663 B`, sha256 `86caf86e...`) | Identical across `/usr/local/bin/agent-flight-recorder`, `~/.local/bin/agent-flight-recorder`, `/usr/local/bin/zoth-flight-recorder`, and `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/agent-flight-recorder`. `agent-flight` symlinks to it in all 3 locations (chroot `zoth-flight-recorder` symlinks to `agent-flight`). Wrapper hardcodes `REPO_DIR = ~/NullAITech/agent-flight-recorder` (fails in ZothOS ISO where repo is in `/opt/agent-flight-recorder`) and prints wrong syntax `agent-flight export <session_id>` (missing `--session`). |
+| `agent-flight-recorder` (`4,663 B`, sha256 `86caf86e...`) | Identical across `/usr/local/bin/agent-flight-recorder`, `~/.local/bin/agent-flight-recorder`, `/usr/local/bin/zoth-flight-recorder`, and `/opt/zoth-os/config/includes.chroot/usr/local/bin/agent-flight-recorder`. `agent-flight` symlinks to it in all 3 locations (chroot `zoth-flight-recorder` symlinks to `agent-flight`). Wrapper hardcodes `REPO_DIR = /opt/agent-flight-recorder` (fails in ZothOS ISO where repo is in `/opt/agent-flight-recorder`) and prints wrong syntax `agent-flight export <session_id>` (missing `--session`). |
 | `agent-flight-recorder --version`, `--help`, `--status`, `--json` | All exit `0` (`v2.5.0`); `--json` probes `127.0.0.1:8104/health` and emits valid JSON (`daemon_live: false` when idle). |
-| `agent-flight-recorder bogus-cmd` vs `~/NullAITech/agent-flight-recorder/bin/agent-flight bogus-cmd` | Host wrapper exits **`0`** (silently ignores unknown args via `parse_known_args` + `payload nargs='*'`); repo `bin/agent-flight` (`310 B`, sha256 `de038e5b...`) properly exits **`2`** (`invalid choice`). |
-| `~/NullAITech/agent-flight-recorder/bin/agent-flight status --db /tmp/afr-cli-probe.db --json` | Exits `0`, emits real SQLite stats JSON (`service: "agent-flight-recorder"`, `version: "2.5.0"`, `online: false`, `stats`, `recent_sessions`). |
+| `agent-flight-recorder bogus-cmd` vs `/opt/agent-flight-recorder/bin/agent-flight bogus-cmd` | Host wrapper exits **`0`** (silently ignores unknown args via `parse_known_args` + `payload nargs='*'`); repo `bin/agent-flight` (`310 B`, sha256 `de038e5b...`) properly exits **`2`** (`invalid choice`). |
+| `/opt/agent-flight-recorder/bin/agent-flight status --db /tmp/afr-cli-probe.db --json` | Exits `0`, emits real SQLite stats JSON (`service: "agent-flight-recorder"`, `version: "2.5.0"`, `online: false`, `stats`, `recent_sessions`). |
 | `agent-flight-recorder-tui --json` | Exits `0`, emits **synthetic boilerplate** (`math.sin()` braille wave, `"audio_lufs": -14.0`, `"slug": "canvasui-html-effects"`, `"benchmark_ms": 0.446`). **Parity drift**: host/chroot copy (`3,827 B`, sha256 `36b925c5...`) differs from repo `bin/agent-flight-recorder-tui` (`3,724 B`, sha256 `1c0f1d78...`, missing `--status` & `parse_known_args`). |
-| `~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/system/agent-flight-recorder.service` | Uses `Type=simple`, `User=zoth`, `KillMode=process`, `ExecStart=/usr/local/bin/zoth-run-repo agent-flight-recorder /opt/zothos-ai-env/bin/python3 -m agent_flight_recorder.cli serve --host 127.0.0.1 --port 8104`. **Zero systemd hardening directives** (`NoNewPrivileges`, `ProtectSystem`, `PrivateTmp`, `RestrictAddressFamilies`, `MemoryMax` all absent). |
+| `/opt/zoth-os/config/includes.chroot/etc/systemd/system/agent-flight-recorder.service` | Uses `Type=simple`, `User=zoth`, `KillMode=process`, `ExecStart=/usr/local/bin/zoth-run-repo agent-flight-recorder /opt/zothos-ai-env/bin/python3 -m agent_flight_recorder.cli serve --host 127.0.0.1 --port 8104`. **Zero systemd hardening directives** (`NoNewPrivileges`, `ProtectSystem`, `PrivateTmp`, `RestrictAddressFamilies`, `MemoryMax` all absent). |
 | `diff -rq` repo vs chroot `/opt/agent-flight-recorder` | **Drifted**: chroot is missing `electron/` and `bin/agent-flight-recorder-tui`; `.gitignore`, `package.json`, `assets/hero-banner.svg`, `prompts/motion_graphics_showreel.md` differ; repo `public/assets/` totals **`45 MB`** (`85` files), of which **`42 MB`** (`73` files) are unused `gpu-*` artifacts. |
 | `git remote -v` & `public/api/*` | Only `origin` (`https://github.com/1nc0gn30/agent-flight-recorder.git`), **no `NullAITech` remote**. Static `public/api/{health,stats,status}` files serve fabricated metrics (`"frames_recorded": 24610, "merkle_root_verified": true`) when hosted via `serve:public` or Netlify. |
 
@@ -95,7 +95,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
 
 ### 2.4 Level 3 — Automated Test Baseline (`pytest`)
 
-- Command: `cd ~/NullAITech/agent-flight-recorder && PYTHONPATH=src python3 -m pytest -v tests`
+- Command: `cd /opt/agent-flight-recorder && PYTHONPATH=src python3 -m pytest -v tests`
 - Result: **`23 passed in 1.53s`** (exit `0`):
   - `test_bind_host.py` (`3/3`), `test_flight_recorder.py` (`9/9`), `test_origin_guard.py` (`2/2`), `test_static_traversal.py` (`9/9`).
 - **Observed Test Gaps:**
@@ -143,13 +143,13 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
    - `GET /api/sessions` ignores `?limit=`; `POST /api/export/bundle` returns `404` despite `README.md:92`; no JSON/CSV/Markdown export endpoints exist (with CSV formula-injection neutralization `= + - @`).
    - `server.py:95` hardcodes `"port": 8104` and `"version": "0.1.0"`.
 7. **`[P1]` CLI Wrapper, Boilerplate TUI, Systemd Hardening, Chroot & Asset Bloat**
-   - `/usr/local/bin/agent-flight-recorder:11,43,92` hardcodes `~/NullAITech/agent-flight-recorder`, silently exits `0` on unknown commands (`bogus-cmd`), and prints broken export syntax (`agent-flight export <session_id>`).
+   - `/usr/local/bin/agent-flight-recorder:11,43,92` hardcodes `/opt/agent-flight-recorder`, silently exits `0` on unknown commands (`bogus-cmd`), and prints broken export syntax (`agent-flight export <session_id>`).
    - `bin/agent-flight-recorder-tui` & `/usr/local/bin/agent-flight-recorder-tui` are `math.sin()` / `-14.0 LUFS` / `canvasui-html-effects` boilerplate with hash drift (`1c0f1d78...` vs `36b925c5...`).
-   - `~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/system/agent-flight-recorder.service` lacks `NoNewPrivileges=true`, `ProtectSystem=strict`, `PrivateTmp=true`, `RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX`, `ReadWritePaths=`.
+   - `/opt/zoth-os/config/includes.chroot/etc/systemd/system/agent-flight-recorder.service` lacks `NoNewPrivileges=true`, `ProtectSystem=strict`, `PrivateTmp=true`, `RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX`, `ReadWritePaths=`.
    - Chroot `/opt/agent-flight-recorder` is missing `electron/` and `bin/agent-flight-recorder-tui`; `public/assets/` carries `42 MB` of `73` unused `gpu-*` files; `public/api/{health,stats,status}` emit fake static metrics; `public/sitemap.xml:22` still contains `#paywall`; missing `NullAITech` remote.
 
 ### Level 2 — User & Live Telemetry Forensics Workflow
-1. **`[P0]` Studio God-Mode Deck Is 100% Disconnected Mock (`~/NullAITech/zoth-studio-v2/src/components/tools/AgentFlightRecorderGodModeTool.jsx:24-95, 176-434`)**
+1. **`[P0]` Studio God-Mode Deck Is 100% Disconnected Mock (`/opt/zoth-studio-v2/src/components/tools/AgentFlightRecorderGodModeTool.jsx:24-95, 176-434`)**
    - Zero `fetch()` calls to `http://127.0.0.1:8104`; displays 4 hardcoded fake steps (`zoth-conductor`, `hermes-agent`, `egress-sentinel`, `ui-verifier`) with non-cryptographic 64-bit `fnv1aHex` hashes mislabeled `"CRYPTOGRAPHIC MERKLE CHAIN TOPOLOGY"` and `"ZERO DRIFT VERIFIED"`. Meanwhile `EnclaveToolsSuite.jsx:1736` (`AgentFlightRecorderTool`) is orphaned/never imported.
 2. **`[P1]` Standalone Cockpit Missing Live SSE, Raw Event Inspector, Search/Filter & Real Exports (`public/flight_deck.js:73-252, 267-294, 418-461`)**
    - Never connects to `EventSource('/api/stream')` — newly ingested events do not appear live until full page reload.
@@ -190,7 +190,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
    - `public/og-banner.jpg` is an unbranded generic golden astrolabe image.
 
 ### Level 5 — Readability, Copy, Docs & Accessibility
-1. **`[P0]` Misleading `executionType: 'browser'` & Phantom MCP Tool (`~/NullAITech/zoth-studio-v2/src/data/toolsData.js:724`, `public/api/tools.json`, `toolsDocumentation.js:1188`, `workstations.js:226`)**
+1. **`[P0]` Misleading `executionType: 'browser'` & Phantom MCP Tool (`/opt/zoth-studio-v2/src/data/toolsData.js:724`, `public/api/tools.json`, `toolsDocumentation.js:1188`, `workstations.js:226`)**
    - `toolsData.js:724` and `public/api/tools.json` declare `executionType: 'browser'` and `runtimes: ["browser", "webgpu", "cli", "zero-egress"]`, causing Studio to show *"✓ Runs 100% in your browser — no local install or backend required"* right next to *"● Local Daemon Reachable (:8104)"*. Should be `executionType: 'local-daemon'` with accurate `runtimes: ['local-daemon', 'cli', 'mcp']` once MCP stdio server is implemented.
    - `toolsDocumentation.js:1188` documents phantom MCP tool `flight_recorder_scrub` — zero MCP server or tool handler exists in `agent-flight-recorder`.
    - `workstations.js:226` points `path` to `/studio/agent-flight.html`, which returns **`HTTP 404`** (`9 B`); should point to `/tools/agent-flight-recorder` (matching `agent-capsule-jail` at line `237`).
@@ -208,12 +208,12 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
 - **P0-2 (`src/agent_flight_recorder/server.py`, `storage.py`)**: Auto-create missing `sessions` row on `POST /api/ingest` when an explicit `session_id` (such as `capsule-jail-audit`) does not yet exist; enable SQLite `PRAGMA journal_mode=WAL`, `PRAGMA foreign_keys=ON`, `PRAGMA busy_timeout=5000`; return `404` JSON cleanly if `/api/export/bundle` references an unknown session; sanitize `Content-Disposition` filename.
 - **P0-3 (`src/agent_flight_recorder/server.py`)**: Guard query params (`offset_ms`, `limit`), enforce `MAX_BODY_BYTES` (e.g., `1 MiB` -> `413 Payload Too Large`), reject invalid or non-dict JSON with `400 Bad Request`, fix `Path.is_relative_to()` static containment returning `403` on traversal probes, and implement `GET /api/events`, `GET /api/events/stream` alias, and `POST /api/export/bundle` + JSON/CSV/Markdown export endpoints (with CSV formula-prefix escaping).
 - **P0-4 (`src/agent_flight_recorder/exporter.py`, `public/flight_deck.js`)**: Escape `<` as `\u003c` (and `>` / `&` / `\u2028` / `\u2029`) in `<script>` JSON payloads and HTML-escape `session_id`, `title`, and `command` in both `exporter.py` and `flight_deck.js` offline bundle exports; replace fake `"Valid Cryptographic Seal"` with real SHA-256 hash-chain (`prev_hash` / `event_hash`) stored in SQLite and verified via `GET /api/verify/<session_id>`.
-- **P0-5 (`~/NullAITech/zoth-studio-v2/src/components/tools/AgentFlightRecorderGodModeTool.jsx`, `toolsData.js`, `workstations.js`, `toolsDocumentation.js`, `public/api/tools.json`)**: Wire `AgentFlightRecorderGodModeTool.jsx` live to `http://127.0.0.1:8104` (sessions, timeline, scrub, ingest, verify hash chain, export) with honest offline state (removing fake `INITIAL_STEPS` / `fnv1aHex` mock); remove dead `AgentFlightRecorderTool` in `EnclaveToolsSuite.jsx`; update `executionType: 'local-daemon'`, fix `workstations.js:226` `path` to `/tools/agent-flight-recorder`, and implement real stdio JSON-RPC 2.0 MCP server (`agent-flight mcp`) backing `flight_recorder_scrub` (plus `flight_recorder_sessions`, `flight_recorder_ingest`, `flight_recorder_verify`).
+- **P0-5 (`/opt/zoth-studio-v2/src/components/tools/AgentFlightRecorderGodModeTool.jsx`, `toolsData.js`, `workstations.js`, `toolsDocumentation.js`, `public/api/tools.json`)**: Wire `AgentFlightRecorderGodModeTool.jsx` live to `http://127.0.0.1:8104` (sessions, timeline, scrub, ingest, verify hash chain, export) with honest offline state (removing fake `INITIAL_STEPS` / `fnv1aHex` mock); remove dead `AgentFlightRecorderTool` in `EnclaveToolsSuite.jsx`; update `executionType: 'local-daemon'`, fix `workstations.js:226` `path` to `/tools/agent-flight-recorder`, and implement real stdio JSON-RPC 2.0 MCP server (`agent-flight mcp`) backing `flight_recorder_scrub` (plus `flight_recorder_sessions`, `flight_recorder_ingest`, `flight_recorder_verify`).
 
 ### P1 — UX, Dual-Theme UI, CLI/Chroot Parity & Guardrail Hygiene
 - **P1-1 (`public/index.html`, `public/flight_deck.js`, `public/wave.css`)**: Add full Light/Dark dual-theme support (`?theme=light|dark`, `prefers-color-scheme`, toggle, `?embed=1` compact Studio iframe chrome), collapse duplicate coffee/header bars into one clean header with unified `v2.6.0` version, fix all mobile `<44 px` tap targets (`1x`/`2x`/`4x`, scrubber hit area, buttons, links), remove broken `.lock-overlay` CSS + Google Fonts external CDN (use local/system font stack), and remove `sovereign-upgrade.js` / `42 MB` of `73` unused `gpu-*` assets + fake `public/api/*` files + `#paywall` from `sitemap.xml`.
 - **P1-2 (`public/flight_deck.js`)**: Remove hardcoded `port === "8104"` check (probe `/api/health` on `window.location.origin`), subscribe to `/api/stream` SSE for live updates, add raw timeline event inspector with type/severity filter & text search (showing `capsule_execution`, `file_mutation`, `system_metric`), fix Play-from-end rewind, remove duplicate `#sessionSelect` listener leak, and add real JSON/CSV/Markdown/HTML export buttons.
-- **P1-3 (CLI, TUI, Systemd, Chroot & Electron)**: Replace boilerplate `agent-flight-recorder-tui` with real SQLite + `:8104` telemetry TUI; fix `/usr/local/bin/agent-flight-recorder` (reject unknown subcommands with exit `2`, auto-detect `/opt/agent-flight-recorder` vs `~/NullAITech/agent-flight-recorder`, fix `export --session` help text); sync host `/usr/local/bin`, `~/.local/bin`, and `zoth-os` chroot (`/usr/local/bin` + `/opt/agent-flight-recorder`); harden `agent-flight-recorder.service`; fix `electron/main.cjs` (`sandbox: true`, clean child shutdown on quit).
+- **P1-3 (CLI, TUI, Systemd, Chroot & Electron)**: Replace boilerplate `agent-flight-recorder-tui` with real SQLite + `:8104` telemetry TUI; fix `/usr/local/bin/agent-flight-recorder` (reject unknown subcommands with exit `2`, auto-detect `/opt/agent-flight-recorder` vs `/opt/agent-flight-recorder`, fix `export --session` help text); sync host `/usr/local/bin`, `~/.local/bin`, and `zoth-os` chroot (`/usr/local/bin` + `/opt/agent-flight-recorder`); harden `agent-flight-recorder.service`; fix `electron/main.cjs` (`sandbox: true`, clean child shutdown on quit).
 - **P1-4 (Brand Assets & Attribution)**: Regenerate clean `public/assets/banner.png` (`og:image`), remove stale `og-flight-recorder.png` (`FOUNDING LIFETIME: 9`) and unbranded `og-banner.jpg`, align version to `2.6.0` across `package.json`, `pyproject.toml`, `/health`, CLI, and Studio, add `NullAITech` git remote, and unify attribution to `Neal Frazier Tech (@1nc0gn30) • NullAI Platform`.
 
 ### P2 — Engineering Polish & Test Coverage
@@ -235,8 +235,8 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
 
 - **Remediation Start (EST / UTC):** `2026-11-26 00:28:39 EST` / `2026-11-26 05:28:39 UTC`
 - **Remediation Completion (EST / UTC):** `2026-11-26 00:45:39 EST` / `2026-11-26 05:45:39 UTC`
-- **Unified Release Version:** `v2.6.0` across `package.json`, `pyproject.toml`, `src/agent_flight_recorder/__init__.py`, `server.py` (`/health` & `/api/health`), `cli.py`, CLI wrapper, live TUI, `public/index.html`, `public/assets/banner.png`, `~/NullAITech/zoth-studio-v2/src/data/toolsData.js`, and `~/NullAITech/zoth-studio-v2/public/api/tools.json`.
-- **On-Demand Server & DB Hygiene:** Verified against isolated temp `python3 ~/NullAITech/agent-flight-recorder/server.py --host 127.0.0.1 --port 8104 --db /tmp/afr-v2-verify.db`; temporary PID cleanly terminated and port `:8104` confirmed idle (`PORT_8104_IDLE_CONFIRMED`) at completion.
+- **Unified Release Version:** `v2.6.0` across `package.json`, `pyproject.toml`, `src/agent_flight_recorder/__init__.py`, `server.py` (`/health` & `/api/health`), `cli.py`, CLI wrapper, live TUI, `public/index.html`, `public/assets/banner.png`, `/opt/zoth-studio-v2/src/data/toolsData.js`, and `/opt/zoth-studio-v2/public/api/tools.json`.
+- **On-Demand Server & DB Hygiene:** Verified against isolated temp `python3 /opt/agent-flight-recorder/server.py --host 127.0.0.1 --port 8104 --db /tmp/afr-v2-verify.db`; temporary PID cleanly terminated and port `:8104` confirmed idle (`PORT_8104_IDLE_CONFIRMED`) at completion.
 
 ### Before / After 5-Level Scorecard (`v1` -> `v2`)
 
@@ -251,7 +251,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
 
 ### Verified Check Matrix (`v2`)
 
-- **Backend & Security Tests (`~/NullAITech/agent-flight-recorder`):** `PYTHONPATH=src python3 -m pytest -v tests` → **`31 passed in 2.13s`** (`0` failures).
+- **Backend & Security Tests (`/opt/agent-flight-recorder`):** `PYTHONPATH=src python3 -m pytest -v tests` → **`31 passed in 2.13s`** (`0` failures).
 - **Live HTTP Security & Export Probes (`127.0.0.1:8104`):**
   - `GET /health` → `200 OK` (`port: 8104`, `version: "2.6.0"`)
   - `OPTIONS` & `POST /api/ingest` (`Origin: http://127.0.0.1:8104.example.invalid`) → **`403`** (zero `ACAO`)
@@ -265,9 +265,9 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-008/cdp_probe.mjs`, sav
   - `agent-flight-recorder-tui --once` / `--json` → live `:8104` + offline SQLite fallback (`2.6.0`, zero synthetic boilerplate)
   - `agent-flight-recorder mcp` → verified `initialize`, `tools/list` (`flight_recorder_scrub`, `flight_recorder_sessions`, `flight_recorder_ingest`, `flight_recorder_verify`), and `tools/call`
 - **Zoth Studio v2 & ZothOS:**
-  - `cd ~/NullAITech/zoth-studio-v2 && npm run build && rsync -a --delete dist/ /opt/zoth-studio/dist/ && npm test` → **39/39 routes passed (`0` console errors)** + `PASS test-routes.mjs`
-  - `cd ~/NullAITech/zoth-os && python3 -m pytest -q` → **`12 passed in 7.07s`**
-- **Visual Captures Inspected via `read_file`:** All 12 triple-viewport stills (`/tmp/whiteboard-audit-008-v2/{standalone-dark,standalone-light,studio-light,studio-dark}/*.jpg`), both Studio God-Mode Deck stills (`studio_godmode_{light,dark}.jpg`), and `~/NullAITech/agent-flight-recorder/public/assets/banner.png` (`1200×630` PNG) visually verified clean.
+  - `cd /opt/zoth-studio-v2 && npm run build && rsync -a --delete dist/ /opt/zoth-studio/dist/ && npm test` → **39/39 routes passed (`0` console errors)** + `PASS test-routes.mjs`
+  - `cd /opt/zoth-os && python3 -m pytest -q` → **`12 passed in 7.07s`**
+- **Visual Captures Inspected via `read_file`:** All 12 triple-viewport stills (`/tmp/whiteboard-audit-008-v2/{standalone-dark,standalone-light,studio-light,studio-dark}/*.jpg`), both Studio God-Mode Deck stills (`studio_godmode_{light,dark}.jpg`), and `/opt/agent-flight-recorder/public/assets/banner.png` (`1200×630` PNG) visually verified clean.
 
 ## 7. Post-Marathon Enhancement (`v2.7.0` — Session Digest Strip, 2026-12-01)
 

@@ -32,7 +32,7 @@ export const workstations = [
     executionType: "hybrid",
     version: "2.3.0",
     pullCommand: "zoth open ide",
-    description: "Hybrid zero-egress code workstation combining a multi-file browser editor, multi-language AST/symbol outline extractor, deterministic static security and hygiene linter, LCS unified diff/patch workbench, pure recursive-descent expression evaluator (zero eval), and read-only loopback :3000 host toolchain and ~/NullAITech/ file inspection.",
+    description: "Hybrid zero-egress code workstation combining a multi-file browser editor, multi-language AST/symbol outline extractor, deterministic static security and hygiene linter, LCS unified diff/patch workbench, pure recursive-descent expression evaluator (zero eval), and read-only loopback :3000 host toolchain and /opt/ file inspection.",
     alsoInApp: "/workstations/ide"
   },
   {
@@ -157,7 +157,7 @@ export const workstations = [
     executionType: "hybrid",
     version: "2.3.0",
     pullCommand: "zoth open github-tool",
-    description: "Hybrid dual-org GitHub Ops workstation probing local git/gh/gpg/ssh toolchains and ~/NullAITech/ dual-org (NullAITech + 1nc0gn30) repository parity over loopback :3000 with zero token reads, paired with 100% offline browser git status/remote auditing, Conventional Commit release synthesis, GitHub Actions CI-gate linting, and SSH/GPG commit-signing playbook generation.",
+    description: "Hybrid dual-org GitHub Ops workstation probing local git/gh/gpg/ssh toolchains and /opt/ dual-org (NullAITech + 1nc0gn30) repository parity over loopback :3000 with zero token reads, paired with 100% offline browser git status/remote auditing, Conventional Commit release synthesis, GitHub Actions CI-gate linting, and SSH/GPG commit-signing playbook generation.",
     alsoInApp: "/workstations/github-tool"
   },
   {
@@ -467,7 +467,7 @@ export const workstations = [
     type: "cockpit",
     executionType: "hybrid",
     version: "2.3.0",
-    description: "Hybrid loopback Connectors Hub probing local AI inference providers (:18000, :11434, :1234, :8000), CLI agent harnesses (hermes, agy, claude, codex, gemini, opencode), core Zoth bridges, and sanitized local MCP servers across the 85-tool ecosystem with zero-secret-leakage config generation.",
+    description: "Hybrid loopback Connectors Hub. Cloud agents from Hermes Agent by Nous Research or AGY are the primary path. Claude Code, Codex, Gemini CLI, and OpenCode stay probed, along with local AI providers (:18000, :11434, :1234, :8000), core Zoth bridges, and sanitized local MCP servers across the 85-tool ecosystem with zero-secret-leakage config generation.",
     alsoInApp: "/workstations/connectors",
     pullCommand: "zoth open connectors"
   },

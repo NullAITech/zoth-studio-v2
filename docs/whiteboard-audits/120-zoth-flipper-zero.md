@@ -1,6 +1,6 @@
 # #120 zoth-flipper-zero — 9.6/10 PASS (bomb caps + shadow detection)
 
-- slug: `zoth-flipper-zero` · repo: `~/NullAITech/zoth-flipper-zero` (no HTTP, no daemon)
+- slug: `zoth-flipper-zero` · repo: `/opt/zoth-flipper-zero` (no HTTP, no daemon)
 - audited surface: `scripts/verify_zoth_flipper_bundle.py` (467-line read-only
   `.tgz` flash-safety verifier) over the two shipped f7 bundles
 - verdict: **PASS 9.6/10** — L1 9.6 · L2 9.6 · L3 9.8 · L4 9.5 · L5 9.5.

@@ -43,7 +43,7 @@
 
 | # | Severity | Finding (`v1`) | Fix (`v2`) | Files |
 | :---: | :---: | :---: | :---: | :---: |
-| F-064-01 | **P2** | `TOOLS_GUIDE.md` prescribed two models that don't exist here (`llama3.3:70b` un-runnable on 4 GB VRAM) | Replaced with the real on-box inventory + residency policy + honest offload caveat | `~/NullAITech/zoth-os/docs/TOOLS_GUIDE.md` |
+| F-064-01 | **P2** | `TOOLS_GUIDE.md` prescribed two models that don't exist here (`llama3.3:70b` un-runnable on 4 GB VRAM) | Replaced with the real on-box inventory + residency policy + honest offload caveat | `/opt/zoth-os/docs/TOOLS_GUIDE.md` |
 
 Live-state note (not a defect): the warm probe seated `zoth-fast` (986 MB) into resident slot 2/2 — the unit's documented intended state, which boot had never achieved. No eviction occurred (`qwen2.5:0.5b` undisturbed).
 

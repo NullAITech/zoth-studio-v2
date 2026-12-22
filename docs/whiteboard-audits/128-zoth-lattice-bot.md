@@ -1,6 +1,6 @@
 # #128 `zoth-lattice-bot` — Lattice Bot Host Control Plane + Wardrive
 
-- **Roster:** `#128` · Ecosystem Repo · `bot` · repo `~/NullAITech/zoth-lattice-bot`
+- **Roster:** `#128` · Ecosystem Repo · `bot` · repo `/opt/zoth-lattice-bot`
   (**no git repo / no remote** — plain directory like `zoth-fast`; working tree
   only, owner must create/attach a repo)
 - **Surface audited:** `host/zoth_os_server.py` (web control + BLE keyboard

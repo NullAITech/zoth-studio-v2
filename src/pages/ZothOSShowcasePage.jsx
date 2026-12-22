@@ -55,7 +55,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Amnesic & Tor Ghostmode Edition',
-    zoth: 'zoth ghost + ZothOS-Lite v1.2 RAM-only edition',
+    zoth: 'zoth ghost + ZothOS-Lite v1.3 RAM-only edition',
     kali: 'Manual setup',
     parrot: 'AnonSurf',
     ubuntu: 'None',
@@ -76,7 +76,7 @@ export default function ZothOSShowcasePage() {
   return (
     <LocalSystemDossier
       tone="gold"
-      kicker="ZOTH OS v3.4.0 & ZOTHOS-LITE v1.2"
+      kicker="ZOTH OS v3.4.0 & ZOTHOS-LITE v1.3"
       badges={['DEBIAN 13 TRIXIE', 'KDE PLASMA 6', `${microTools.length} TOOLS PRE-INSTALLED`]}
       title="The Sovereign AI & Security"
       accentWord="Linux Distribution."
@@ -95,7 +95,7 @@ export default function ZothOSShowcasePage() {
       overviewTitle="Two Purpose-Built Editions: Workstation & Amnesic Lite"
       overviewParagraphs={[
         'ZothOS v3.4.0 is our full Debian 13 (Trixie) + KDE Plasma 6 workstation distribution engineered by NullAI. It combines offensive and defensive security tooling with local-first AI runtimes—binding Ollama strictly to 127.0.0.1, starting UFW in default-deny mode, and keeping all 163 cataloged MCP servers disabled until explicitly enabled by the operator.',
-        'For air-gapped or RAM-only boot workflows, ZothOS-Lite v1.2 (1nc0gn30/zothos-lite) provides a monochrome, Tails-inspired amnesic live environment with zero persistent disk writes.',
+        'For air-gapped or RAM-only boot workflows, ZothOS-Lite v1.3 (1nc0gn30/zothos-lite) provides a monochrome, Tails-inspired amnesic live environment with zero persistent disk writes.',
       ]}
       pipelineSteps={[
         {
@@ -114,7 +114,7 @@ export default function ZothOSShowcasePage() {
       specs={[
         { key: 'Base System', value: 'Debian 13 (Trixie) x86_64' },
         { key: 'Desktop Shell', value: 'KDE Plasma 6 (4 Deterministic Folders)' },
-        { key: 'Lite Edition', value: 'ZothOS-Lite v1.2 (Amnesic Monotone)' },
+        { key: 'Lite Edition', value: 'ZothOS-Lite v1.3 (Amnesic Monotone)' },
         { key: 'Firewall Posture', value: 'UFW Default-Deny + Loopback Only' },
         { key: 'Preloaded Arsenal', value: 'All 80 Zoth Studio CLI & Daemon Tools' },
         { key: 'MCP Catalog', value: '163 Servers Indexed (All Off by Default)' },
@@ -152,7 +152,7 @@ export default function ZothOSShowcasePage() {
         },
         {
           tag: 'AMNESIC LITE',
-          title: 'ZothOS-Lite v1.2 Companion ISO',
+          title: 'ZothOS-Lite v1.3 Companion ISO',
           desc: 'Dedicated monochrome, RAM-only toram boot profile for ephemeral research sessions that leave zero trace on host storage.',
         },
         {
@@ -161,7 +161,7 @@ export default function ZothOSShowcasePage() {
           desc: 'Four clean desktop folders, eight named virtual desktops, and multi-size SWCursor-safe Xcursor themes verified across bare metal and KVM.',
         },
       ]}
-      funnelToolTitle="ZothOS v3.4.0 & ZothOS-Lite v1.2"
+      funnelToolTitle="ZothOS v3.4.0 & ZothOS-Lite v1.3"
       funnelToolTag="SOVEREIGN LINUX OS"
       funnelToolDesc="Debian 13 + KDE Plasma 6 operating system pre-loaded with all 80 Zoth Studio tools, local LLM runtimes, and security parity."
     >

@@ -26,7 +26,7 @@
     {
       "name": "Zoth Studio v2",
       "url": "https://zoth.nullai.tech",
-      "role": "Local-first AI studio: 88 free open-access tools (43 in-browser/WebGPU + 45 local CLI/daemon/hybrid, 87 public GitHub repos) & 45 workstations"
+      "role": "Local-first AI studio: 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon, 87 public GitHub repos) & 45 workstations"
     },
     {
       "name": "ZothOS v3.4.0",
@@ -34,9 +34,9 @@
       "role": "Debian 13 + KDE Plasma 6 AI workstation OS running 23 resident loopback daemons"
     },
     {
-      "name": "ZothOS-Lite v1.2",
+      "name": "ZothOS-Lite v1.3",
       "url": "https://zothos-lite.nullai.tech",
-      "role": "Amnesic Monotone Live USB/ISO (toram) shipping 56 curated models across 8 providers"
+      "role": "Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers"
     },
     {
       "name": "Zoth Civilization v3.0",

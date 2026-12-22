@@ -35,7 +35,18 @@ import sys
 import time
 
 HOME = os.path.expanduser("~")
-ROOT = os.path.join(HOME, "NullAITech")
+
+def _product_root() -> str:
+    explicit = (os.environ.get("NULLAITECH_ROOT") or "").strip()
+    if explicit:
+        return explicit
+    dev = (os.environ.get("ZOTH_SRC_ROOT") or os.environ.get("ZOTH_DEV_ROOT") or "/mnt/zoth-dev").strip() or "/mnt/zoth-dev"
+    for root in (dev, "/opt", "/opt/zoth"):
+        if os.path.isdir(os.path.join(root, "zoth-studio-v2")) or os.path.isdir(os.path.join(root, "zoth-os")):
+            return root
+    return "/opt/zoth"
+
+ROOT = _product_root()
 SURFACES = [
     ("chroot", os.path.join(ROOT, "zoth-os", "config", "includes.chroot", "usr", "local", "bin")),
     ("usr_local", "/usr/local/bin"),

@@ -2,7 +2,7 @@
 
 - **Roster:** `#135` · OS App · `desktop` · on-demand ·
   `chroot /opt/zoth-nexus-app` (source:
-  `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-nexus-app/`, in-sync
+  `/opt/zoth-os/config/includes.chroot/opt/zoth-nexus-app/`, in-sync
   working copy; **no git repo / no remote** — working tree only)
 - **Stack:** Electron (`main.js` 153-tool DB + sudo provisioner IPC,
   `preload.js` 6-send/7-receive bridge, `app.js` registry UI, `index.html`)

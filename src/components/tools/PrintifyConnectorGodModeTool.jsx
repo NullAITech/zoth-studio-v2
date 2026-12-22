@@ -455,7 +455,7 @@ export default function PrintifyConnectorGodModeTool() {
 
   const cliCommands = useMemo(
     () => `# Launch Printify Connector local daemon (port 8115, reads ~/.config/zothos/printify.env)
-cd ~/NullAITech/printify-connector && python3 server.py --port 8115
+cd /opt/printify-connector && python3 server.py --port 8115
 
 # Verify Printify CLI & local API health
 printify-connector status

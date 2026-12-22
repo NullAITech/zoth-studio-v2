@@ -4016,7 +4016,7 @@ export function ZothWebgenLauncherTool() {
                 </Typography>
                 <Button
                   size="small"
-                  onClick={() => handleCopy(`cd ~/NullAITech/zoth-webgen && node cli.js --name ${appName} --framework ${framework} --archetype ${archetype}`, setCopiedCmd)}
+                  onClick={() => handleCopy(`cd /opt/zoth-webgen && node cli.js --name ${appName} --framework ${framework} --archetype ${archetype}`, setCopiedCmd)}
                   startIcon={copiedCmd ? <CheckIcon sx={{ fontSize: 13 }} /> : <ContentCopyIcon sx={{ fontSize: 13 }} />}
                   sx={{ fontFamily: mono, fontSize: '0.65rem', py: 0.2 }}
                 >
@@ -4024,7 +4024,7 @@ export function ZothWebgenLauncherTool() {
                 </Button>
               </Box>
               <Typography sx={{ fontFamily: mono, fontSize: '0.74rem', color: '#38BDF8', fontWeight: 600, wordBreak: 'break-all' }}>
-                cd ~/NullAITech/zoth-webgen && node cli.js --name {appName} --framework {framework} --archetype {archetype}
+                cd /opt/zoth-webgen && node cli.js --name {appName} --framework {framework} --archetype {archetype}
               </Typography>
             </Box>
 
@@ -4244,7 +4244,7 @@ export function ZothSwarmMultiplexerLauncherTool() {
                 </Typography>
                 <Button
                   size="small"
-                  onClick={() => handleCopy(`cd ~/NullAITech/zoth-swarm-multiplexer && node engine.js --swarm 21 --consensus ${quorum / 100}`, setCopiedCmd)}
+                  onClick={() => handleCopy(`cd /opt/zoth-swarm-multiplexer && node engine.js --swarm 21 --consensus ${quorum / 100}`, setCopiedCmd)}
                   startIcon={copiedCmd ? <CheckIcon sx={{ fontSize: 13 }} /> : <ContentCopyIcon sx={{ fontSize: 13 }} />}
                   sx={{ fontFamily: mono, fontSize: '0.65rem', py: 0.2 }}
                 >
@@ -4252,7 +4252,7 @@ export function ZothSwarmMultiplexerLauncherTool() {
                 </Button>
               </Box>
               <Typography sx={{ fontFamily: mono, fontSize: '0.74rem', color: '#38BDF8', fontWeight: 600, wordBreak: 'break-all' }}>
-                cd ~/NullAITech/zoth-swarm-multiplexer && node engine.js --swarm 21 --consensus {quorum / 100}
+                cd /opt/zoth-swarm-multiplexer && node engine.js --swarm 21 --consensus {quorum / 100}
               </Typography>
             </Box>
 
@@ -4423,7 +4423,7 @@ export function ZothCivilizationLauncherTool() {
                 </Typography>
                 <Button
                   size="small"
-                  onClick={() => handleCopy(`cd ~/NullAITech/zoth-civilization && ENABLE_KOKORO_VOICE=0 node server.js`, setCopiedCmd)}
+                  onClick={() => handleCopy(`cd /opt/zoth-civilization && ENABLE_KOKORO_VOICE=0 node server.js`, setCopiedCmd)}
                   startIcon={copiedCmd ? <CheckIcon sx={{ fontSize: 13 }} /> : <ContentCopyIcon sx={{ fontSize: 13 }} />}
                   sx={{ fontFamily: mono, fontSize: '0.65rem', py: 0.2 }}
                 >
@@ -4431,7 +4431,7 @@ export function ZothCivilizationLauncherTool() {
                 </Button>
               </Box>
               <Typography sx={{ fontFamily: mono, fontSize: '0.74rem', color: '#38BDF8', fontWeight: 600, wordBreak: 'break-all' }}>
-                cd ~/NullAITech/zoth-civilization && ENABLE_KOKORO_VOICE=0 node server.js
+                cd /opt/zoth-civilization && ENABLE_KOKORO_VOICE=0 node server.js
               </Typography>
             </Box>
 
@@ -4653,7 +4653,7 @@ export function LikenessDeskTool() {
                 </Typography>
                 <Button
                   size="small"
-                  onClick={() => handleCopy(`cd ~/NullAITech/likeness-desk && node server.js`, setCopiedCmd)}
+                  onClick={() => handleCopy(`cd /opt/likeness-desk && node server.js`, setCopiedCmd)}
                   startIcon={copiedCmd ? <CheckIcon sx={{ fontSize: 13 }} /> : <ContentCopyIcon sx={{ fontSize: 13 }} />}
                   sx={{ fontFamily: mono, fontSize: '0.65rem', py: 0.2 }}
                 >
@@ -4661,7 +4661,7 @@ export function LikenessDeskTool() {
                 </Button>
               </Box>
               <Typography sx={{ fontFamily: mono, fontSize: '0.74rem', color: '#38BDF8', fontWeight: 600, wordBreak: 'break-all' }}>
-                cd ~/NullAITech/likeness-desk && node server.js
+                cd /opt/likeness-desk && node server.js
               </Typography>
             </Box>
 
@@ -4963,7 +4963,7 @@ export default function ${pascal}() {
                   size="small"
                   onClick={() => handleCopy(
                     isLocalHost
-                      ? 'cd ~/NullAITech/bolt.diy && pnpm run dev'
+                      ? 'cd /opt/bolt.diy && pnpm run dev'
                       : 'git clone https://github.com/1nc0gn30/zoth-webgen.git && cd zoth-webgen && pnpm install && pnpm run dev',
                     setCopiedCmd
                   )}
@@ -4975,7 +4975,7 @@ export default function ${pascal}() {
               </Box>
               <Typography sx={{ fontFamily: mono, fontSize: '0.74rem', color: '#38BDF8', fontWeight: 600, wordBreak: 'break-all' }}>
                 {isLocalHost
-                  ? 'cd ~/NullAITech/bolt.diy && pnpm run dev'
+                  ? 'cd /opt/bolt.diy && pnpm run dev'
                   : 'git clone https://github.com/1nc0gn30/zoth-webgen.git && cd zoth-webgen && pnpm run dev'}
               </Typography>
             </Box>

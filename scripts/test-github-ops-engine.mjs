@@ -76,7 +76,7 @@ test('redactSensitiveOutput scrubs home paths, embedded remote credentials, toke
   assert.ok(!clean.includes(fakeOpenAi));
   assert.ok(!clean.includes(fakeAws));
   assert.ok(!clean.includes('BEGIN OPENSSH PRIVATE KEY'));
-  assert.ok(clean.includes('~/NullAITech/zoth-studio-v2'));
+  assert.ok(clean.includes('/opt/zoth-studio-v2'));
   assert.ok(clean.includes('https://[REDACTED_CRED]@github.com/NullAITech/zoth-studio-v2.git'));
   assert.ok(clean.includes('[REDACTED_TOKEN]'));
   assert.ok(clean.includes('[REDACTED_PRIVATE_KEY]'));

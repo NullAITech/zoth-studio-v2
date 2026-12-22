@@ -1,7 +1,7 @@
 # #124 `zoth-gold-glow` — Zoth Gold Aura Cursor Overlay (Electron, autostart)
 
 - **Roster:** `#124` · OS App · `autostart` · generated · `chroot /opt/zoth-gold-glow`
-- **Source:** `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-gold-glow/`
+- **Source:** `/opt/zoth-os/config/includes.chroot/opt/zoth-gold-glow/`
   (`main.js`, `preload.js`, `renderer.js`, `index.html`, `package.json`,
   `tests/glow.test.mjs`) · CLI `/usr/local/bin/zoth-glow` · autostart
   `config/includes.chroot/etc/xdg/autostart/zoth-gold-glow.desktop`

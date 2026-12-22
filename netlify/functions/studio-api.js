@@ -110,7 +110,7 @@ export async function handler(event, context) {
         services: {
           swarm: {
             name: 'Swarm multiplexer',
-            port: 8989,
+            port: 8141,
             up: true,
             detail: { mode: 'Local Multiplexer', agents: 21 }
           },
@@ -128,7 +128,7 @@ export async function handler(event, context) {
           },
           azoth: {
             name: 'Azoth local agent',
-            port: 8790,
+            port: 8136,
             up: true,
             detail: { role: 'Prime Alchemist Orchestrator' }
           },

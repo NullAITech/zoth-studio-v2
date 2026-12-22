@@ -2,7 +2,7 @@
 
 - **Roster:** `#134` · OS App · `desktop` · on-demand ·
   `chroot /opt/zoth-music-app` (source:
-  `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-music-app/, in-sync
+  `/opt/zoth-os/config/includes.chroot/opt/zoth-music-app/, in-sync
   working copy; **no git repo / no remote** — working tree only)
 - **Stack:** Electron (`main.js` track-list IPC, `preload.js` 1+1 channel
   bridge, `app.js` player + canvas visualizer, `index.html` deck)

@@ -266,10 +266,10 @@ export default function ConnectorsHubGodModeTool() {
     [snapshot.providers, statusFilter, searchQuery]
   );
 
-  const filteredHarnesses = useMemo(
-    () => filterConnectors(snapshot.harnesses, { status: statusFilter, query: searchQuery }),
-    [snapshot.harnesses, statusFilter, searchQuery]
-  );
+  const filteredHarnesses = useMemo(() => {
+    const rows = filterConnectors(snapshot.harnesses, { status: statusFilter, query: searchQuery });
+    return [...rows].sort((a, b) => (a?.role === 'primary' ? 0 : 1) - (b?.role === 'primary' ? 0 : 1));
+  }, [snapshot.harnesses, statusFilter, searchQuery]);
 
   const filteredBridges = useMemo(
     () => filterConnectors(snapshot.bridges, { status: 'ALL', query: mcpQuery }),
@@ -840,6 +840,9 @@ export default function ConnectorsHubGodModeTool() {
           >
             Agent Harnesses &amp; CLI Runtimes ({filteredHarnesses.length})
           </Typography>
+          <Typography sx={{ fontSize: '0.84rem', color: tk.muted, mb: 1.5, lineHeight: 1.5, maxWidth: 820 }}>
+            Zoth Studio and ZothOS start on cloud agents from Hermes Agent by Nous Research or AGY. Claude Code, Codex, Gemini CLI, and OpenCode stay installed, and their probe results and configs stay in this hub.
+          </Typography>
 
           <Grid container spacing={2}>
             {filteredHarnesses.map((h) => (
@@ -861,18 +864,32 @@ export default function ConnectorsHubGodModeTool() {
                         {h.name}
                       </Typography>
                     </Stack>
-                    <Chip
-                      size="small"
-                      label={h.present ? 'DETECTED' : (h.status === 'unprobed' ? 'UNPROBED' : 'NOT FOUND')}
-                      sx={{
-                        fontFamily: MONO,
-                        fontWeight: 800,
-                        fontSize: '0.68rem',
-                        bgcolor: h.present ? tk.emeraldSoft : tk.inset,
-                        color: h.present ? tk.emerald : tk.muted,
-                        border: `1px solid ${h.present ? tk.emeraldBorder : tk.border}`,
-                      }}
-                    />
+                    <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                      <Chip
+                        size="small"
+                        label={h.role === 'primary' ? (h.id === 'agy' ? 'CLOUD · AGY' : 'CLOUD · HERMES') : 'AVAILABLE'}
+                        sx={{
+                          fontFamily: MONO,
+                          fontWeight: 800,
+                          fontSize: '0.68rem',
+                          bgcolor: h.role === 'primary' ? tk.goldSoft : tk.inset,
+                          color: h.role === 'primary' ? tk.gold : tk.muted,
+                          border: `1px solid ${h.role === 'primary' ? tk.goldBorder : tk.border}`,
+                        }}
+                      />
+                      <Chip
+                        size="small"
+                        label={h.present ? 'DETECTED' : (h.status === 'unprobed' ? 'UNPROBED' : 'NOT FOUND')}
+                        sx={{
+                          fontFamily: MONO,
+                          fontWeight: 800,
+                          fontSize: '0.68rem',
+                          bgcolor: h.present ? tk.emeraldSoft : tk.inset,
+                          color: h.present ? tk.emerald : tk.muted,
+                          border: `1px solid ${h.present ? tk.emeraldBorder : tk.border}`,
+                        }}
+                      />
+                    </Stack>
                   </Box>
                   <Typography sx={{ fontSize: '0.82rem', color: tk.muted, mb: 1, lineHeight: 1.45 }}>
                     {h.description}

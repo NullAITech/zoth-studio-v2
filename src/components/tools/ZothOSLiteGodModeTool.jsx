@@ -24,124 +24,134 @@ import { useCopy, downloadJson } from '../sovereign/hooks.js';
 
 const mono = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace';
 
-const PROVIDERS_56 = [
+const LITE_PROVIDERS = [
   {
     id: 'ollama',
-    label: 'Ollama Local (8)',
-    endpoint: 'http://127.0.0.1:11434/v1',
-    envKey: 'OLLAMA_HOST',
+    label: 'Ollama Local (10)',
+    endpoint: 'http://127.0.0.1:11434/v1/chat/completions',
+    envKey: 'OLLAMA_API_KEY',
     models: [
-      'qwen3:8b',
-      'llama3.3:8b',
+      'qwen2.5-coder:7b',
+      'qwen2.5-coder:32b',
       'deepseek-r1:8b',
-      'mistral-nemo:12b',
-      'gemma3:12b',
+      'deepseek-r1:14b',
+      'hermes3:8b',
+      'hermes3:70b',
+      'llama3.3:70b',
+      'llama3.2:3b',
+      'mistral-small:24b',
       'phi4:14b',
-      'codestral:22b',
-      'nomic-embed-text',
     ],
   },
   {
     id: 'hermes',
-    label: 'Hermes / Nous (6)',
-    endpoint: 'https://inference-api.nousresearch.com/v1',
+    label: 'Hermes / Nous (5)',
+    endpoint: 'https://inference-api.nousresearch.com/v1/chat/completions',
     envKey: 'NOUS_API_KEY',
     models: [
-      'Hermes-3-Llama-3.1-70B',
-      'Hermes-3-Llama-3.1-8B',
-      'DeepHermes-3-Preview-24B',
-      'Hermes-Function-Caller-v2',
-      'Nous-Forge-Coder-32B',
-      'Hermes-Flash-Router',
+      'deepseek-flash',
+      'hermes-4-405b',
+      'hermes-3-llama-3.1-405b',
+      'hermes-3-llama-3.1-70b',
+      'hermes-3-llama-3.1-8b',
+    ],
+  },
+  {
+    id: 'agy',
+    label: 'AGY CLI (2)',
+    endpoint: 'cli:agy',
+    envKey: '',
+    models: [
+      'gemini-4-neon-high',
+      'claude-sonnet-5-5-medium',
     ],
   },
   {
     id: 'deepseek',
-    label: 'DeepSeek ★ (6)',
-    endpoint: 'https://api.deepseek.com/v1',
+    label: 'DeepSeek (4)',
+    endpoint: 'https://api.deepseek.com/v1/chat/completions',
     envKey: 'DEEPSEEK_API_KEY',
     models: [
-      'deepseek-v4-flash-0731',
+      'deepseek-flash',
       'deepseek-chat',
       'deepseek-reasoner',
-      'deepseek-coder-v2',
-      'deepseek-r1-distill-32b',
-      'deepseek-vl2',
+      'deepseek-coder',
     ],
   },
   {
     id: 'openrouter',
-    label: 'OpenRouter (8)',
-    endpoint: 'https://openrouter.ai/api/v1',
+    label: 'OpenRouter (11)',
+    endpoint: 'https://openrouter.ai/api/v1/chat/completions',
     envKey: 'OPENROUTER_API_KEY',
     models: [
-      'deepseek/deepseek-v4-flash-0731',
+      'deepseek/deepseek-chat-v3-0324',
+      'deepseek/deepseek-r1',
       'nousresearch/hermes-3-llama-3.1-405b',
+      'nousresearch/hermes-3-llama-3.1-70b',
+      'anthropic/claude-3.7-sonnet',
+      'anthropic/claude-3.5-sonnet',
+      'openai/gpt-4o',
+      'openai/o3-mini',
       'meta-llama/llama-3.3-70b-instruct',
       'qwen/qwen-2.5-coder-32b-instruct',
-      'mistralai/codestral-2501',
-      'google/gemini-2.5-flash',
-      'anthropic/claude-sonnet-4',
-      'x-ai/grok-3-mini',
+      'google/gemini-2.0-flash-001',
     ],
   },
   {
     id: 'openai',
     label: 'OpenAI (7)',
-    endpoint: 'https://api.openai.com/v1',
+    endpoint: 'https://api.openai.com/v1/chat/completions',
     envKey: 'OPENAI_API_KEY',
     models: [
       'gpt-4.1',
       'gpt-4.1-mini',
-      'gpt-4.1-nano',
+      'gpt-4o',
+      'gpt-4o-mini',
       'o3',
       'o4-mini',
-      'gpt-4o',
-      'text-embedding-3-small',
+      'o3-mini',
     ],
   },
   {
     id: 'anthropic',
-    label: 'Anthropic (7)',
-    endpoint: 'https://api.anthropic.com/v1',
+    label: 'Anthropic (6)',
+    endpoint: 'https://api.anthropic.com/v1/messages',
     envKey: 'ANTHROPIC_API_KEY',
     models: [
-      'claude-opus-4-0',
-      'claude-sonnet-4-0',
-      'claude-3-7-sonnet-latest',
-      'claude-3-5-haiku-latest',
-      'claude-3-5-sonnet-latest',
-      'claude-code-sonnet',
-      'claude-batch-haiku',
+      'claude-sonnet-4-20250514',
+      'claude-opus-4-20250514',
+      'claude-3-7-sonnet-20250219',
+      'claude-3-5-sonnet-20241022',
+      'claude-3-5-haiku-20241022',
+      'claude-3-opus-20240229',
     ],
   },
   {
     id: 'gemini',
-    label: 'Google Gemini (7)',
-    endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    label: 'Google Gemini (6)',
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
     envKey: 'GEMINI_API_KEY',
     models: [
       'gemini-2.5-pro',
       'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
       'gemini-2.0-flash',
-      'gemma-3-27b-it',
-      'text-embedding-004',
-      'gemini-2.5-live',
+      'gemini-2.0-flash-lite',
+      'gemini-1.5-pro',
+      'gemini-1.5-flash',
     ],
   },
   {
     id: 'groq',
     label: 'Groq LPU (7)',
-    endpoint: 'https://api.groq.com/openai/v1',
+    endpoint: 'https://api.groq.com/openai/v1/chat/completions',
     envKey: 'GROQ_API_KEY',
     models: [
       'llama-3.3-70b-versatile',
       'llama-3.1-8b-instant',
       'deepseek-r1-distill-llama-70b',
       'qwen-qwq-32b',
+      'qwen-2.5-coder-32b',
       'gemma2-9b-it',
-      'whisper-large-v3-turbo',
       'mixtral-8x7b-32768',
     ],
   },
@@ -199,7 +209,7 @@ export ZOTH_PRIMARY_GUARD="STRICT_READONLY"`,
     label: 'zoth-sandbox exec',
     cmd: 'zoth-sandbox exec -- npm run build && node --test',
     output: `[zoth-sandbox] Isolating TMPDIR & build caches under /mnt/zoth-dev/.sandbox/
-[zoth-sandbox] Guard verified: ~/NullAITech & /opt/zoth-studio untouched
+[zoth-sandbox] Guard verified: /opt & /opt/zoth-studio untouched
 [zoth-sandbox] Binding preview strictly to ephemeral 127.0.0.1:19084
 [zoth-sandbox] Exit 0 · 0 primary NVMe mutations`,
   },
@@ -224,8 +234,8 @@ const ZERO_DRIVE_INVARIANTS = [
 
 export default function ZothOSLiteGodModeTool() {
   const { copied, copy } = useCopy();
-  const [selectedProviderId, setSelectedProviderId] = useState('deepseek');
-  const [selectedModel, setSelectedModel] = useState('deepseek-v4-flash-0731');
+  const [selectedProviderId, setSelectedProviderId] = useState('hermes');
+  const [selectedModel, setSelectedModel] = useState('deepseek-flash');
   const [modelFilter, setModelFilter] = useState('');
   const [bootMode, setBootMode] = useState(BOOT_MODES[0]);
   const [playing, setPlaying] = useState(true);
@@ -246,12 +256,12 @@ export default function ZothOSLiteGodModeTool() {
   const timeRef = useRef(0);
 
   const totalModelsCount = useMemo(
-    () => PROVIDERS_56.reduce((sum, p) => sum + p.models.length, 0),
+    () => LITE_PROVIDERS.reduce((sum, p) => sum + p.models.length, 0),
     []
   );
 
   const activeProvider = useMemo(
-    () => PROVIDERS_56.find((p) => p.id === selectedProviderId) || PROVIDERS_56[0],
+    () => LITE_PROVIDERS.find((p) => p.id === selectedProviderId) || LITE_PROVIDERS[0],
     [selectedProviderId]
   );
 
@@ -263,7 +273,7 @@ export default function ZothOSLiteGodModeTool() {
   const filteredModels = useMemo(() => {
     const q = modelFilter.trim().toLowerCase();
     if (!q) return activeProvider.models;
-    return PROVIDERS_56.flatMap((p) =>
+    return LITE_PROVIDERS.flatMap((p) =>
       p.models
         .filter((m) => m.toLowerCase().includes(q) || p.label.toLowerCase().includes(q))
         .map((m) => `${m} (${p.id})`)
@@ -323,7 +333,7 @@ export default function ZothOSLiteGodModeTool() {
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // Authentic ZothOS-Lite v1.2 Tails-Style Amnesic Monotone (#F7F7F4 Paper Ivory + #000000 Pure Ink)
+      // Authentic ZothOS-Lite v1.3 Tails-Style Amnesic Monotone (#F7F7F4 Paper Ivory + #000000 Pure Ink)
       ctx.fillStyle = '#F7F7F4';
       ctx.fillRect(0, 0, cw, ch);
 
@@ -342,10 +352,10 @@ export default function ZothOSLiteGodModeTool() {
       ctx.fillStyle = '#F7F7F4';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`⣿ ZOTHOS-LITE v1.2 // AMNESIC MONOTONE // ${bootMode.id.toUpperCase()}`, 12, 14);
+      ctx.fillText(`⣿ ZOTHOS-LITE v1.3 // AMNESIC MONOTONE // ${bootMode.id.toUpperCase()}`, 12, 14);
       ctx.textAlign = 'right';
       ctx.fillText(
-        liveStatus ? 'LOCAL :8145 ACTIVE • 56 MODELS' : `RAM EPOCH #${ramIdentity.epoch} • ${totalModelsCount} MODELS`,
+        liveStatus ? `LOCAL :8145 ACTIVE • ${totalModelsCount} MODELS` : `RAM EPOCH #${ramIdentity.epoch} • ${totalModelsCount} MODELS`,
         cw - 12,
         14
       );
@@ -431,9 +441,9 @@ export default function ZothOSLiteGodModeTool() {
   }, [playing, bootMode, selectedModel, liveStatus, totalModelsCount, ramIdentity.epoch, ramIdentity.sessionKeyFingerprint, ramNetFlags.mixnetForce]);
 
   const cliSnippet = useMemo(
-    () => `# ZothOS-Lite v1.2 — Amnesic Monotone OS + Dual-Boot Sandbox
+    () => `# ZothOS-Lite v1.3 — Amnesic Monotone OS + Dual-Boot Sandbox
 zoth-lite-welcome --check
-zoth-lite-models --provider ${activeProvider.id} --set "${selectedModel}"
+zoth-lite-models --run ${activeProvider.id}:${selectedModel} "Audit this workspace"
 zoth-lite-storage --mode ${bootMode.id} --status
 ${zothLiteNetCmd}
 zoth-sandbox status`,
@@ -443,10 +453,10 @@ zoth-sandbox status`,
   const handleDownloadProfile = () => {
     const profile = {
       os: 'ZothOS-Lite',
-      version: '1.2.0',
+      version: '1.3.0',
       theme: 'Tails-Style Amnesic Monotone (#F7F7F4 / #000000)',
       totalCuratedModels: totalModelsCount,
-      providersCount: PROVIDERS_56.length,
+      providersCount: LITE_PROVIDERS.length,
       selectedProvider: {
         id: activeProvider.id,
         endpoint: activeProvider.endpoint,
@@ -464,7 +474,7 @@ zoth-sandbox status`,
       cliCommands: cliSnippet.split('\n').filter((l) => !l.startsWith('#')),
       generatedAt: new Date().toISOString(),
     };
-    downloadJson(profile, `zothos-lite-v1.2-${activeProvider.id}-profile.json`);
+    downloadJson(profile, `zothos-lite-v1.3-${activeProvider.id}-profile.json`);
   };
 
   return (
@@ -511,7 +521,7 @@ zoth-sandbox status`,
           <Box sx={{ minWidth: 0 }}>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
               <Typography sx={{ fontFamily: mono, fontSize: '0.8rem', fontWeight: 900, color: '#F7F7F4', letterSpacing: '0.08em' }}>
-                ZOTHOS-LITE v1.2 // AMNESIC MONOTONE OS
+                ZOTHOS-LITE v1.3 // AMNESIC MONOTONE OS
               </Typography>
               <Chip
                 label={`${totalModelsCount} MODELS • 8 PROVIDERS • TORAM NOSWAP`}
@@ -651,12 +661,12 @@ zoth-sandbox status`,
           </Box>
         </Grid>
 
-        {/* Right Pane: Interactive 56-Model / 8-Provider Selector + CLI */}
+        {/* Right Pane: curated model selector + CLI */}
         <Grid xs={12} md={5} sx={{ p: 2.2, bgcolor: '#EFEFE9', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 2 }}>
           <Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 0.5, mb: 1 }}>
               <Typography sx={{ fontFamily: mono, fontSize: '0.68rem', fontWeight: 900, color: '#000000', letterSpacing: '0.06em' }}>
-                2. {totalModelsCount} CURATED MODELS ACROSS 8 PROVIDERS
+                2. {totalModelsCount} CURATED MODELS ACROSS {LITE_PROVIDERS.length} PROVIDERS
               </Typography>
               <Typography sx={{ fontFamily: mono, fontSize: '0.62rem', fontWeight: 800, color: '#333333' }}>
                 zoth-lite-models
@@ -666,7 +676,7 @@ zoth-sandbox status`,
             <TextField
               size="small"
               fullWidth
-              placeholder="Search all 56 models (e.g. deepseek, hermes, qwen, claude)..."
+              placeholder="Search the catalog (deepseek, hermes, agy, qwen)..."
               value={modelFilter}
               onChange={(e) => setModelFilter(e.target.value)}
               sx={{
@@ -683,7 +693,7 @@ zoth-sandbox status`,
             />
 
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6, mb: 1.2 }}>
-              {PROVIDERS_56.map((p) => {
+              {LITE_PROVIDERS.map((p) => {
                 const isSel = p.id === selectedProviderId && !modelFilter.trim();
                 return (
                   <Button
@@ -756,7 +766,7 @@ zoth-sandbox status`,
           <Box sx={{ p: 1.4, bgcolor: '#000000', color: '#F7F7F4', border: '1.5px solid #000000' }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, mb: 0.8 }}>
               <Typography sx={{ fontFamily: mono, fontSize: '0.64rem', color: '#F7F7F4', fontWeight: 900 }}>
-                ZOTHOS-LITE v1.2 CLI QUICKSTART
+                ZOTHOS-LITE v1.3 CLI QUICKSTART
               </Typography>
               <Button
                 size="small"

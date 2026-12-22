@@ -1,6 +1,6 @@
 # #099 zoth-ai-stack-app — 9.7/10 PASS (v3.6.0 arbitrary-launch closed + XSS hardened)
 
-- slug: `zoth-ai-stack-app` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-ai-stack-app`
+- slug: `zoth-ai-stack-app` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-ai-stack-app`
   (synced to live `/opt/zoth-ai-stack-app/`; `tests/` stays repo-only).
 - version: `3.6.0` · shape: Electron desktop OS app, on-demand via desktop launcher —
   no standing port, no daemon, no studio `/tools` route.

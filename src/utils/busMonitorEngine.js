@@ -135,12 +135,12 @@ export const LOOPBACK_BUS_TARGETS = Object.freeze([
   {
     id: 'swarm-coordinator',
     code: 'SWM',
-    name: 'Swarm Coordinator',
+    name: 'Legacy swarm bus',
     port: 8989,
     probePath: '/api/health',
     protocol: 'HTTP',
     category: 'Swarm',
-    description: 'Multi-agent swarm telemetry multiplexer & consensus bus.',
+    description: 'Legacy loopback swarm bus. The catalog multiplexer is 127.0.0.1:8141.',
   },
 ]);
 

@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#028` — `consensus` (**Consensus Battle Arena — Studio Workstation**; titled *"Byzantine Consensus Battle Arena"* in `workstations.js` and aliased to `SwarmCivilizationGodModeTool`) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2`, `~/NullAITech/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2`, `/opt/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 15:13:46 EST` / `2026-11-26T20:13:46Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 15:19:45 EST` / `2026-11-26T20:19:45Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `ea5f08044ac467d046d70d488f4e7650d6042f7c`, Studio-native workstation; companion `zoth-os` references inspected read-only) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `ea5f08044ac467d046d70d488f4e7650d6042f7c`, Studio-native workstation; companion `zoth-os` references inspected read-only) |
 | **Live Daemons Inspected (Untouched)** | `http://127.0.0.1:3000` (`node server/serve.mjs --port 3000`, `pid=1301640`, healthy and untouched throughout audit); `http://127.0.0.1:18000` (`agy-hermes-proxy v2.0.0`, `pid=894001`, `27` live models, `Host: evil.example.invalid` → `403`); `http://127.0.0.1:11434` (`ollama`, local models incl. `hermes3-64k:latest`, `Host: evil.example.invalid` → `403`); `http://127.0.0.1:8094` (`neuro-memory-daemon v0.1.0`, `pid=2004`, UP); `http://127.0.0.1:8102` (`sovereign-agent-bridge`, UP); `http://127.0.0.1:8787` (`zoth-vault-daemon`, UP). Ports `:8141`, `:8989`, and `:9393` are **not listening**. |
 | **Live Surfaces Audited** | `GET`/`HEAD` `/workstations/consensus`, `/tools/consensus`, `/consensus`, `/arena`, `/studio/consensus.html`, `/api/workstations.json`, `/api/studio/consensus`, `/api/studio/arena`, `/api/studio/status`, `/api/studio/ax/audit`, `/robots.txt`, `/sitemap.xml`, DNS-rebinding `GET` (`Host: evil.example.invalid`) & cross-origin/DNS-rebinding `POST` (`/api/studio/tool/wake`), CLI `node ./bin/zoth.js open consensus --json`, read-only `:18000` & `:11434` probes, and triple-viewport dual-theme Playwright/CDP probes (`390×844`, `820×1180`, `1440×900`) |
 | **Automated Test Baseline (`npm test`)** | `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `83` unique ports / `0` collisions / `45` unique workstations; `test-dag-engine.mjs`; `test-ax-engine.mjs`; `test-brand-engine.mjs`; `test-bus-monitor-engine.mjs`; `test-chronicle-engine.mjs`; `test-city-desk-engine.mjs`; `test-cockpit-engine.mjs`; `test-connectors-engine.mjs`; `test-arsenal.mjs`: `85/85`; `test-ground-truth.mjs`: `12/12`; `test-serve.mjs` + `test-routes.mjs`: `52/52` routes, `0` console errors — **omits both `/workstations/consensus` and `/tools/consensus` plus any Consensus Arena unit tests**) |
@@ -53,7 +53,7 @@
 | `node ./bin/zoth.js open consensus --json` | `exit 0` ✅ — outputs `{"ok":true,"id":"consensus","name":"Byzantine Consensus Battle Arena","kind":"workstation","route":"/workstations/consensus","localUrl":"http://127.0.0.1:3000/workstations/consensus","productionUrl":"https://zoth.nullai.tech/workstations/consensus"}`. |
 | `which -a consensus zoth-consensus` | Not found (`exit 1`) — Studio-native workstation (no standalone `consensus` binary). |
 | `zoth run consensus --input ./params.json` | Advertised by `toolsDocumentation.js:3968` fallback on `/workstations/consensus`, **does not exist** in `bin/zoth.js:389-413`. |
-| `~/NullAITech/zoth-os/config/` references | Referenced in Obsidian Vault skeleton notes: `Studio/Workstations/Workstation consensus.md` (still cites stale `Static Path: /studio/consensus.html` and `In-App Route: /consensus`), `Studio/Legacy/Legacy consensus.md` (`Now lives at: /arsenal`), `Studio/Routes/Route consensus.md`, `Studio/FAQs/FAQ byzantine-consensus-triad.md`, and `Page ConsensusPage` (still describing an older 3-persona AZOTH/KAI/DRACO simulator that no longer exists in `ConsensusPage.jsx`). |
+| `/opt/zoth-os/config/` references | Referenced in Obsidian Vault skeleton notes: `Studio/Workstations/Workstation consensus.md` (still cites stale `Static Path: /studio/consensus.html` and `In-App Route: /consensus`), `Studio/Legacy/Legacy consensus.md` (`Now lives at: /arsenal`), `Studio/Routes/Route consensus.md`, `Studio/FAQs/FAQ byzantine-consensus-triad.md`, and `Page ConsensusPage` (still describing an older 3-persona AZOTH/KAI/DRACO simulator that no longer exists in `ConsensusPage.jsx`). |
 
 ### 2.3 Level 2 — Interactive CDP, Contrast, A11y & Network-Egress Audit (`/tmp/whiteboard-audit-028/`)
 
@@ -69,7 +69,7 @@ Executed strictly read-only against live `http://127.0.0.1:3000` (`audit.mjs` & 
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
+Command: `cd /opt/zoth-studio-v2 && npm test` → **`exit 0`**:
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools == `catalog.json`, `83` unique ports, `0` collisions, `45` unique workstations).
 - Pure engine unit tests (`test-dag-engine`, `test-ax-engine`, `test-brand-engine`, `test-bus-monitor-engine`, `test-chronicle-engine`, `test-city-desk-engine`, `test-cockpit-engine`, `test-connectors-engine`): **ALL PASS** (**zero Consensus Arena unit tests exist**).
 - `node scripts/test-arsenal.mjs`: **PASS** (`85/85`, `0` port collisions).
@@ -166,7 +166,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 ### P2 — Polish & Cleanup
 | # | Fix | Target Location |
 | :-: | :--- | :--- |
-| **P2-1** | **Add `'consensus'` motion override, consider `/arena` redirect, and sync ZothOS Obsidian Vault notes**: add a tailored `'consensus'` entry to `TOOL_MOTION_OVERRIDES` in `src/components/tools/ToolMotionShowcase.jsx` (replacing `CONSENSUS_EXECUTE` in Scene 04); optionally add `<Route path="/arena" element={<Navigate to="/workstations/consensus" replace />} />` in `src/App.jsx` (or fix `NotFoundPage` `1.98:1` Light Mode gold contrast); update `~/NullAITech/zoth-os/config/.../Workstation consensus.md` & `Legacy consensus.md` to replace `/studio/consensus.html` and `/arsenal` with `/workstations/consensus`. | `src/components/tools/ToolMotionShowcase.jsx`, `src/App.jsx`, `src/pages/NotFoundPage.jsx`, `~/NullAITech/zoth-os/config/.../Workstation consensus.md` |
+| **P2-1** | **Add `'consensus'` motion override, consider `/arena` redirect, and sync ZothOS Obsidian Vault notes**: add a tailored `'consensus'` entry to `TOOL_MOTION_OVERRIDES` in `src/components/tools/ToolMotionShowcase.jsx` (replacing `CONSENSUS_EXECUTE` in Scene 04); optionally add `<Route path="/arena" element={<Navigate to="/workstations/consensus" replace />} />` in `src/App.jsx` (or fix `NotFoundPage` `1.98:1` Light Mode gold contrast); update `/opt/zoth-os/config/.../Workstation consensus.md` & `Legacy consensus.md` to replace `/studio/consensus.html` and `/arsenal` with `/workstations/consensus`. | `src/components/tools/ToolMotionShowcase.jsx`, `src/App.jsx`, `src/pages/NotFoundPage.jsx`, `/opt/zoth-os/config/.../Workstation consensus.md` |
 
 
 ---
@@ -189,7 +189,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 
 ### 6.2 Measured Verification Proofs (`v2.3.0`)
 
-- **Build & Full Test Suite (`cd ~/NullAITech/zoth-studio-v2 && npm run build && npm test`)**: `exit 0` — `registry-check.py` PASS (`85` tools / `45` workstations), `test-consensus-engine.mjs` PASS, all 9 pure engine suites PASS, `test-arsenal.mjs` (`85/85`), `test-ground-truth.mjs` (`12/12`), `test-serve.mjs` PASS (including all 5 `/api/studio/consensus/*` functional & security checks), and `test-routes.mjs` **`54 / 54` routes PASSED (`0` console errors)**.
+- **Build & Full Test Suite (`cd /opt/zoth-studio-v2 && npm run build && npm test`)**: `exit 0` — `registry-check.py` PASS (`85` tools / `45` workstations), `test-consensus-engine.mjs` PASS, all 9 pure engine suites PASS, `test-arsenal.mjs` (`85/85`), `test-ground-truth.mjs` (`12/12`), `test-serve.mjs` PASS (including all 5 `/api/studio/consensus/*` functional & security checks), and `test-routes.mjs` **`54 / 54` routes PASSED (`0` console errors)**.
 - **Live Loopback APIs & Security (`http://127.0.0.1:3000`)**:
   - `GET /api/studio/consensus/models` → `200 OK` (`schemaVersion: "2.3.0"`, `totalModels: 43`: `agy-hermes` `27` models @ `16ms` + `ollama` `16` models @ `18ms`, `homeLeaks: false`).
   - `GET /api/studio/consensus/models` (`Host: evil.example.invalid`) → **`HTTP 403`**.
@@ -199,9 +199,9 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
   - `GET /tools/consensus` raw prerendered HTML → `<title>Byzantine Consensus Battle Arena // Zoth Studio</title>` + `<link rel="canonical" href="https://zoth.nullai.tech/workstations/consensus" />`.
   - `node ./bin/zoth.js open consensus --json` → `exit 0`, `route: "/workstations/consensus"`.
 - **Secret Scans & ZothOS Regression**:
-  - `bash ~/NullAITech/zoth-studio-v2/tools/scan-secrets.sh` → **`0 leaks`** (`71.07 MB` scanned).
-  - `bash ~/NullAITech/zoth-os/tools/scan-secrets.sh` → **`0 leaks`** (`582.34 MB` scanned).
-  - `cd ~/NullAITech/zoth-os && pytest -q` → **`12 passed in 6.16s`**.
+  - `bash /opt/zoth-studio-v2/tools/scan-secrets.sh` → **`0 leaks`** (`71.07 MB` scanned).
+  - `bash /opt/zoth-os/tools/scan-secrets.sh` → **`0 leaks`** (`582.34 MB` scanned).
+  - `cd /opt/zoth-os && pytest -q` → **`12 passed in 6.16s`**.
   - **Preserved Daemons**: `:3000`, `:8094`, `:8102`, `:8110`, `:8114`, `:8135`, `:8136`, `:8160`, `:8161`, `:8787`, `:8799`, `:11434`, `:18000` all verified `UP`.
 
 ### 6.3 Triple-Viewport Dual-Theme Visual Verification Table (All Screenshots Inspected via `read_file`)

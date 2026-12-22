@@ -261,10 +261,10 @@ async function handleUp() {
     if (fs.existsSync(swarmPy)) {
       const started = spawnDaemon('swarm', 'python3', [swarmPy], root);
       pids.swarm = started;
-      console.log(`${GREEN}✔ Swarm Daemon (21-Agent Matrix)${RESET} pid ${started.pid}  http://127.0.0.1:8790/`);
+      console.log(`${GREEN}✔ Studio pantheon daemon${RESET} pid ${started.pid}  http://127.0.0.1:8790/`);
     }
   } else {
-    console.log(`${GREEN}✔ Swarm Daemon (21-Agent Matrix)${RESET} already listening on http://127.0.0.1:8790/`);
+    console.log(`${GREEN}✔ Studio pantheon daemon${RESET} already listening on http://127.0.0.1:8790/`);
   }
 
   // Spawn Zoth Civilization on port 9393
@@ -282,7 +282,8 @@ async function handleUp() {
 
   writePids(pids);
   console.log(`\n${BOLD}UI${RESET}  ${CYAN}http://127.0.0.1:3000/${RESET}`);
-  console.log(`${BOLD}Swarm Daemon${RESET}  ${CYAN}http://127.0.0.1:8790/api/swarm/agents${RESET}`);
+  console.log(`${BOLD}Studio pantheon daemon${RESET}  ${CYAN}http://127.0.0.1:8790/api/swarm/agents${RESET}`);
+  console.log(`${BOLD}Swarm multiplexer${RESET}  ${CYAN}http://127.0.0.1:8141/${RESET}`);
   console.log(`${BOLD}Civilization${RESET}  ${CYAN}http://127.0.0.1:9393/${RESET}`);
   console.log(`${GRAY}Give the daemons a second, then run npm run zoth -- doctor.${RESET}`);
 }

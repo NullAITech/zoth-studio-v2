@@ -1,6 +1,6 @@
 # #116 zoth-egregore — 9.7/10 PASS (Host/CORS/body/HEAD hardening)
 
-- slug: `zoth-egregore` · repo: `~/NullAITech/zoth-egregore` (stdlib-only OpenAI-compatible model face)
+- slug: `zoth-egregore` · repo: `/opt/zoth-egregore` (stdlib-only OpenAI-compatible model face)
 - audited surface: `egregore/server.py` (`/v1/chat|completions`, `/v1/egregore/*`,
   dashboard + SSE); no live `:8147` occupant (on-demand — all proof on ephemeral `:18099`)
 - verdict: **PASS 9.7/10** — L1 9.7 · L2 9.7 · L3 9.8 · L4 9.7 · L5 9.6.

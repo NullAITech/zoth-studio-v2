@@ -1,7 +1,7 @@
 # #165 `zoth-yara-forge` — Zoth YARA Forge (static site, no repo)
 
 - **Roster:** `#165` · Ecosystem Repo · `security` · repo ·
-  `~/NullAITech/zoth-yara-forge`
+  `/opt/zoth-yara-forge`
 - **Surface audited:** `public/index.html` static page + `netlify.toml`
   deploy headers + `robots/sitemap/JSON-LD/SEO` posture; no server, no
   standing unit (static Netlify site; no git repo — working tree only)
@@ -69,5 +69,5 @@
   staging (`:18373`): HTTP 200 on `/?job=sigma-convert`, DOM-confirmed
   textarea payload, `?job=bogus` falls back cleanly, triple-viewport captures
   inspected, zero console errors.
-- NOTE: still no git repo under `~/NullAITech/zoth-yara-forge` (same standing
+- NOTE: still no git repo under `/opt/zoth-yara-forge` (same standing
   note as the base audit) — working tree only, nothing to push.

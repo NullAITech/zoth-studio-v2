@@ -278,7 +278,7 @@ outside every repo, so no repo or markdown artifact carries them.
 
 ### 4.5 `zothos-lite` — PATH shadowing resolved; one content question left to the owner
 
-`~/.local/bin/zothos-lite` is a symlink to `~/NullAITech/zothos-lite/bin/zothos-lite`;
+`~/.local/bin/zothos-lite` is a symlink to `/opt/zothos-lite/bin/zothos-lite`;
 `/usr/local/bin/zothos-lite` and the chroot staging copy are standalone files. **All three now
 hash `600626b64754` (13237 B, mtime 2026-11-11) and every one equals the repo revision**, so the
 `PATH`-order question is moot: whichever copy runs first produces identical behaviour. The

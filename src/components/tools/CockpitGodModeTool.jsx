@@ -1095,7 +1095,7 @@ export default function CockpitGodModeTool() {
               <TextField
                 fullWidth
                 size="small"
-                label="Search all 85 tools, 45 workstations, ports, or CLI actions"
+                label="Search all 88 tools, 45 workstations, ports, or CLI actions"
                 placeholder="Try: cockpit, 8094, chronicle, bus-monitor, hexstrike, budget..."
                 value={paletteQuery}
                 onChange={(e) => setPaletteQuery(e.target.value)}

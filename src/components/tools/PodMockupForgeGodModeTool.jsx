@@ -1537,7 +1537,7 @@ export default function PodMockupForgeGodModeTool() {
           <SovereignCodeBlock
             title="LOCAL FORGE COMPANIONS (:8119 / :8118)"
             badge="CLI"
-            code={`# POD Mockup Forge local server (port 8119)\ncd ~/NullAITech/pod-mockup-forge && python3 server.py --port 8119\npod-mockup-forge status\n\n# Digital Asset Forge 300 DPI batch zipper (port 8118)\ncd ~/NullAITech/digital-asset-forge && python3 server.py --port 8118\ndigital-asset-forge status`}
+            code={`# POD Mockup Forge local server (port 8119)\ncd /opt/pod-mockup-forge && python3 server.py --port 8119\npod-mockup-forge status\n\n# Digital Asset Forge 300 DPI batch zipper (port 8118)\ncd /opt/digital-asset-forge && python3 server.py --port 8118\ndigital-asset-forge status`}
             filename="pod-mockup-commands.sh"
             accent={SOV.cyber}
           />

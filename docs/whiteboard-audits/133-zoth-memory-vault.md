@@ -1,7 +1,7 @@
 # #133 `zoth-memory-vault` — Chronicle Vault Memory Ledger (`:8161`, UP)
 
 - **Roster:** `#133` · Tool (CLI/Daemon) · `:8161` · UP ·
-  repo `~/NullAITech/zoth-memory-vault` (own git repo, `origin`
+  repo `/opt/zoth-memory-vault` (own git repo, `origin`
   `NullAITech/zoth-memory-vault` — pushes reliable)
 - **Surface audited:** `server.py` (loopback HTTP API + static SPA),
   `mcp_server.py` (stdio JSON-RPC, 5 read-only tools), `cli.py`,

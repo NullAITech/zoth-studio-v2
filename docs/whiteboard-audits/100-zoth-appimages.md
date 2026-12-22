@@ -1,6 +1,6 @@
 # #100 zoth-appimages — 9.6/10 PASS (v1.1.0 installer injection closed + real CLI)
 
-- slug: `zoth-appimages` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-appimages`
+- slug: `zoth-appimages` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-appimages`
   + `usr/local/bin/zoth-appimage` (synced live to `/opt/zoth-appimages/` and
   `/usr/local/bin/zoth-appimage`).
 - version: catalog `1.0.0` → `1.1.0` · shape: OS utility — registry

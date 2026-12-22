@@ -4,8 +4,8 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#061` — `nexus-3d-scene-studio` (**Nexus 3D Scene Studio `v2.5.0`**, `Apache-2.0` — Python `ThreadingHTTPServer` WebGL workstation + procedural mesh/SDF engine + OBJ/STL/glTF/PLY/ZIP exporters + MCP server in `~/NullAITech/nexus-3d-scene-studio` + Zoth Studio v2 route `/tools/nexus-3d-scene-studio` (`Nexus3DGodModeTool.jsx`) + `nexus-3d` CLI symlinks) |
-| **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across `~/NullAITech/nexus-3d-scene-studio`, live Zoth Studio v2 `:3000` route (read-only `200` check), and `~/NullAITech/zoth-studio-v2/docs/whiteboard-audits`. Zero git commits pushed by this report step (coordinator dual-push). |
+| **Audit Item** | `#061` — `nexus-3d-scene-studio` (**Nexus 3D Scene Studio `v2.5.0`**, `Apache-2.0` — Python `ThreadingHTTPServer` WebGL workstation + procedural mesh/SDF engine + OBJ/STL/glTF/PLY/ZIP exporters + MCP server in `/opt/nexus-3d-scene-studio` + Zoth Studio v2 route `/tools/nexus-3d-scene-studio` (`Nexus3DGodModeTool.jsx`) + `nexus-3d` CLI symlinks) |
+| **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across `/opt/nexus-3d-scene-studio`, live Zoth Studio v2 `:3000` route (read-only `200` check), and `/opt/zoth-studio-v2/docs/whiteboard-audits`. Zero git commits pushed by this report step (coordinator dual-push). |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 07:48:00 EST` / `2026-11-28T12:48:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `5.60 / 10` (`L1: 4.0`, `L2: 6.5`, `L3: 6.0`, `L4: 4.5`, `L5: 7.0`, `NEEDS FIX`) → Remediated (`v2`): **`9.70 / 10`** (`L1: 9.7`, `L2: 9.7`, `L3: 9.7`, `L4: 9.6`, `L5: 9.7`, **`PASS`**). |
 | **Standing Service Safety** | On-demand tool — no standing daemon (nothing listens on `:8082` by design). All `v2` server-surface proof ran against an isolated ephemeral server on `127.0.0.1:18096` (repo code + real `public/`), cleanly shut down and verified closed (`ss -ltn`). Standing `:8094` (`pid=2004`), Stream `:8799`, and live OBS (`pid=139364`) never touched — all verified intact before, during, and after. |

@@ -4,8 +4,8 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#062` — `notes-reviewer` (**Zoth Visual Notes & Agent Reviewer `v1.0.0`**, Studio Workstation `/workstations/notes-reviewer` + `/tools/notes-reviewer` — new `NotesReviewerGodModeTool.jsx` client-side markdown extraction/synthesis/diff + `workstations.js` + `toolsDocumentation.js` entries in `~/NullAITech/zoth-studio-v2`) |
-| **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across `~/NullAITech/zoth-studio-v2` (component, page mapping, data registries, route tests, production build) and live `:3000` route (read-only). Zero git pushes executed by this report step (coordinator dual-push). |
+| **Audit Item** | `#062` — `notes-reviewer` (**Zoth Visual Notes & Agent Reviewer `v1.0.0`**, Studio Workstation `/workstations/notes-reviewer` + `/tools/notes-reviewer` — new `NotesReviewerGodModeTool.jsx` client-side markdown extraction/synthesis/diff + `workstations.js` + `toolsDocumentation.js` entries in `/opt/zoth-studio-v2`) |
+| **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across `/opt/zoth-studio-v2` (component, page mapping, data registries, route tests, production build) and live `:3000` route (read-only). Zero git pushes executed by this report step (coordinator dual-push). |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 07:59:00 EST` / `2026-11-28T12:59:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `3.40 / 10` (`L1: 5.0`, `L2: 1.5`, `L3: 4.0`, `L4: 2.0`, `L5: 4.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.68 / 10`** (`L1: 9.6`, `L2: 9.8`, `L3: 9.7`, `L4: 9.6`, `L5: 9.7`, **`PASS`**). |
 | **Standing Service Safety** | Browser workstation — no daemon, no new ports, no backend. Live Studio `:3000` (`zoth-studio.service`) serves the rebuilt `dist/` and was never restarted; standing `:8094` (`pid=2004`), Stream `:8799`, and live OBS (`pid=139364`) never touched — verified intact before, during, and after. |

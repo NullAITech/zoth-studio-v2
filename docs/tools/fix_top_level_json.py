@@ -36,7 +36,7 @@ import parity_probe as pp  # noqa: E402
 
 MARK = "# zothos-json-manifest"
 SURFACES_USER = ["~/.local/bin",
-                 "~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin"]
+                 "/opt/zoth-os/config/includes.chroot/usr/local/bin"]
 SURFACE_ROOT = "/usr/local/bin"
 SANE = {"HOME": "~",
         "PATH": "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",

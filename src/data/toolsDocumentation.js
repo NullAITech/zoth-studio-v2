@@ -189,7 +189,7 @@ export const toolsDocumentation = {
     quickstart: [
       'zoth-autobot doctor --table && zoth-autobot benchmark',
       'zoth-autobot scan --table && zoth-autobot alerts --table',
-      'zoth-autobot route "Harden JWT verifier in ~/NullAITech/zoth-studio-v2"',
+      'zoth-autobot route "Harden JWT verifier in /opt/zoth-studio-v2"',
       'zoth-autobot studio --list && zoth-autobot backfill --dry-run',
       'zoth-autobot watch --interval 3',
       'zoth-autobot timeline --table && zoth-autobot handoffs',
@@ -2057,12 +2057,12 @@ export const toolsDocumentation = {
       ]
   },
   "zoth-webgen": {
-      "whyUse": "Simple 3-step static template & 1-click Netlify launcher on 127.0.0.1:8092. Pick a ready-made template, preview live, and export HTML/ZIP or deploy to Netlify. Built for human operators and autonomous AI agents requiring zero-egress autonomous web execution without cloud SaaS lock-in.",
-      "problemSolved": "Eliminates third-party telemetry, rate limits, and cloud data exposure for Zoth QuickSite Starter workflows by running 100% locally on ZothOS and in the browser.",
-      "architecture": "Sovereign local daemon & CLI workstation bound to 127.0.0.1:8092 with zero outbound telemetry and native ZothOS CLI binary (/usr/local/bin/zoth-webgen).",
+      "whyUse": "Simple 3-step static template & 1-click Netlify launcher on 127.0.0.1:5173. Pick a ready-made template, preview live, and export HTML/ZIP or deploy to Netlify. Built for human operators and autonomous AI agents requiring zero-egress autonomous web execution without cloud SaaS lock-in.",
+      "problemSolved": "Eliminates third-party telemetry, rate limits, and cloud data exposure for Zoth Bolt (bolt.diy fork) workflows by running 100% locally on ZothOS and in the browser.",
+      "architecture": "Sovereign local daemon & CLI workstation bound to 127.0.0.1:5173 with zero outbound telemetry and native ZothOS CLI binary (/usr/local/bin/zoth-webgen).",
       "aiAgentProtocol": {
           "mcpTool": "zoth_webgen_execute",
-          "description": "Execute Zoth QuickSite Starter operations via JSON-RPC / MCP or ZothOS CLI.",
+          "description": "Execute Zoth Bolt (bolt.diy fork) operations via JSON-RPC / MCP or ZothOS CLI.",
           "cliExample": "zoth-webgen --help && zoth-webgen --json",
           "inputSchema": {
               "type": "object",
@@ -2075,7 +2075,7 @@ export const toolsDocumentation = {
                           "audit",
                           "export"
                       ],
-                      "description": "Operation to run on Zoth QuickSite Starter"
+                      "description": "Operation to run on Zoth Bolt (bolt.diy fork)"
                   },
                   "target": {
                       "type": "string",
@@ -2089,7 +2089,7 @@ export const toolsDocumentation = {
           "outputSchema": {
               "status": "ONLINE | SUCCESS",
               "tool": "zoth-webgen",
-              "port": 8092,
+              "port": 5173,
               "results": "object"
           }
       },
@@ -2097,11 +2097,11 @@ export const toolsDocumentation = {
           "zoth-webgen --help",
           "zoth-webgen --json",
           "zoth-webgen-tui --status",
-          "# Open standalone workstation at http://127.0.0.1:8092 or Studio route /tools/zoth-webgen"
+          "# Open standalone workstation at http://127.0.0.1:5173 or Studio route /tools/zoth-webgen"
       ],
       "features": [
-          "Simple 3-step static template & 1-click Netlify launcher on 127.0.0.1:8092. Pick a ready-made template, preview live, and export HTML/ZIP or deploy to Netlify.",
-          "Interactive God-Mode Workstation in Zoth Studio v2 (/tools/zoth-webgen) and standalone server on http://127.0.0.1:8092",
+          "Simple 3-step static template & 1-click Netlify launcher on 127.0.0.1:5173. Pick a ready-made template, preview live, and export HTML/ZIP or deploy to Netlify.",
+          "Interactive God-Mode Workstation in Zoth Studio v2 (/tools/zoth-webgen) and standalone server on http://127.0.0.1:5173",
           "Native ZothOS CLI binary (/usr/local/bin/zoth-webgen) and 60fps Unicode U+2800 Braille TUI (zoth-webgen-tui)",
           "100% Free & Open-Access execution with zero cloud telemetry and strict loopback isolation",
           "Verified 0 console errors and 0px horizontal overflow across Mobile (390px), Tablet (820px), and Desktop (1425px)"
@@ -4096,7 +4096,7 @@ export const toolsDocumentation = {
       ]
   },
   "connectors": {
-      "whyUse": "Inspect and wire local AI inference providers (AGY-Hermes Proxy :18000, Ollama :11434, LM Studio :1234, vLLM :8000), CLI agent harnesses (hermes, agy, claude, codex, gemini, opencode), live Hermes Agent Gateway systemd & ephemeral loopback telemetry (hermes-gateway.service), core Zoth loopback bridges (:8094, :8102, :8787, :8161, :5173, :8136, :8109, FieldKit stdio), and discovered local MCP servers from one hardened Studio workstation.",
+      "whyUse": "Cloud agents from Hermes Agent by Nous Research or AGY are what this workstation starts on. It still inspects and wires local AI inference providers (AGY-Hermes Proxy :18000, Ollama :11434, LM Studio :1234, vLLM :8000), the full CLI harness set (hermes, agy, claude, codex, gemini, opencode), live Hermes Agent Gateway systemd and ephemeral loopback telemetry (hermes-gateway.service), core Zoth loopback bridges (:8094, :8102, :8787, :8161, :5173, :8136, :8109, FieldKit stdio), and discovered local MCP servers from one hardened Studio workstation.",
       "problemSolved": "Replaces fragile hand-edited config files, plaintext API key sprawl, and blind port guessing with live SSRF-guarded loopback health probes, dynamic ephemeral hermes-gateway port discovery, and real-time ${ENV_VAR}-only config generation for Antigravity, Claude Desktop, Claude Code, Hermes Agent, and Codex CLI.",
       "architecture": "Hybrid Studio-native cockpit powered by pure zero-dependency engines (src/utils/connectorsEngine.js + src/utils/hermesGatewayEngine.js, byte-identically mirrored in server/) paired with DNS-rebinding- and CSRF-hardened loopback endpoints (GET /api/studio/connectors, POST /api/studio/connectors/probe, GET /api/studio/hermes/status, and POST /api/studio/hermes/analyze on 127.0.0.1:3000) plus honest offline browser fallbacks.",
       "aiAgentProtocol": {
@@ -4200,7 +4200,7 @@ export const toolsDocumentation = {
   "hermes-webchat": {
       "whyUse": "Operate and monitor the private tailnet-only Hermes WebChat (Zoth Console / zoth-webchat.service on port 8178) for pinned Hermes Agent CLI turns over live SSE streaming with fail-closed bearer auth and dual light/dark themes.",
       "problemSolved": "Eliminates public exposure, fail-open token gates, DNS-rebinding risk, double-attach duplicate streaming bubbles, and blind daemon status by pairing a hardened stdlib Python server (v2.1.0) with read-only Zoth Studio :3000 telemetry and 4-way portable CLI tooling.",
-      "architecture": "Stdlib-only ThreadingHTTPServer (~/NullAITech/hermes-webchat/server.py, staged lean in ZothOS chroot /opt/hermes-webchat) paired with %h-portable hardened systemd packaging (UMask=0077, NoNewPrivileges=yes, PrivateTmp=yes, MemoryHigh=256M, MemoryMax=512M, CPUQuota=100%), 4-way CLI wrapper (hermes-webchat), and read-only Studio endpoints.",
+      "architecture": "Stdlib-only ThreadingHTTPServer (/opt/hermes-webchat/server.py, staged lean in ZothOS chroot /opt/hermes-webchat) paired with %h-portable hardened systemd packaging (UMask=0077, NoNewPrivileges=yes, PrivateTmp=yes, MemoryHigh=256M, MemoryMax=512M, CPUQuota=100%), 4-way CLI wrapper (hermes-webchat), and read-only Studio endpoints.",
       "aiAgentProtocol": {
           "server": "zoth-studio-loopback-api (127.0.0.1:3000)",
           "mcpTool": "GET /api/studio/hermes/status (.webchat) · GET /api/studio/connectors · GET /api/studio/fleet",
@@ -4457,12 +4457,12 @@ export const toolsDocumentation = {
       "aiAgentProtocol": {
           "server": "zoth-studio-loopback-api (127.0.0.1:3000)",
           "mcpTool": "GET /api/studio/github · GET /api/studio/github/status · POST /api/studio/github/audit",
-          "description": "Inspect local git/gh/gpg/ssh toolchains and ~/NullAITech/ dual-org repository hygiene over loopback :3000 or run deterministic offline audits on pasted git remote/status/log/workflow payloads.",
+          "description": "Inspect local git/gh/gpg/ssh toolchains and /opt/ dual-org repository hygiene over loopback :3000 or run deterministic offline audits on pasted git remote/status/log/workflow payloads.",
           "cliExample": "zoth open github-tool --json",
           "tools": [
               {
                   "name": "GET /api/studio/github",
-                  "description": "Loopback Host-allowlisted read-only endpoint (HTTP 403 on untrusted Host) probing git, gh, gpg, ssh versions, global commit-signing settings, and up to 50 sorted ~/NullAITech/ repositories (filterable via ?q= or ?repo=) with ~/ path redaction and zero token reads."
+                  "description": "Loopback Host-allowlisted read-only endpoint (HTTP 403 on untrusted Host) probing git, gh, gpg, ssh versions, global commit-signing settings, and up to 50 sorted /opt/ repositories (filterable via ?q= or ?repo=) with ~/ path redaction and zero token reads."
               },
               {
                   "name": "GET /api/studio/github/status",
@@ -4470,13 +4470,13 @@ export const toolsDocumentation = {
               },
               {
                   "name": "POST /api/studio/github/audit",
-                  "description": "Loopback Host and Origin guarded endpoint (HTTP 403 cross-origin, HTTP 413 > 64 KB, HTTP 400 on invalid slug/traversal) running full dual-org repo, Conventional Commit, and GitHub Actions workflow audits against a validated local ~/NullAITech/<slug> repo or offline pasted text."
+                  "description": "Loopback Host and Origin guarded endpoint (HTTP 403 cross-origin, HTTP 413 > 64 KB, HTTP 400 on invalid slug/traversal) running full dual-org repo, Conventional Commit, and GitHub Actions workflow audits against a validated local /opt/<slug> repo or offline pasted text."
               }
           ],
           "inputSchema": {
               "type": "object",
               "properties": {
-                  "repo": { "type": "string", "description": "Validated repository slug ^[A-Za-z0-9._-]{1,100}$ under ~/NullAITech/" },
+                  "repo": { "type": "string", "description": "Validated repository slug ^[A-Za-z0-9._-]{1,100}$ under /opt/" },
                   "statusText": { "type": "string", "description": "Optional offline git status --porcelain=v2 --branch output" },
                   "remoteText": { "type": "string", "description": "Optional offline git remote -v output" },
                   "logText": { "type": "string", "description": "Optional offline git log --oneline output" },
@@ -4500,13 +4500,13 @@ export const toolsDocumentation = {
       ],
       "cliCommands": [
           "zoth open github-tool --json                                           # Print canonical GitHub Studio route and local/production URLs",
-          "curl -s 'http://127.0.0.1:3000/api/studio/github?limit=20'             # Inspect local git/gh/gpg/ssh toolchains and ~/NullAITech/ fleet",
+          "curl -s 'http://127.0.0.1:3000/api/studio/github?limit=20'             # Inspect local git/gh/gpg/ssh toolchains and /opt/ fleet",
           "curl -s -X POST http://127.0.0.1:3000/api/studio/github/audit -H 'Origin: http://127.0.0.1:3000' -H 'Content-Type: application/json' -d '{\"repo\":\"zoth-studio-v2\"}'",
           "git push origin main && git push personal main                         # Synchronized dual-org push (NullAITech + 1nc0gn30)",
           "npm run test:github-ops                                                # Run pure dual-org parity, Conventional Commit, CI-gate & redaction tests"
       ],
       "features": [
-          "Dual-Org Repo Fleet Inspector — Scans local ~/NullAITech/ repositories over loopback :3000 (or offline pasted git status/remote output) for NullAITech + 1nc0gn30 mirror parity, dirty trees, detached HEAD, ahead/behind drift, and inline URL credential leaks.",
+          "Dual-Org Repo Fleet Inspector — Scans local /opt/ repositories over loopback :3000 (or offline pasted git status/remote output) for NullAITech + 1nc0gn30 mirror parity, dirty trees, detached HEAD, ahead/behind drift, and inline URL credential leaks.",
           "Conventional Commits & Release PR Pipeline — Validates commit logs, computes MAJOR/MINOR/PATCH semver bumps, flags non-conforming commits, and generates copy/download PR & release Markdown.",
           "GitHub Actions CI-Gate Linter — Audits .github/workflows/*.yml offline for unpinned @main/@master actions, missing least-privilege permissions:, unsafe pull_request_target head checkouts, secret-echo risks, and missing concurrency guards.",
           "Commit Signing & Dual-Push Playbook — Reports host git/gh/gpg/ssh status, strips accidental private key input, generates zero-secret SSH/GPG .gitconfig blocks, and exports sanitized JSON, Markdown, and formula-safe CSV."
@@ -4519,12 +4519,12 @@ export const toolsDocumentation = {
       "aiAgentProtocol": {
           "server": "zoth-studio-loopback-api (127.0.0.1:3000)",
           "mcpTool": "GET /api/studio/ide · GET /api/studio/ide/status · POST /api/studio/ide/inspect",
-          "description": "Probe installed local developer toolchains (node, npm, python3, rg, git, rustc, cargo, go, gcc, clang, eslint), list non-secret ~/NullAITech/ repository source files over loopback :3000, or run read-only AST/lint/diff inspection on a contained local file or pasted source buffer.",
+          "description": "Probe installed local developer toolchains (node, npm, python3, rg, git, rustc, cargo, go, gcc, clang, eslint), list non-secret /opt/ repository source files over loopback :3000, or run read-only AST/lint/diff inspection on a contained local file or pasted source buffer.",
           "cliExample": "zoth open ide --json",
           "tools": [
               {
                   "name": "GET /api/studio/ide",
-                  "description": "Loopback Host-allowlisted read-only endpoint (HTTP 403 on untrusted Host, 5s TTL cache) probing installed host developer toolchains via shell-free execFileSync and listing up to 40 ~/NullAITech/ repositories with non-secret top-level source candidates and ~/ path redaction."
+                  "description": "Loopback Host-allowlisted read-only endpoint (HTTP 403 on untrusted Host, 5s TTL cache) probing installed host developer toolchains via shell-free execFileSync and listing up to 40 /opt/ repositories with non-secret top-level source candidates and ~/ path redaction."
               },
               {
                   "name": "GET /api/studio/ide/status",
@@ -4532,13 +4532,13 @@ export const toolsDocumentation = {
               },
               {
                   "name": "POST /api/studio/ide/inspect",
-                  "description": "Loopback Host and Origin guarded read-only endpoint (HTTP 403 cross-origin, HTTP 413 > 64 KB, HTTP 400 on invalid slug/traversal, HTTP 403 on secret files or symlink escapes) running analyzeSourceStructure(), lintSourceCode(), and optional computeUnifiedDiff() on a validated local ~/NullAITech/<repo>/<filePath> file or offline code buffer."
+                  "description": "Loopback Host and Origin guarded read-only endpoint (HTTP 403 cross-origin, HTTP 413 > 64 KB, HTTP 400 on invalid slug/traversal, HTTP 403 on secret files or symlink escapes) running analyzeSourceStructure(), lintSourceCode(), and optional computeUnifiedDiff() on a validated local /opt/<repo>/<filePath> file or offline code buffer."
               }
           ],
           "inputSchema": {
               "type": "object",
               "properties": {
-                  "repo": { "type": "string", "description": "Validated repository slug ^[A-Za-z0-9._-]{1,100}$ under ~/NullAITech/" },
+                  "repo": { "type": "string", "description": "Validated repository slug ^[A-Za-z0-9._-]{1,100}$ under /opt/" },
                   "filePath": { "type": "string", "description": "Relative non-secret source file path inside the repository (no .., no absolute paths, no .env/.key/.pem/.db)" },
                   "code": { "type": "string", "description": "Optional offline source code buffer <= 64 KB" },
                   "originalCode": { "type": "string", "description": "Optional baseline text for unified diff synthesis" },
@@ -4563,12 +4563,12 @@ export const toolsDocumentation = {
       ],
       "cliCommands": [
           "zoth open ide --json                                                   # Print canonical IDE workstation route and local/production URLs",
-          "curl -s http://127.0.0.1:3000/api/studio/ide                           # Probe installed local developer toolchains and ~/NullAITech/ repos",
+          "curl -s http://127.0.0.1:3000/api/studio/ide                           # Probe installed local developer toolchains and /opt/ repos",
           "curl -s -X POST http://127.0.0.1:3000/api/studio/ide/inspect -H 'Origin: http://127.0.0.1:3000' -H 'Content-Type: application/json' -d '{\"repo\":\"zoth-studio-v2\",\"filePath\":\"package.json\"}'",
           "npm run test:ide                                                       # Run pure AST, security linter, unified diff, evaluator & redaction tests"
       ],
       "features": [
-          "Multi-File Code Editor & AST Symbol Outline — Switch between 4 starter buffers or load read-only ~/NullAITech/ files over loopback :3000 with live line/token/byte/complexity KPIs and extracted imports, exports, functions, classes, structs, and headings.",
+          "Multi-File Code Editor & AST Symbol Outline — Switch between 4 starter buffers or load read-only /opt/ files over loopback :3000 with live line/token/byte/complexity KPIs and extracted imports, exports, functions, classes, structs, and headings.",
           "Deterministic Static Security & Hygiene Linter — Flags eval()/new Function(), raw HTML injection sinks, shell-interpolated execution, hardcoded secret shapes, literal home paths, external CDN URLs, unbalanced brackets, and debug leftovers with 0–100 score and remediation hints.",
           "Unified Diff & Patch Workbench — Computes deterministic LCS line diffs with standard @@ hunk headers, added/removed/unchanged counts, and downloadable .patch, JSON, Markdown, and formula-safe CSV exports with SHA-256 receipts.",
           "Read-Only Loopback Workspace & Pure Expression Evaluator — Displays live host toolchain inventory (node, npm, python3, rg, git, rustc, cargo, go, gcc, clang, eslint) with honest BROWSER_OFFLINE_FALLBACK plus a recursive-descent expression evaluator with zero eval()."

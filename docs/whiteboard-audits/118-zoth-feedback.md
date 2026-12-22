@@ -1,6 +1,6 @@
 # #118 zoth-feedback — 9.6/10 PASS (dead form revived + webhook hardened)
 
-- slug: `zoth-feedback` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-feedback`
+- slug: `zoth-feedback` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-feedback`
   (synced live to `/opt/zoth-feedback/`; `tests/` stays repo-only)
 - version: `1.0.0` → `1.1.0` · shape: Electron anonymous-feedback form
   (340px-class window, single form + status), on-demand — no standing port,

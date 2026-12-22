@@ -477,7 +477,7 @@ export default function ZelaGlassesGuideGodModeTool() {
     () =>
       [
         '# 1. Launch Zela Glasses Guide local workstation on ZothOS',
-        `cd ~/NullAITech/zela-glasses-guide && python3 server.py --port ${cleanPort} --tailscale-ip ${cleanHost}`,
+        `cd /opt/zela-glasses-guide && python3 server.py --port ${cleanPort} --tailscale-ip ${cleanHost}`,
         '',
         '# 2. Inspect daemon health, presets, and relay status via ZothOS CLI',
         'zela-glasses-guide --status',
@@ -999,7 +999,7 @@ export default function ZelaGlassesGuideGodModeTool() {
         index="04"
         eyebrow="EXPORTABLE MISSION BUNDLE & CLI"
         title="zela-mission.json, Relay YAML & Launch Commands"
-        subtitle="Drop into ~/NullAITech/zela-glasses-guide or ~/.config/zoth-relay/mobile/config.yaml"
+        subtitle="Drop into /opt/zela-glasses-guide or ~/.config/zoth-relay/mobile/config.yaml"
         accent={ACCENT_DARK}
       >
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 1.5 }}>

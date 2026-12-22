@@ -1,6 +1,6 @@
 # #102 zoth-ascii-magic — 9.7/10 PASS (v2.8.0 Host/Origin/enum hardening)
 
-- slug: `zoth-ascii-magic` · repo: `~/NullAITech/zoth-ascii-magic`
+- slug: `zoth-ascii-magic` · repo: `/opt/zoth-ascii-magic`
 - version: `2.7.0` → `2.8.0` · health: `/health` on `:8132`
 - verdict: **PASS 9.7/10** — L1 9.7 · L2 9.7 · L3 9.8 · L4 9.7 · L5 9.6.
 

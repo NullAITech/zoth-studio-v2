@@ -1,7 +1,7 @@
 # #151 `zoth-studio-og` — Zoth Studio OG Legacy Repo (static + dev TLS server)
 
 - **Roster:** `#151` · Ecosystem Repo · `repo` ·
-  `~/NullAITech/zoth-studio-og`
+  `/opt/zoth-studio-og`
 - **Surface audited:** `serve_https.py` (legacy local HTTPS static
   server, `:8443`) + Netlify header posture for the static site; no
   standing unit (dev helper only, never a live service)

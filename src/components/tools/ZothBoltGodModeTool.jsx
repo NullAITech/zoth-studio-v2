@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 /**
  * Zoth Bolt — GodMode harness for the REAL bolt.diy fork.
  *
- * Single source of truth: ~/NullAITech/bolt.diy served by Remix/Vite on
+ * Single source of truth: /opt/bolt.diy served by Remix/Vite on
  * 127.0.0.1:5173. Studio mounts the actual workbench in a same-origin iframe
  * via the /bolt/ proxy (vite.config.js), so it works on loopback, LAN and
  * Tailscale alike — no hardcoded 127.0.0.1 in the browser.
@@ -194,7 +194,7 @@ export default function ZothBoltGodModeTool({ tool }) {
           return;
         }
       }
-      setBootLog('Boot timed out. Start it manually: cd ~/NullAITech/bolt.diy && npm run dev -- --port 5173');
+      setBootLog('Boot timed out. Start it manually: cd /opt/bolt.diy && npm run dev -- --port 5173');
     } catch (err) {
       setBootLog(String(err.message || err));
     }
@@ -367,7 +367,7 @@ export default function ZothBoltGodModeTool({ tool }) {
               <span className="text-2xl" aria-hidden="true">⚡</span>
               <p>Workbench offline. Boot the fork to load the real bolt.diy UI here.</p>
               <code className="rounded bg-zinc-900 px-2 py-1 text-xs text-zinc-400">
-                cd ~/NullAITech/bolt.diy && npm run dev -- --port 5173
+                cd /opt/bolt.diy && npm run dev -- --port 5173
               </code>
             </div>
           )}
@@ -559,7 +559,7 @@ export default function ZothBoltGodModeTool({ tool }) {
       </div>
 
       <footer className="text-[11px] text-zinc-600">
-        {tool?.name || 'Zoth Bolt'} · source of truth: ~/NullAITech/bolt.diy (Remix/Vite :5173) · embedded same-origin via /bolt/ proxy
+        {tool?.name || 'Zoth Bolt'} · source of truth: /opt/bolt.diy (Remix/Vite :5173) · embedded same-origin via /bolt/ proxy
       </footer>
     </div>
   );

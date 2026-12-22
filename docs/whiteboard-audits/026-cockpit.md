@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#026` — `cockpit` (**The Cockpit // Sovereign Operator Command**) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2`, `~/NullAITech/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2`, `/opt/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 13:41:30 EST` / `2026-11-26T18:41:30Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 13:46:40 EST` / `2026-11-26T18:46:40Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `2286fc302f84cfe115443999d1045fe0cbf9d787`, Studio-native workstation + companion ZothOS TUI CLI `/usr/local/bin/zoth-cockpit` inspected read-only) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `2286fc302f84cfe115443999d1045fe0cbf9d787`, Studio-native workstation + companion ZothOS TUI CLI `/usr/local/bin/zoth-cockpit` inspected read-only) |
 | **Live Server Inspected (Untouched)** | `http://127.0.0.1:3000` (`node server/serve.mjs --port 3000`, `pid=1162098`, untouched and healthy throughout audit; `GET /api/studio/host` → `200 OK`, `GET /api/studio/status` → `200 OK`, `GET /api/studio/fleet` → `200 OK` with `29` live / `59` dark of `88` ports) |
 | **Live Surfaces Audited** | `GET`/`HEAD` `/workstations/cockpit`, `/tools/cockpit`, `/studio/cockpit.html`, `/api/workstations.json`, `/api/index.json`, `/api/studio/host`, `/api/studio/status`, `/api/studio/fleet`, `/api/studio/cockpit`, `/robots.txt`, `/sitemap.xml`, DNS-rebinding `GET` (`Host: evil.example.invalid`) & cross-origin/DNS-rebinding `POST` (`/api/studio/tool/wake`), CLI `node ./bin/zoth.js open cockpit --json`, and read-only `/usr/local/bin/zoth-cockpit --help` & `--json` |
 | **Automated Test Baseline (`npm test`)** | `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `83` unique ports / `0` collisions / `45` unique workstations; `test-dag-engine.mjs`: `8/8`; `test-ax-engine.mjs`: `10/10`; `test-brand-engine.mjs`: `7/7`; `test-bus-monitor-engine.mjs`: `8/8`; `test-chronicle-engine.mjs`: `9/9`; `test-city-desk-engine.mjs`: `5/5`; `test-arsenal.mjs`: `85/85`; `test-ground-truth.mjs`: `12/12`; `test-serve.mjs` + `test-routes.mjs`: `49/49` routes, `0` console errors — covers `/workstations/cockpit` hydration only, **omits `/tools/cockpit` and any Cockpit telemetry/fleet/palette unit tests**) |
@@ -54,7 +54,7 @@
 | `which -a cockpit zoth-cockpit` | `/usr/local/bin/zoth-cockpit` exists (`1,537`-line Python 3 curses/CLI operations dashboard). |
 | `zoth-cockpit --help` & `zoth-cockpit --json` | `exit 0` ✅ — outputs real JSON with `profile: "gold"`, `tor.cloaked: true` (`:9050`), `system`, `telemetry` (`loads`, `cores: 12`, `ram: 20.65 / 30.97 GB`, `disk: 281.25 / 424.04 GB`), AI/security/daemon tables. **Two defects observed**: (1) `cpu.pct` returns `0.0` in `--json` (`:766-769` lacks the `0.05s` delta sleep used in `--status` at `:708`); (2) version mismatch (`v2.5` in `--help` vs `"2.0.0-Azoth"` in `--json`) and banned hype word `"Next-gen"` at `:524`. |
 | `zoth run cockpit --input ./params.json` | Advertised by `toolsDocumentation.js:3854` fallback on `/workstations/cockpit`, **does not exist** in `bin/zoth.js`. |
-| `~/NullAITech/zoth-os/config/` references | Wired in `.zshrc:29,43` (`alias cockpit='zoth-cockpit'`), `hyprland.conf:179`, `waybar/config.jsonc:32`, `wayfire.ini:64-65`, and Obsidian Vault (`CLI zoth-cockpit.md`, `MOC Desktops.md:50`). |
+| `/opt/zoth-os/config/` references | Wired in `.zshrc:29,43` (`alias cockpit='zoth-cockpit'`), `hyprland.conf:179`, `waybar/config.jsonc:32`, `wayfire.ini:64-65`, and Obsidian Vault (`CLI zoth-cockpit.md`, `MOC Desktops.md:50`). |
 
 ### 2.3 Level 2 — Interactive CDP, Contrast, A11y & Network-Egress Probe (`/tmp/whiteboard-audit-026/cdp_probe.mjs`)
 
@@ -71,7 +71,7 @@ Executed strictly read-only against live `http://127.0.0.1:3000` (full JSON tele
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
+Command: `cd /opt/zoth-studio-v2 && npm test` → **`exit 0`**:
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools == `catalog.json`, `83` unique ports, `0` collisions, `45` unique workstations).
 - `node --test scripts/test-dag-engine.mjs`: **PASS** (`8/8`).
 - `node --test scripts/test-ax-engine.mjs`: **PASS** (`10/10`, `0` AX drift).
@@ -179,7 +179,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 | **Target Version** | Studio Workstation `v2.3.0` · Companion ZothOS CLI `zoth-cockpit v2.6.0` |
 | **Live Runtime Verified** | `http://127.0.0.1:3000` (`zoth-studio.service` active, synced `/opt/zoth-studio/{dist,server}/`; all 14 local daemons `:3000`, `:8094`, `:8102`, `:8110`, `:8114`, `:8135`, `:8136`, `:8160`, `:8161`, `:8787`, `:8798`, `:8799`, `:11434`, `:18000` preserved UP) |
 | **Automated Test Suite (`npm test`)** | **`exit 0`** — `registry-check.py` (`85` tools / `83` unique ports / `0` collisions / `45` workstations), `test-dag-engine.mjs` (`8/8`), `test-ax-engine.mjs` (`10/10`), `test-brand-engine.mjs` (`7/7`), `test-bus-monitor-engine.mjs` (`8/8`), `test-chronicle-engine.mjs` (`9/9`), `test-city-desk-engine.mjs` (`5/5`), **`test-cockpit-engine.mjs` (`7/7`)**, `test-arsenal.mjs` (`85/85`), `test-ground-truth.mjs` (`12/12`), `test-serve.mjs` (Cockpit `200` + `Host` DNS-rebinding `403`), and `test-routes.mjs` (**`50/50`** routes, `0` console errors) |
-| **ZothOS Test & Secret Scans** | `~/NullAITech/zoth-os` `pytest -q` → **`12 passed in 7.04s`**; `zoth-studio-v2/tools/scan-secrets.sh` (`70.62 MB`) → **`no leaks found`**; `zoth-os/tools/scan-secrets.sh` (`582.34 MB`) → **`no leaks found`** |
+| **ZothOS Test & Secret Scans** | `/opt/zoth-os` `pytest -q` → **`12 passed in 7.04s`**; `zoth-studio-v2/tools/scan-secrets.sh` (`70.62 MB`) → **`no leaks found`**; `zoth-os/tools/scan-secrets.sh` (`582.34 MB`) → **`no leaks found`** |
 | **Final Verdict** | **`PASS`** — **`9.64 / 10`** (up from `3.80 / 10` baseline, `+5.84`) |
 
 | Level | Dimension | Baseline (`v1`) | Post-Remediation (`v2.3.0`) | Delta | Status | Closure Evidence |
@@ -201,7 +201,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 | `GET /api/studio/cockpit` (`Host: evil.example.invalid`) | `HTTP 403 Forbidden` (`{"error":"Untrusted host blocked."}`) | ✅ |
 | `GET /api/workstations.json` (`cockpit` entry) | `path: "/workstations/cockpit"`, `executionType: "hybrid"`, `version: "2.3.0"`, `pullCommand: "zoth open cockpit"` | ✅ |
 | `node ./bin/zoth.js open cockpit --json` | `exit 0` · `{"ok":true,"id":"cockpit","kind":"workstation","route":"/workstations/cockpit",...}` | ✅ |
-| `zoth-cockpit --version` / `--help` / `--json` | `zoth-cockpit 2.6.0` (consistent across `--help`, `--version`, `--json`); `cpu.pct: 10.53%`; SHA256 `5eaa3c24a0c9f557945ab17a948f8a7611f0c5438693d8d1da32b8f75b1da296` identical between `/usr/local/bin/zoth-cockpit` and `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-cockpit` | ✅ |
+| `zoth-cockpit --version` / `--help` / `--json` | `zoth-cockpit 2.6.0` (consistent across `--help`, `--version`, `--json`); `cpu.pct: 10.53%`; SHA256 `5eaa3c24a0c9f557945ab17a948f8a7611f0c5438693d8d1da32b8f75b1da296` identical between `/usr/local/bin/zoth-cockpit` and `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-cockpit` | ✅ |
 
 ### 6.3 Post-Remediation Dual-Theme Triple-Viewport Visual Evidence (All Visually Inspected via `read_file`)
 

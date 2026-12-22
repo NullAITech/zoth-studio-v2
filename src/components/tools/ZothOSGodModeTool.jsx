@@ -62,14 +62,14 @@ const KERNEL_RINGS = [
 
 const SOVEREIGN_DAEMONS = [
   { id: 'zoth-studio', name: 'Zoth Studio Hub', port: 3000, ring: 'ring3', cmd: '/usr/local/bin/zoth-studio-server', category: 'Core Hub', memMb: 42 },
-  { id: 'azoth-archon', name: 'Azoth Archon Quorum', port: 8000, ring: 'ring2', cmd: '/usr/local/bin/azoth-archon --quorum 4', category: 'Swarm Orchestrator', memMb: 68 },
-  { id: 'neuro-memory', name: 'NeuroMemory Vector DB', port: 8092, ring: 'ring2', cmd: '/usr/local/bin/neuro-memory serve --port 8092', category: 'Memory Enclave', memMb: 54 },
+  { id: 'azoth-archon', name: 'AZOTH Local Archon Agent', port: 8136, ring: 'ring2', cmd: 'azoth-local-agent --help', category: 'Swarm Orchestrator', memMb: 68 },
+  { id: 'neuro-memory', name: 'Neuro-Memory Daemon', port: 8094, ring: 'ring2', cmd: 'python3 -m neuro_memory_daemon.cli serve --port 8094', category: 'Memory Enclave', memMb: 54 },
   { id: 'agent-egress', name: 'Agent Egress Sentinel', port: 8095, ring: 'ring0', cmd: '/usr/local/bin/agent-egress-sentinel serve --web-port 8095 --proxy-port 8195', category: 'Egress Proxy', memMb: 28 },
   { id: 'agent-firewall', name: 'Prompt Firewall Guard', port: 8098, ring: 'ring0', cmd: '/usr/local/bin/agent-prompt-firewall serve --web-port 8098 --proxy-port 8198', category: 'Prompt Defense', memMb: 31 },
   { id: 'envguard-vault', name: 'EnvGuard Secrets Vault', port: 8088, ring: 'ring1', cmd: '/usr/local/bin/envguard-secrets-vault serve --host 127.0.0.1 --port 8088', category: 'Crypto Enclave', memMb: 24 },
   { id: 'audiocipher', name: 'AudioCipher Stego Engine', port: 8096, ring: 'ring1', cmd: '/usr/local/bin/audiocipher serve --port 8096', category: 'Acoustic Stego', memMb: 36 },
-  { id: 'zoth-ascii-magic', name: 'Zoth ASCII Magic Synth', port: 8089, ring: 'ring3', cmd: '/usr/local/bin/zoth-ascii-magic --serve 8089', category: 'ASCII & Braille', memMb: 29 },
-  { id: 'ghidra-mcp', name: 'GhidraMCP Binary Bridge', port: 8080, ring: 'ring1', cmd: '/usr/local/bin/ghidra-mcp --ghidra-server 127.0.0.1:8080', category: 'Reverse Eng', memMb: 112 },
+  { id: 'zoth-ascii-magic', name: 'Zoth ASCII Magic Studio', port: 8132, ring: 'ring3', cmd: 'python3 server.py --port 8132', category: 'ASCII & Braille', memMb: 29 },
+  { id: 'ghidra-mcp', name: 'GhidraMCP Binary Bridge', port: 8131, ring: 'ring1', cmd: 'ghidra-mcp-bridge serve --host 127.0.0.1 --port 8131', category: 'Reverse Eng', memMb: 112 },
   { id: 'agent-gods-eye', name: "Agent God's Eye Radar", port: 8112, ring: 'ring0', cmd: '/usr/local/bin/agent-gods-eye serve --port 8112', category: 'OSINT Recon', memMb: 46 },
   { id: 'zoth-civilization', name: 'Zoth Civilization v3.0 (23-Agent)', port: 9393, ring: 'ring2', cmd: '/usr/local/bin/zoth-civilization --no-voice', category: 'Society Sim', memMb: 84 },
   { id: 'pod-smart-router', name: 'POD Smart Router', port: 8117, ring: 'ring3', cmd: '/usr/local/bin/pod-smart-router server --port 8117', category: 'Commerce Engine', memMb: 32 },
@@ -91,7 +91,7 @@ const DUAL_BOOT_SANDBOX_CMDS = [
   {
     id: 'exec',
     cmd: 'zoth-sandbox exec -- npm run build && node --test',
-    detail: 'Executes isolated builds & verification inside /mnt/zoth-dev with zero mutation to ~/NullAITech or /opt/zoth-studio.',
+    detail: 'Executes isolated builds & verification inside /mnt/zoth-dev with zero mutation to /opt or /opt/zoth-studio.',
   },
   {
     id: 'audit-chroot',
@@ -350,7 +350,7 @@ nice -n ${niceLevel} qemu-system-x86_64 \\
   -name "ZothOS-v3.4.0-Sovereign-Enclave" \\
   -enable-kvm -machine q35,accel=kvm \\
   -cpu host -smp ${qemuCores} -m ${qemuRamGb}G \\
-  -cdrom ~/NullAITech/zoth-os/zoth-os-v3.4.0-amd64.iso \\
+  -cdrom /opt/zoth-os/zoth-os-v3.4.0-amd64.iso \\
   -boot d -vga virtio -display gtk,gl=on \\
   -netdev user,id=loop0,restrict=${isolationMode === 'airgap' ? 'on' : 'off'},hostfwd=tcp:127.0.0.1:${d.port}-:${d.port},hostfwd=tcp:127.0.0.1:8088-:8088 \\
   -device virtio-net-pci,netdev=loop0`;

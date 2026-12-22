@@ -1,6 +1,6 @@
 # #097 zela-glasses-guide — 9.80/10 PASS (v6.15 loopback + CAPTCHA + replay hardened)
 
-- slug: `zela-glasses-guide` · repo: `~/NullAITech/zela-glasses-guide`
+- slug: `zela-glasses-guide` · repo: `/opt/zela-glasses-guide`
 - version: `6.15` · health: `/health` on `:8766` standalone server
 - scope note: repo is the Zela full-duplex smart-glasses voice relay studio (Tailscale WS + Kokoro TTS);
   the browser audit target was the matching Zela studio page (118-route fleet member).

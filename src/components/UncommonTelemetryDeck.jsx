@@ -439,7 +439,7 @@ export default function UncommonTelemetryDeck({ compact = false }) {
             <Grid item xs={12} sm={6}>
               <SplitFlapTile
                 label="AMNESIC MONOTONE OS"
-                value="ZOTHOS-LITE v1.2"
+                value="ZOTHOS-LITE v1.3"
                 sub="Tails-Style RAM-Only Monotone OS (#F7F7F4 / #000000) · 56 Curated Models Across 8 Providers"
                 dark={dark}
                 to="/tools/zothos-lite"
@@ -467,7 +467,7 @@ export default function UncommonTelemetryDeck({ compact = false }) {
               <SplitFlapTile
                 label="FLEET SUPERVISOR"
                 value="23 LOOPBACK DAEMONS"
-                sub="Adytum :3000 · WebGen :5173 · Memory :8094 · Consensus :8141 · HexStrike :8888"
+                sub="Studio :3000 · Memory :8094 · Adytum :8135 · HexStrike :8138 · Swarm :8141"
                 dark={dark}
                 to="/bridges"
               />

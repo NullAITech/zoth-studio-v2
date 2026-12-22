@@ -100,29 +100,29 @@ const TIERS = [
 
 const INITIAL_SLOTS = [
   // Tier 1: Command / Architect (4 terminals)
-  { id: 'T01', name: 'Swarm Coordinator', tier: 'command', active: true, harness: 'Hermes', role: 'reader', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-swarm-multiplexer', concurrency: 2, vramGb: 0.4, tokenBudgetK: 300 },
-  { id: 'T02', name: 'Systems Architect', tier: 'command', active: true, harness: 'AGY', role: 'reader', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 280 },
-  { id: 'T03', name: 'Release Captain', tier: 'command', active: true, harness: 'Claude Code', role: 'writer', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 260 },
-  { id: 'T04', name: 'Security Gatekeeper', tier: 'command', active: true, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-os', concurrency: 1, vramGb: 0.4, tokenBudgetK: 200 },
+  { id: 'T01', name: 'Swarm Coordinator', tier: 'command', active: true, harness: 'Hermes', role: 'reader', isolation: 'git-worktree', cwd: '/opt/zoth-swarm-multiplexer', concurrency: 2, vramGb: 0.4, tokenBudgetK: 300 },
+  { id: 'T02', name: 'Systems Architect', tier: 'command', active: true, harness: 'AGY', role: 'reader', isolation: 'git-worktree', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 280 },
+  { id: 'T03', name: 'Release Captain', tier: 'command', active: true, harness: 'Claude Code', role: 'writer', isolation: 'git-worktree', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 260 },
+  { id: 'T04', name: 'Security Gatekeeper', tier: 'command', active: true, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-os', concurrency: 1, vramGb: 0.4, tokenBudgetK: 200 },
   // Tier 2: Builders / Verifiers (10 terminals)
-  { id: 'T05', name: 'Frontend Workstation Builder', tier: 'builders', active: true, harness: 'AGY', role: 'writer', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 2, vramGb: 0.3, tokenBudgetK: 280 },
-  { id: 'T06', name: 'UI Polish & Theme Author', tier: 'builders', active: true, harness: 'Claude Code', role: 'writer', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 260 },
-  { id: 'T07', name: 'Daemon API Engineer', tier: 'builders', active: true, harness: 'Codex', role: 'writer', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-swarm-multiplexer', concurrency: 2, vramGb: 0.3, tokenBudgetK: 220 },
-  { id: 'T08', name: 'CLI Binary Packager', tier: 'builders', active: true, harness: 'Ollama Local', role: 'writer', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-os', concurrency: 1, vramGb: 5.4, tokenBudgetK: 160 },
-  { id: 'T09', name: 'Unit & Contract Verifier', tier: 'builders', active: true, harness: 'Codex', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 2, vramGb: 0.3, tokenBudgetK: 180 },
-  { id: 'T10', name: 'Viewport Screenshot QA', tier: 'builders', active: false, harness: 'AGY', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 160 },
-  { id: 'T11', name: 'MCP Protocol Bridge Dev', tier: 'builders', active: false, harness: 'Hermes', role: 'writer', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-relay', concurrency: 1, vramGb: 0.4, tokenBudgetK: 220 },
-  { id: 'T12', name: 'Docs & README Synchronizer', tier: 'builders', active: false, harness: 'Ollama Local', role: 'writer', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 4.8, tokenBudgetK: 140 },
-  { id: 'T13', name: 'Schema & Guardrail Linter', tier: 'builders', active: false, harness: 'Codex', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 140 },
-  { id: 'T14', name: 'Build & Bundle Optimizer', tier: 'builders', active: false, harness: 'Claude Code', role: 'writer', isolation: 'git-worktree', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 220 },
+  { id: 'T05', name: 'Frontend Workstation Builder', tier: 'builders', active: true, harness: 'AGY', role: 'writer', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 2, vramGb: 0.3, tokenBudgetK: 280 },
+  { id: 'T06', name: 'UI Polish & Theme Author', tier: 'builders', active: true, harness: 'Claude Code', role: 'writer', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 260 },
+  { id: 'T07', name: 'Daemon API Engineer', tier: 'builders', active: true, harness: 'Codex', role: 'writer', isolation: 'git-worktree', cwd: '/opt/zoth-swarm-multiplexer', concurrency: 2, vramGb: 0.3, tokenBudgetK: 220 },
+  { id: 'T08', name: 'CLI Binary Packager', tier: 'builders', active: true, harness: 'Ollama Local', role: 'writer', isolation: 'git-worktree', cwd: '/opt/zoth-os', concurrency: 1, vramGb: 5.4, tokenBudgetK: 160 },
+  { id: 'T09', name: 'Unit & Contract Verifier', tier: 'builders', active: true, harness: 'Codex', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 2, vramGb: 0.3, tokenBudgetK: 180 },
+  { id: 'T10', name: 'Viewport Screenshot QA', tier: 'builders', active: false, harness: 'AGY', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 160 },
+  { id: 'T11', name: 'MCP Protocol Bridge Dev', tier: 'builders', active: false, harness: 'Hermes', role: 'writer', isolation: 'git-worktree', cwd: '/opt/zoth-relay', concurrency: 1, vramGb: 0.4, tokenBudgetK: 220 },
+  { id: 'T12', name: 'Docs & README Synchronizer', tier: 'builders', active: false, harness: 'Ollama Local', role: 'writer', isolation: 'git-worktree', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 4.8, tokenBudgetK: 140 },
+  { id: 'T13', name: 'Schema & Guardrail Linter', tier: 'builders', active: false, harness: 'Codex', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 140 },
+  { id: 'T14', name: 'Build & Bundle Optimizer', tier: 'builders', active: false, harness: 'Claude Code', role: 'writer', isolation: 'git-worktree', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 220 },
   // Tier 3: Scouts / Auditors (7 terminals)
-  { id: 'T15', name: 'Repo Cartographer', tier: 'scouts', active: true, harness: 'Ollama Local', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 2, vramGb: 5.4, tokenBudgetK: 150 },
-  { id: 'T16', name: 'Secret & PII Pre-Push Auditor', tier: 'scouts', active: true, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.4, tokenBudgetK: 140 },
-  { id: 'T17', name: 'CVE & Dependency Scout', tier: 'scouts', active: false, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/shodan-surface-sentinel', concurrency: 1, vramGb: 0.4, tokenBudgetK: 160 },
-  { id: 'T18', name: 'Passive OSINT Scout', tier: 'scouts', active: false, harness: 'Codex', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/osint-scout-skill', concurrency: 1, vramGb: 0.3, tokenBudgetK: 160 },
-  { id: 'T19', name: 'Memory Engram Sync', tier: 'scouts', active: false, harness: 'Ollama Local', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-memory-vault', concurrency: 1, vramGb: 3.2, tokenBudgetK: 120 },
-  { id: 'T20', name: 'SSE Telemetry Watcher', tier: 'scouts', active: false, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-swarm-multiplexer', concurrency: 1, vramGb: 0.4, tokenBudgetK: 120 },
-  { id: 'T21', name: 'Regression Diff Sentinel', tier: 'scouts', active: false, harness: 'Claude Code', role: 'reader', isolation: 'shared-cwd', cwd: '~/NullAITech/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 180 },
+  { id: 'T15', name: 'Repo Cartographer', tier: 'scouts', active: true, harness: 'Ollama Local', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 2, vramGb: 5.4, tokenBudgetK: 150 },
+  { id: 'T16', name: 'Secret & PII Pre-Push Auditor', tier: 'scouts', active: true, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.4, tokenBudgetK: 140 },
+  { id: 'T17', name: 'CVE & Dependency Scout', tier: 'scouts', active: false, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/shodan-surface-sentinel', concurrency: 1, vramGb: 0.4, tokenBudgetK: 160 },
+  { id: 'T18', name: 'Passive OSINT Scout', tier: 'scouts', active: false, harness: 'Codex', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/osint-scout-skill', concurrency: 1, vramGb: 0.3, tokenBudgetK: 160 },
+  { id: 'T19', name: 'Memory Engram Sync', tier: 'scouts', active: false, harness: 'Ollama Local', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-memory-vault', concurrency: 1, vramGb: 3.2, tokenBudgetK: 120 },
+  { id: 'T20', name: 'SSE Telemetry Watcher', tier: 'scouts', active: false, harness: 'Hermes', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-swarm-multiplexer', concurrency: 1, vramGb: 0.4, tokenBudgetK: 120 },
+  { id: 'T21', name: 'Regression Diff Sentinel', tier: 'scouts', active: false, harness: 'Claude Code', role: 'reader', isolation: 'shared-cwd', cwd: '/opt/zoth-studio-v2', concurrency: 1, vramGb: 0.3, tokenBudgetK: 180 },
 ];
 
 const SSE_EVENT_TYPES = ['all', 'pane.spawn', 'pane.stdout', 'task.dispatch', 'conflict.warn', 'vram.pressure', 'heartbeat'];
@@ -418,7 +418,7 @@ export default function ZothSwarmMultiplexerGodModeTool() {
 
     return [
       '# 1. Start local 21-Agent Swarm Multiplexer daemon on 127.0.0.1:8141',
-      'cd ~/NullAITech/zoth-swarm-multiplexer && python3 server.py --port 8141',
+      'cd /opt/zoth-swarm-multiplexer && python3 server.py --port 8141',
       '',
       '# 2. Liveness & fleet status probe',
       `curl -sS "${MULTIPLEXER_BASE_URL}/health" | jq .`,
@@ -750,7 +750,7 @@ export default function ZothSwarmMultiplexerGodModeTool() {
             size="small"
             fullWidth
             label="Working Directory (PWD)"
-            placeholder="~/NullAITech/zoth-studio-v2"
+            placeholder="/opt/zoth-studio-v2"
             value={selectedSlot.cwd}
             onChange={(e) => updateSlot(selectedSlot.id, { cwd: e.target.value })}
             InputProps={{ sx: { fontFamily: MONO, fontSize: '0.8rem' } }}

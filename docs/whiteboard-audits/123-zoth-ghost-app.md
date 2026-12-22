@@ -1,6 +1,6 @@
 # #123 zoth-ghost-app — 9.6/10 PASS (spoof-gate + CSP delegation)
 
-- slug: `zoth-ghost-app` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-ghost-app`
+- slug: `zoth-ghost-app` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-ghost-app`
   (synced live to `/opt/zoth-ghost-app/`; `tests/` stays repo-only)
 - version: `4.0.0` → `4.1.0` · shape: Electron privacy console (Tor cloak,
   AnonSurf status, MAC spoofing, panic scrub, circuit rotation, interface

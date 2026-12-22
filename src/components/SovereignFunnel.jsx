@@ -322,7 +322,7 @@ export default function SovereignFunnel({
               />
             </Box>
             <Typography variant="body2" sx={{ color: textSecondary, mb: 2, flexGrow: 1, fontSize: '0.85rem', lineHeight: 1.6 }}>
-              Bootable Debian 13 + KDE Plasma 6 distribution running 23 resident loopback daemons with all {microTools.length} Zoth tools &amp; Ollama pre-installed (plus amnesic ZothOS-Lite v1.2).
+              Bootable Debian 13 + KDE Plasma 6 distribution running 23 resident loopback daemons with all {microTools.length} Zoth tools &amp; Ollama pre-installed (plus amnesic ZothOS-Lite v1.3).
             </Typography>
 
             <Box

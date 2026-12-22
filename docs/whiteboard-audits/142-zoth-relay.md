@@ -1,7 +1,7 @@
 # #142 `zoth-relay` — Zoth Relay MCP Agent Bridge (`:8765`, UP)
 
 - **Roster:** `#142` · Tool (CLI/Daemon) · `:8765` · UP ·
-  repo `~/NullAITech/zoth-relay` (own git repo, `origin`
+  repo `/opt/zoth-relay` (own git repo, `origin`
   `1nc0gn30/zoth-relay` — pushes reliable)
 - **Surface audited:** FastAPI control plane (`zoth_relay/server.py`: bearer
   auth, allowlisted exec/file/dir, MCP bridge, ask/live/guide),

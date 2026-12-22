@@ -2,7 +2,7 @@
 
 - **Roster:** `#139` · Tool (CLI/Daemon) · `:8137` · on-demand ·
   `/tools/zoth-os` — resolves to the **ZothOS-Lite console app** in
-  `~/NullAITech/zoth-os/config/includes.chroot/opt/zothos-lite/`
+  `/opt/zoth-os/config/includes.chroot/opt/zothos-lite/`
   (`server.js` 2973 lines + `public/` cockpit). Roster port note: `:8137`
   is the capsule-jail-daemon entry in the console's own daemon table; the
   console HTTP server itself defaults to `:8145` (`PORT` env-overridable).

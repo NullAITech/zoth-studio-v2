@@ -2,7 +2,7 @@
 
 - **Roster:** `#132` · OS App · `desktop` · on-demand ·
   `chroot /opt/zoth-mcp-app` (source:
-  `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-mcp-app/`, in-sync
+  `/opt/zoth-os/config/includes.chroot/opt/zoth-mcp-app/`, in-sync
   working copy; **no git repo / no remote** — working tree only)
 - **Stack:** Electron (`main.js` MCP config/ops IPC, `preload.js` bridge,
   `app.js` registry UI, `index.html` cockpit)

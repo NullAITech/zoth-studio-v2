@@ -39,7 +39,7 @@ def main():
     candidates = [
         script_repo,
         os.getcwd(),
-        os.path.expanduser('~/NullAITech/zoth-studio-v2'),
+        os.path.expanduser('/opt/zoth-studio-v2'),
         '/opt/zoth-studio',
     ]
     studio_root = None

@@ -39,7 +39,7 @@ const display = '"Celtic Garamond", Georgia, "Times New Roman", serif';
 
 const ECOSYSTEM_PILLS = [
   { label: 'ZothOS v3.4.0 (23 Daemons)', href: 'https://zothos.nullai.tech' },
-  { label: 'ZothOS-Lite v1.2 (56 Models · toram)', href: 'https://zothos-lite.nullai.tech' },
+  { label: 'ZothOS-Lite v1.3 (56 Models · toram)', href: 'https://zothos-lite.nullai.tech' },
   { label: 'Civilization v3.0 (23 Pantheon)', href: 'https://zoth-civilization.netlify.app' },
   { label: 'ZothNet Mesh', href: 'https://zothnet.nullai.tech' },
   { label: 'NullAI', href: 'https://nullai.tech' },
@@ -343,7 +343,7 @@ export default function ArsenalPage() {
                   color: gold,
                 }}
               >
-                MASTER DIRECTORY · {microTools.length} FREE OPEN-ACCESS TOOLS · 79 PUBLIC GITHUB REPOS
+                MASTER DIRECTORY · {microTools.length} FREE OPEN-ACCESS TOOLS · 87 PUBLIC GITHUB REPOS
               </Typography>
             </HeroItem>
 
@@ -373,8 +373,8 @@ export default function ArsenalPage() {
                   mb: 2.5,
                 }}
               >
-                Unified directory of <strong>{microTools.length} free open-access tools</strong> (56 in-browser/WebGPU + 29 local CLI/daemon across{' '}
-                <strong>79 public GitHub repositories</strong>) and 43 Studio workstations, plus local telemetry cockpits. Launch any tool in-browser, clone its standalone repository, or pull the complete{' '}
+                Unified directory of <strong>{microTools.length} free open-access tools</strong> (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across{' '}
+                <strong>87 public GitHub repositories</strong>) and 45 Studio workstations, plus local telemetry cockpits. Launch any tool in-browser, clone its standalone repository, or pull the complete{' '}
                 <Box
                   component="a"
                   href="https://github.com/NullAITech/zoth-studio-v2"
@@ -438,7 +438,7 @@ export default function ArsenalPage() {
                     '&:hover': { borderColor: goldLine },
                   }}
                 >
-                  43 Workstations
+                  45 Workstations
                 </Button>
               </Box>
             </HeroItem>
@@ -455,8 +455,8 @@ export default function ArsenalPage() {
           }}
         >
           {[
-            ['Open-Access Tools', String(microTools.length), '56 In-Browser · 29 CLI'],
-            ['Public GitHub Repos', '79', 'Standalone Cloneable'],
+            ['Open-Access Tools', String(microTools.length), '42 Browser · 1 WebGPU · 4 Hybrid · 32 CLI · 9 Daemon'],
+            ['Public GitHub Repos', '87', 'Standalone Cloneable'],
             ['ZothOS v3.4.0 Daemons', '23', 'Debian 13 · KDE 6'],
             ['Outbound Telemetry', '0 WAN', '100% Free & Unlocked'],
           ].map(([label, val, sub]) => (

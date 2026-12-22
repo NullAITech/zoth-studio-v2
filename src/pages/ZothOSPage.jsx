@@ -8,9 +8,9 @@ export default function ZothOSPage() {
       tone="gold"
       parentRoute="/zoth-os"
       parentLabel="ZothOS Overview"
-      kicker="ZOTHOS v3.4.0 & ZOTHOS-LITE v1.2 // ISO & CLI MANUAL"
+      kicker="ZOTHOS v3.4.0 & ZOTHOS-LITE v1.3 // ISO & CLI MANUAL"
       title="ZothOS Live-Build & Host Administration Reference"
-      summary="Technical manual for building ZothOS v3.4.0 (Debian 13 + KDE Plasma 6) or ZothOS-Lite v1.2 (Amnesic Monotone Edition) from source, managing loopback AI daemons, and operating zoth-heal, zoth-vault, and zoth ghost."
+      summary="Technical manual for building ZothOS v3.4.0 (Debian 13 + KDE Plasma 6) or ZothOS-Lite v1.3 (Amnesic Monotone Edition) from source, managing loopback AI daemons, and operating zoth-heal, zoth-vault, and zoth ghost."
       repoUrl="https://github.com/NullAITech/zoth-os"
       repoLabel="Clone ZothOS Repository"
       cloneCommand="git clone https://github.com/NullAITech/zoth-os.git && cd zoth-os"
@@ -22,7 +22,7 @@ export default function ZothOSPage() {
         '# 2. Inspect chroot hooks, desktop folders, and tool wrappers',
         'ls -la config/includes.chroot/usr/local/bin/',
         '',
-        '# 3. Optional: Clone ZothOS-Lite v1.2 (Amnesic RAM-Only Edition)',
+        '# 3. Optional: Clone ZothOS-Lite v1.3 (Amnesic RAM-Only Edition)',
         'git clone https://github.com/1nc0gn30/zothos-lite.git',
       ]}
       cliCommands={[

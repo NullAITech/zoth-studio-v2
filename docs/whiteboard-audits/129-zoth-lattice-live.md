@@ -1,6 +1,6 @@
 # #129 `zoth-lattice-live` — Lattice Live Nerve Observatory (Netlify Server)
 
-- **Roster:** `#129` · Ecosystem Repo · `web` · repo `~/NullAITech/zoth-lattice-live`
+- **Roster:** `#129` · Ecosystem Repo · `web` · repo `/opt/zoth-lattice-live`
   (**no git repo / no remote** — plain directory like `zoth-fast`; working tree
   only, owner must create/attach a repo)
 - **Surface audited:** `netlify/server/index.ts` (1231 lines: lattice state,

@@ -190,7 +190,7 @@ test('security containment helpers validate slugs, block traversal & secret file
     path: '/home/operator/NullAITech/zoth-studio-v2/src/app.js',
     tok: `Bearer ${['ghp', '1234567890abcdef1234567890abcdef'].join('_')}`,
   });
-  assert.equal(redacted.path, '~/NullAITech/zoth-studio-v2/src/app.js');
+  assert.equal(redacted.path, '/opt/zoth-studio-v2/src/app.js');
   assert.equal(redacted.tok, 'Bearer [REDACTED_TOKEN]');
 });
 

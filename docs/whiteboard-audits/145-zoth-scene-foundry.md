@@ -2,7 +2,7 @@
 
 - **Roster:** `#145` · Tool (browser) · `browser` ·
   `/tools/zoth-scene-foundry`
-- **Surface audited:** the repo `~/NullAITech/zoth-scene-foundry`
+- **Surface audited:** the repo `/opt/zoth-scene-foundry`
   (`server.py` + `public/index.html` + `public/gallery.html` + `bin/`
   CLI + `src/` engine), ephemeral proof on loopback `:18099`
 - **Baseline:** `8.40 / 10` (`NEEDS FIX`) → **Final:** `9.60 / 10`

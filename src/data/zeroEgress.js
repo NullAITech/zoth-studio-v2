@@ -27,8 +27,9 @@ export const enclaveBinds = [
   { service: 'Agent Mock Twin', bind: '127.0.0.1:8097', note: 'Autonomous offline API mock & deterministic replay server for AI agents ($0 token spend).' },
   { service: 'Agent Flight Recorder', bind: '127.0.0.1:8104', note: 'Black box flight recorder & time-scrubbing telemetry forensics hub for AI agents.' },
   { service: 'Signal bridge', bind: '127.0.0.1:8102', note: 'E2EE Simplex peer mesh. AES-256-GCM.' },
-  { service: 'Swarm multiplexer', bind: '127.0.0.1:8141', note: 'Pantheon multiplexer (:8141; legacy telemetry fallback :8989). Never leaves the host.' },
-  { service: 'Azoth local agent', bind: '127.0.0.1:8790', note: 'Autonomous orchestrator and tool execution.' },
+  { service: 'Swarm multiplexer', bind: '127.0.0.1:8141', note: 'Catalog 21-agent multiplexer. Legacy bus :8989. Bundled studio pantheon daemon :8790.' },
+  { service: 'Azoth local agent', bind: '127.0.0.1:8136', note: 'Archon orchestrator. /health on the AZOTH Local Archon Agent.' },
+  { service: 'Studio pantheon daemon', bind: '127.0.0.1:8790', note: 'Bundled loopback daemon in bin/swarm_daemon.py. Separate from the :8141 multiplexer.' },
   { service: 'Local models', bind: '127.0.0.1:11434', note: 'Ollama / llama.cpp. No cloud fallback.' },
 ];
 

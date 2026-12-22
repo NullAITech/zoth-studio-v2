@@ -17,7 +17,7 @@ Usage: python3 docs/tools/atlas_gen.py [--check]
 """
 import os, re, sys, json, glob, hashlib, datetime, subprocess
 
-ROOT = os.path.expanduser("~/NullAITech")
+ROOT = os.path.expanduser("/opt")
 ST   = os.path.join(ROOT, "zoth-studio-v2")
 ZOS  = os.path.join(ROOT, "zoth-os")
 DOCS = os.path.join(ST, "docs")
@@ -665,7 +665,7 @@ def render_atlas(rows, s):
         "",
         "### 4.5 `zothos-lite` — PATH shadowing resolved; one content question left to the owner",
         "",
-        "`~/.local/bin/zothos-lite` is a symlink to `~/NullAITech/zothos-lite/bin/zothos-lite`;",
+        "`~/.local/bin/zothos-lite` is a symlink to `/opt/zothos-lite/bin/zothos-lite`;",
         "`/usr/local/bin/zothos-lite` and the chroot staging copy are standalone files. **All three now",
         "hash `600626b64754` (13237 B, mtime 2026-11-11) and every one equals the repo revision**, so the",
         "`PATH`-order question is moot: whichever copy runs first produces identical behaviour. The",
@@ -1099,7 +1099,7 @@ def render_report(rows, s):
         "",
         "## 9. Flagship: aether-observatory",
         "",
-        "`~/NullAITech/aether-observatory` is built and committed (`v1.0.0`, 2 commits) and is",
+        "`/opt/aether-observatory` is built and committed (`v1.0.0`, 2 commits) and is",
         "**already serving live on `127.0.0.1:8160`** (`node src/server.js --port 8160`, cwd = the repo,",
         "started before this window). It was left running untouched, as the invariants require.",
         "",

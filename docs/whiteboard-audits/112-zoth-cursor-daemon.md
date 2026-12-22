@@ -1,6 +1,6 @@
 # #112 zoth-cursor-daemon — 9.6/10 PASS (HTTP guard hardening, live unit untouched)
 
-- slug: `zoth-cursor-daemon` · source: `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-cursor-daemon`
+- slug: `zoth-cursor-daemon` · source: `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-cursor-daemon`
   (synced live to `/usr/local/bin/zoth-cursor-daemon`, byte-verified)
 - shape: `Type=simple` user unit (`Restart=always`), active with `Result=success`;
   60 FPS KWin/tkinter tracker broadcasting via shm files + UDP 127.0.0.1:9988 +

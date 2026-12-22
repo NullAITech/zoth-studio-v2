@@ -1,7 +1,7 @@
 # #156 `zoth-theme-forge` — Zoth Theme Forge (static site, no repo)
 
 - **Roster:** `#156` · Ecosystem Repo · `ui` · repo ·
-  `~/NullAITech/zoth-theme-forge`
+  `/opt/zoth-theme-forge`
 - **Surface audited:** `public/index.html` static page + `netlify.toml`
   deploy headers + `robots/sitemap/JSON-LD/SEO` posture; no server, no
   standing unit (static Netlify site; no git repo — working tree only)
@@ -71,5 +71,5 @@
   (`:18372`): HTTP 200 on `/?job=theme-compile`, DOM-confirmed textarea
   payload, `?job=bogus` falls back cleanly, triple-viewport captures
   inspected, zero console errors.
-- NOTE: still no git repo under `~/NullAITech/zoth-theme-forge` (same standing
+- NOTE: still no git repo under `/opt/zoth-theme-forge` (same standing
   note as the base audit) — working tree only, nothing to push.

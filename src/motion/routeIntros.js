@@ -57,7 +57,7 @@ const ROUTES = [
   { match: /^\/hexstrike\/docs\/?$/, clip: 'hexstrike', label: 'HexStrike · Docs', kicker: 'Security Architecture Manual', accent: 'crimson', brailleShape: 'hex' },
   { match: /^\/hexstrike\/?$/, clip: 'hexstrike', label: 'HexStrike AI', kicker: 'Local Security Audit Suite · :8138', accent: 'crimson', brailleShape: 'hex' },
   { match: /^\/zoth-os\/docs\/?$/, clip: 'zoth-os', label: 'ZothOS · Docs', kicker: 'Live ISO Architecture · v3.4.0', accent: 'gold', brailleShape: 'shield' },
-  { match: /^\/zoth-os\/?$/, clip: 'zoth-os', label: 'ZothOS Linux', kicker: 'ZothOS v3.4.0 & ZothOS-Lite v1.2', accent: 'gold', brailleShape: 'shield' },
+  { match: /^\/zoth-os\/?$/, clip: 'zoth-os', label: 'ZothOS Linux', kicker: 'ZothOS v3.4.0 & ZothOS-Lite v1.3', accent: 'gold', brailleShape: 'shield' },
   { match: /^\/docs\/math\/[^/]+\/?$/, clip: 'docs-math', label: 'Math Pillar', kicker: 'Formal Mathematical Proof', accent: 'gold', dynamic: 'pillarId', brailleShape: 'astrolabe' },
   { match: /^\/docs\/math\/?$/, clip: 'docs-math', label: 'Six Math Pillars', kicker: 'Formal Foundations', accent: 'gold', brailleShape: 'astrolabe' },
   { match: /^\/docs\/?$/, clip: 'docs', label: 'Documentation', kicker: 'System Specifications & Guides', accent: 'gold', brailleShape: 'shield' },

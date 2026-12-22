@@ -75,7 +75,7 @@ flowchart TD
 ## 1. Five Core Subsystems
 
 ### 1.1 43 Sovereign Workstations
-Decoupled and responsive, the 43 workstations provide full operational environments across 7 operational disciplines:
+Decoupled and responsive, the 45 workstations provide full operational environments across 7 operational disciplines:
 - **Agent Coordination**: Multi-Agent DAG Composer, 21-Agent Pantheon Swarm (`/swarm`), Operator Mission Control, Simplex Signal Bridge (`/bridges`), Swarm Bus Monitor.
 - **Memory & Neural**: Lucy Cognitive Memory (`/memory`), STDP Synaptic Lab.
 - **Consensus & Logic**: Byzantine Consensus Arena (`/consensus`), Multi-Model Fusion Arena, Six Math Pillars Academy (`/docs#sec-math`).
@@ -158,8 +158,10 @@ All components must satisfy the formal Zero-Egress Security Invariants:
 | **Neuro Memory Daemon** | `127.0.0.1:8094` | HTTP JSON | STDP synaptic plasticity + SQLite vec0 vector tables |
 | **Sovereign Agent Bridge**| `127.0.0.1:8102` | WebSocket | Simplex E2EE Noise Protocol IPC bus |
 | **Hardware Vault Daemon**| `127.0.0.1:8787` | HTTP JSON | Argon2id KDF + XChaCha20-Poly1305 enclave secrets |
-| **Azoth Archon Daemon** | `127.0.0.1:8790` | HTTP | Local archon agent orchestrator |
-| **Swarm Multiplexer** | `127.0.0.1:8989` | WebSocket / SSE | 21-terminal autonomous agent multiplexer daemon |
+| **Azoth Archon Daemon** | `127.0.0.1:8136` | HTTP | AZOTH Local Archon Agent (`/health`) |
+| **Swarm Multiplexer** | `127.0.0.1:8141` | HTTP / SSE | Catalog 21-agent multiplexer (`zoth-swarm-multiplexer`) |
+| **Legacy swarm bus** | `127.0.0.1:8989` | HTTP | Older telemetry bus still probed by the studio status API |
+| **Studio pantheon daemon** | `127.0.0.1:8790` | HTTP | Bundled `bin/swarm_daemon.py`. Separate from the :8141 multiplexer |
 | **Local Model Foundry** | `127.0.0.1:11434` | HTTP JSON | Ollama / llama.cpp on-device LLM inference |
 | **Operator Deck Port** | `127.0.0.1:8484` | HTTP | Agent execution and fusion IDE console |
 
@@ -168,7 +170,7 @@ All components must satisfy the formal Zero-Egress Security Invariants:
 ## 4. Netlify Deployment & Machine-Readable Discovery
 
 - **Build Pipeline**: `npm run build` runs `vite build && node scripts/prerender.mjs`.
-- **149 Prerendered Static Routes**: Static HTML entry points pre-generated with route-specific `<title>`, Open Graph metadata, Schema.org JSON-LD, and `<noscript>` fallbacks.
+- **184 Prerendered Static Routes**: Static HTML entry points pre-generated with route-specific `<title>`, Open Graph metadata, Schema.org JSON-LD, and `<noscript>` fallbacks. `public/sitemap.xml` lists the same 184 URLs.
 - **Machine-Readable Discovery Endpoints**:
   - `/llms.txt`: Plain-text markdown fact sheet (< 5 KB) for LLM agents.
   - `/llms-full.txt`: Full architecture and knowledge graph for autonomous reasoning engines.

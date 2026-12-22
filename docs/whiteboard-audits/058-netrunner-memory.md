@@ -9,7 +9,7 @@
 | **Baseline (`v1`) Timestamp** | `2026-11-28 03:01:30 EST` / `2026-11-28T08:01:30Z` (`3.06 / 10` — `L1: 3.8`, `L2: 2.2`, `L3: 3.5`, `L4: 3.1`, `L5: 2.7`) |
 | **Post-Remediation (`v2`) Timestamp** | `2026-11-28 03:33:15 EST` / `2026-11-28T08:33:15Z` |
 | **Live Daemons Verified** | `http://127.0.0.1:3000` (`zoth-studio.service`, `active`, `pid=169156`, synced bit-for-bit from `dist/` & `server/` to `/opt/zoth-studio/`); **Neuro-Memory Daemon** (`127.0.0.1:8094`, **`pid=2004` strictly untouched**, read-only `GET /health` `200`, `GET /api/stats` `200` reporting **`5,469` engrams**, **`266,858` synapses**, **`48.79` density**, **`14` categories** — zero mutations). |
-| **Automated Test Verification** | `npm run test:netrunner-memory` → **`7/7 passed`** (`0` failed); full `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `45` workstations / `0` collisions; `34` pure engine suites; `test-arsenal.mjs`; `test-ground-truth.mjs`; `test-serve.mjs` + `test-routes.mjs`: **`87/87` routes hydrated, `0` console errors**); `tools/scan-secrets.sh` → **`no leaks found`** (`75.26 MB`); `pytest -q ~/NullAITech/zoth-os/tests/test_zoth_os_hygiene.py` → **`20 passed`**. |
+| **Automated Test Verification** | `npm run test:netrunner-memory` → **`7/7 passed`** (`0` failed); full `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `45` workstations / `0` collisions; `34` pure engine suites; `test-arsenal.mjs`; `test-ground-truth.mjs`; `test-serve.mjs` + `test-routes.mjs`: **`87/87` routes hydrated, `0` console errors**); `tools/scan-secrets.sh` → **`no leaks found`** (`75.26 MB`); `pytest -q /opt/zoth-os/tests/test_zoth_os_hygiene.py` → **`20 passed`**. |
 | **Visual & CDP Verification** | Raw `/usr/bin/google-chrome` CDP capture across triple viewports (`390×844`, `820×1180`, `1440×900`) × dual themes (`light` & `dark`) on `/workstations/netrunner-memory` (including all 4 interactive tabs), `/tools/netrunner-memory`, `/memory`, and `/memory/docs` (**32 `.jpg` screenshots** captured under `/tmp/whiteboard-audit-058-v2/`, every screenshot visually inspected via `read_file`). |
 | **Overall Verdict (`v2`)** | **`PASS`** — **`9.70 / 10`** (`L1: 9.7`, `L2: 9.7`, `L3: 9.7`, `L4: 9.7`, `L5: 9.7`) |
 
@@ -45,15 +45,15 @@
 | `/api/studio/netrunner-memory/evaluate` | `POST` valid (`deltaTMs: 0`, `dopamine`) | **`200`** | `ok: true`, `readOnly: true`, `deltaWAtZero: 0`, `deltaW: 0`, hybrid recall + CA3/CA1 trace + 64-hex SHA-256 receipt |
 | Standing `127.0.0.1:8094` (`pid=2004`) | Read-only `GET /health` & `/api/stats` | **`200`** | Untouched (`pid=2004`), `5,469` engrams, `266,858` synapses, `48.79` density, `14` categories |
 | `GET /api/studio/ax/audit` | `GET` | **`200`** | `zeroDriftScore: 100` (`grade: "A+"`, `driftCount: 0`) |
-| `node ~/NullAITech/zoth-studio-v2/bin/zoth.js open netrunner-memory --json` | CLI | `exit 0` | `name: "Lucy Netrunner Memory Hub"`, `route: "/workstations/netrunner-memory"` |
+| `node /opt/zoth-studio-v2/bin/zoth.js open netrunner-memory --json` | CLI | `exit 0` | `name: "Lucy Netrunner Memory Hub"`, `route: "/workstations/netrunner-memory"` |
 
 ### 2.2 Automated Test Suites & Obsidian Vault / ZothOS Chroot Parity
 
 - `node --test scripts/test-netrunner-memory-engine.mjs`: **`7 passed, 0 failed`** (`578 ms`).
 - `npm test`: **`exit 0`** (`registry-check.py` `85` tools / `45` workstations / `0` collisions; `34` pure engine suites; `test-arsenal.mjs`; `test-ground-truth.mjs`; `test-serve.mjs` + `test-routes.mjs` **`87/87` routes hydrated, `0` console errors**).
 - `bash tools/scan-secrets.sh`: **`no leaks found`** (`75.26 MB`).
-- `pytest -q ~/NullAITech/zoth-os/tests/test_zoth_os_hygiene.py`: **`20 passed`** (including new `test_netrunner_memory_vault_parity_and_hygiene`).
-- Bit-identical SHA-256 parity verified between host Obsidian Vault (`~/Documents/Obsidian Vault/`) and ZothOS live chroot (`~/NullAITech/zoth-os/config/includes.chroot/etc/skel/Documents/Obsidian Vault/`):
+- `pytest -q /opt/zoth-os/tests/test_zoth_os_hygiene.py`: **`20 passed`** (including new `test_netrunner_memory_vault_parity_and_hygiene`).
+- Bit-identical SHA-256 parity verified between host Obsidian Vault (`~/Documents/Obsidian Vault/`) and ZothOS live chroot (`/opt/zoth-os/config/includes.chroot/etc/skel/Documents/Obsidian Vault/`):
   - `Studio/Workstations/Workstation netrunner-memory.md`: `ecc035dfb06de358818b34e7c08c34026798fec8f0462d392213db9caa0e82b5`
   - `Studio/Legacy/Legacy netrunner-memory.md`: `54c76865577ed934c07f18efc6107ebdc8c20c513a3c452675833780aad16a7f`
   - `Studio/Components/Component Netrunner3DWorld.md`: `0a835f8a8ea2827bc2b90d51cd657cdae30a1ee3b6c85429c26ff8b5246b2135`

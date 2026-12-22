@@ -1,6 +1,6 @@
 # Zoth Studio v2 — Full Knowledge Graph & Technical Specification
 
-> Complete technical corpus for Zoth Studio v2 (88 free open-access tools and 45 Studio workstations), ZothOS v3.4.0, ZothOS-Lite v1.2, Zoth Civilization v3.0, and the Agent Experience (AX) machine contract protocol engineered by Neal Frazier Tech (@1nc0gn30 • NullAI Platform).
+> Complete technical corpus for Zoth Studio v2 (88 free open-access tools and 45 Studio workstations), ZothOS v3.4.0, ZothOS-Lite v1.3, Zoth Civilization v3.0, and the Agent Experience (AX) machine contract protocol engineered by Neal Frazier Tech (@1nc0gn30 • NullAI Platform).
 
 Canonical URL: https://zoth.nullai.tech/llms-full.txt
 License: Sovereign Developer License / Apache 2.0 & MIT
@@ -83,7 +83,7 @@ PILLAR VI: NEUROMORPHIC SYNAPTIC PLASTICITY (STDP)
 ## Section 4: The 21 Swarm Pantheon & Consensus Arena
 
 The 21-Agent Swarm Pantheon is organized into five operational cadres:
-1. Architects Cadre: Azoth (Prime Architect :8790), Sophia (Philosophical Blueprint), Janus (Duality & Edge Cases), Chronos (Temporal Orchestrator)
+1. Architects Cadre: Azoth (Prime Architect :8136), Sophia (Philosophical Blueprint), Janus (Duality & Edge Cases), Chronos (Temporal Orchestrator)
 2. Code Cadre: Daedalus (Foundry Engineer), Vulcan (Compiler & Transpiler), Prometheus (API Synthesizer), Hephaestus (Hardware Interface)
 3. Security Cadre: Lycan (Enclave Sentinel :8787), Cerberus (Zero-Egress Firewall), Aegis (Integrity Watchdog), Minotaur (Obfuscation Breaker)
 4. Creative Cadre: Apollo (Visual Aesthetics), Calliope (Narrative Voice), Thoth (Documentation Scribe), Hermes (Signal Messenger :8102)
@@ -124,7 +124,7 @@ Zoth Studio v2 exposes **45 workstations** organized across Build, Security, Swa
 
 ## Section 6: 88 Open-Access Tools Directory (Highlights)
 
-Zoth Studio v2 ships **88 free open-access tools** (`43` in-browser/WebGPU + `44` local CLI/daemon/hybrid across `85` public GitHub repositories). The authoritative machine-readable ledger is published at [Tools Registry API](https://zoth.nullai.tech/api/tools.json):
+Zoth Studio v2 ships **88 free open-access tools** (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories). The authoritative machine-readable ledger is published at [Tools Registry API](https://zoth.nullai.tech/api/tools.json):
 
 1. `adytum-alchemist-ai-workflow`: 22-key hermetic planning rite, BOTA study workbench, and 15-rule spec gatekeeper (`:8135`).
 2. `aeo-graph-engine`: Answer Engine Optimization knowledge graph builder and Schema.org entity linker.
@@ -140,7 +140,7 @@ Zoth Studio v2 ships **88 free open-access tools** (`43` in-browser/WebGPU + `44
 12. `agent-voice-call`: Local neural speech voice cockpit and 4-tool stdio MCP server (`:8114`).
 13. `anderson-security-sentinel`: RF sentinel with angle-of-arrival tracking (`:7890`).
 14. `audiocipher-stego-engine`: Acoustic steganography & authenticated audio payload vault.
-15. `azoth-local-agent`: Archon core orchestrator for local zero-telemetry task dispatching (`:8790`).
+15. `azoth-local-agent`: Archon core orchestrator for local zero-telemetry task dispatching (`:8136`).
 16. `envguard-secrets-vault`: Zero-exposure .env secret scanner, PBKDF2-HMAC-SHA256 (600k) + AES-256-CTR + HMAC-SHA256 vault, GF(256) Shamir quorum, TTL rotation sentinel, and 11-tool stdio MCP server (`:8088`).
 17. `hexstrike-arsenal`: Autonomous penetration audit suite, CVE matrix inspector, and exploit payload lab.
 18. `jwt-inspector-guard`: In-browser JWT token decoder, cryptographic signature validator, and claim auditor.
@@ -162,8 +162,10 @@ When running the full Zoth Studio repository locally, daemons bind strictly to l
 - Port `8102`: Sovereign Agent Bridge (Python Stdlib Loopback Signal Bridge)
 - Port `8484`: Operator Deck PTY Terminal
 - Port `8787`: Adytum Keymaster Hardware Vault (Argon2id + XChaCha20-Poly1305)
-- Port `8790`: Azoth Local Agent / Archon Core Orchestrator
-- Port `8989`: Swarm Multiplexer Daemon (21-Terminal SSE Agent Telemetry)
+- Port `8136`: AZOTH Local Archon Agent
+- Port `8141`: 21-Agent Swarm Multiplexer (catalog product)
+- Port `8790`: Studio bundled pantheon daemon (`bin/swarm_daemon.py`)
+- Port `8989`: Legacy swarm bus
 - Port `11434`: Local Model Foundry (Ollama / llama.cpp GGUF Inference)
 - Port `18000`: AGY-Hermes OpenAI-Compatible Local Bridge
 

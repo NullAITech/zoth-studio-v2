@@ -151,7 +151,7 @@ function buildClientSideHtml({ idea, templateId, accent }) {
       </div>
       <div class="card">
         <h3>03 // EDGE DEPLOY READY</h3>
-        <p>Single-file zero-dependency bundle ready for Netlify or local daemon :8092.</p>
+        <p>Single-file zero-dependency bundle ready for Netlify or the local bolt.diy alias on :5173.</p>
       </div>
     </div>
   </section>
@@ -206,13 +206,13 @@ export default function ZothFoundryGodModeTool() {
       if (res.ok) {
         const data = await res.json();
         if (data?.html) {
-          setResult({ ...data, mode: 'daemon-8092' });
+          setResult({ ...data, mode: 'daemon-5173' });
           setLoading(false);
           return;
         }
       }
     } catch (_) {
-      // Fall back to deterministic in-browser synthesis when daemon :8092 is offline
+      // Fall back to deterministic in-browser synthesis when the :5173 alias is offline
     }
     setResult({
       mode: 'client-synth',
@@ -256,8 +256,8 @@ export default function ZothFoundryGodModeTool() {
       <SovereignBand
         seed={"zoth-webgen"}
         eyebrow={"Autonomous Web"}
-        caption={"Zoth QuickSite Starter"}
-        label={"Zoth QuickSite Starter — Zoth sovereign visualisation"}
+        caption={"Zoth WebGen · bolt.diy alias on :5173"}
+        label={"Zoth WebGen — alias of Zoth Bolt on 127.0.0.1:5173"}
       />
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 2 }}>
         <Box>
@@ -268,7 +268,7 @@ export default function ZothFoundryGodModeTool() {
               sx={{ fontFamily: mono, fontSize: '0.66rem', fontWeight: 800, bgcolor: 'rgba(16,185,129,0.15)', color: '#10B981', border: '1px solid #10B981' }}
             />
             <Chip
-              label="SIMPLE 3-STEP STATIC LAUNCHER (:8092 + CLIENT ENGINE)"
+              label="STATIC LAUNCHER (:5173 BOLT.DIY ALIAS + CLIENT ENGINE)"
               size="small"
               sx={{ fontFamily: mono, fontSize: '0.66rem', fontWeight: 800, bgcolor: 'rgba(212,175,55,0.15)', color: '#D4AF37' }}
             />
@@ -279,7 +279,7 @@ export default function ZothFoundryGodModeTool() {
             />
           </Stack>
           <Typography variant="h6" sx={{ ...titleBaseSx, fontFamily: display, fontWeight: 400, color: '#F5E6AB' }}>
-            Zoth QuickSite Starter Foundry
+            Zoth WebGen Foundry
           </Typography>
         </Box>
         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -348,13 +348,13 @@ export default function ZothFoundryGodModeTool() {
           <Button
             size="small"
             variant="outlined"
-            href="http://127.0.0.1:8092"
+            href="http://127.0.0.1:5173"
             target="_blank"
             rel="noopener"
             endIcon={<OpenInNewIcon sx={{ fontSize: 13 }} />}
             sx={{ fontFamily: mono, fontSize: '0.72rem', borderColor: 'rgba(255,255,255,0.2)', color: '#CBD5E1', textTransform: 'none' }}
           >
-            Open :8092
+            Open :5173
           </Button>
           )}
         </Box>
@@ -436,7 +436,7 @@ export default function ZothFoundryGodModeTool() {
 
         <Box sx={{ borderRadius: 2, overflow: 'hidden', border: '1px solid rgba(212,175,55,0.25)', minHeight: 460, bgcolor: '#05060A' }}>
           <iframe
-            title="QuickSite Starter Preview"
+            title="bolt.diy alias preview"
             srcDoc={result?.html || buildClientSideHtml({ idea, templateId, accent })}
             style={{ width: '100%', height: 460, border: 'none', background: '#08080B' }}
           />

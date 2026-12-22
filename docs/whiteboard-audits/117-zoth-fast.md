@@ -1,6 +1,6 @@
 # #117 zoth-fast — 9.6/10 PASS (proxy/site hardening, drain-then-413)
 
-- slug: `zoth-fast` · repo: `~/NullAITech/zoth-fast` (**no git repo** — work
+- slug: `zoth-fast` · repo: `/opt/zoth-fast` (**no git repo** — work
   lives in the working tree; same class as bot-os/comfy-foundry no-remote)
 - audited surface: `router_proxy.py` (tool-call repair proxy `:11435`) +
   `ollama_proxy.py` (logging proxy) + `site/serve.py` (live capability report

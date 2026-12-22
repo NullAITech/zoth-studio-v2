@@ -175,17 +175,17 @@
   studio-managed child serves pre-fix CSP — that child is a standing unit,
   not to be touched; refresh needs owner action or its own restart). Public
   ledger (INDEX + Netlify) keeps moving via deploy regardless.
-- **Ledger:** `docs/whiteboard-audits/INDEX.md` (master). Public mirror: `~/NullAITech/zoth-whiteboard-audits` (`audits.json` + Netlify). Drift must stay `0` (`curl -s http://127.0.0.1:8799/health` → `agy_health`).
+- **Ledger:** `docs/whiteboard-audits/INDEX.md` (master). Public mirror: `/opt/zoth-whiteboard-audits` (`audits.json` + Netlify). Drift must stay `0` (`curl -s http://127.0.0.1:8799/health` → `agy_health`).
 
 ## Per-tool drill (do not skip steps)
 
 1. Verify `/health` (`sync_drift: 0`), `INDEX.md` row count, `roster-169.md` next item.
-2. Scope repo under `~/NullAITech/<id>`; read server entrypoint + tests + Studio wiring.
+2. Scope repo under `/opt/<id>`; read server entrypoint + tests + Studio wiring.
 3. Baseline L1–L5 **read-only** (curl GETs only; never touch standing PIDs).
 4. Remediate P0/P1/P2 in repo; prove on an **ephemeral port** (`:1809x`), never on the canonical port.
 5. `pytest` green; headless screenshots triple-viewport, inspected via read_file; console zero-errors.
 6. Write `docs/whiteboard-audits/0NN-<slug>.md`; add INDEX row (weighted composite = mean of L1–L5, 1 decimal).
-7. `bash ~/NullAITech/zoth-whiteboard-audits/scripts/sync-and-deploy.sh`; confirm drift 0.
+7. `bash /opt/zoth-whiteboard-audits/scripts/sync-and-deploy.sh`; confirm drift 0.
 8. Commit tool repo + `zoth-studio-v2`; push (note: `1nc0gn30/*` pushes may 403 — record, don't fight).
 9. Update THIS file: move Next → Locked, set new Next.
 

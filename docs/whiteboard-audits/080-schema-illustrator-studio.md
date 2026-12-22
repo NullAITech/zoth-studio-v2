@@ -4,7 +4,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#080` — `schema-illustrator-studio` (**Schema Illustrator Studio `v1.0.0`**, zero-dependency Python `ThreadingHTTPServer` + schema parser/transpiler/ERD/Mermaid engine in `~/NullAITech/schema-illustrator-studio`, Studio route `/tools/schema-illustrator-studio`) |
+| **Audit Item** | `#080` — `schema-illustrator-studio` (**Schema Illustrator Studio `v1.0.0`**, zero-dependency Python `ThreadingHTTPServer` + schema parser/transpiler/ERD/Mermaid engine in `/opt/schema-illustrator-studio`, Studio route `/tools/schema-illustrator-studio`) |
 | **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across the repo, an isolated ephemeral server (`:18099`, repo code + real `public/`), live read-only checks, and the Studio route suite. No standing daemon on `:8099` (on-demand tool). Standing `:8094`, `:8799`, `:8188`, `:11434`, Studio `:3000` service, OBS untouched. |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 15:32:00 EST` / `2026-11-28T20:32:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `6.00 / 10` (`L1: 4.5`, `L2: 7.0`, `L3: 7.0`, `L4: 4.5`, `L5: 7.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.68 / 10`** (`9.6 / 9.8 / 9.7 / 9.6 / 9.7`, **`PASS`**). |

@@ -1,6 +1,6 @@
 # #119 zoth-firstboot — 9.6/10 PASS (oneshot provisioner, identity parameterized)
 
-- slug: `zoth-firstboot` · source: `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-firstboot`
+- slug: `zoth-firstboot` · source: `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-firstboot`
   + autostart `config/includes.chroot/etc/xdg/autostart/zoth-firstboot.desktop`
   (script byte-identical to live `/usr/local/bin/zoth-firstboot`; desktop file
   byte-identical to live `/etc/xdg/autostart/`).

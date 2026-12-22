@@ -1,6 +1,6 @@
 # #122 zoth-ghost-amnesic — 9.6/10 PASS (shutdown scrubber, desktop fix)
 
-- slug: `zoth-ghost-amnesic` · source: `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-ghost-amnesic`
+- slug: `zoth-ghost-amnesic` · source: `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-ghost-amnesic`
   + unit `config/includes.chroot/etc/systemd/system/zoth-ghost-amnesic.service`
   + desktop `config/includes.chroot/usr/share/applications/zoth-ghost-amnesic.desktop`
   (script + unit byte-identical to live; desktop synced live this audit)

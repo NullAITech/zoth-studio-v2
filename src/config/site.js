@@ -92,13 +92,13 @@ export const siteConfig = {
     },
     '/arsenal': {
       title: `The Sovereign Arsenal // ${microTools.length} Free Open-Access Tools, 87 GitHub Repos & ${workstations.length} Workstations`,
-      description: `Unified master directory of ${microTools.length} free open-access developer, security, AEO & AI tools (43 in-browser/WebGPU + 45 local CLI/daemon/hybrid across 87 public GitHub repositories) and ${workstations.length} Studio workstations.`,
+      description: `Unified master directory of ${microTools.length} free open-access developer, security, AEO & AI tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and ${workstations.length} Studio workstations.`,
       keywords: 'sovereign arsenal, 88 open-access tools, 87 GitHub repositories, 45 Studio workstations, developer cockpits, ZothOS, Zoth Studio',
       type: 'article',
     },
     '/tools': {
-      title: `Sovereign Tool Repositories // ${microTools.length} Free Open-Access Tools (43 In-Browser + 44 CLI/Daemon)`,
-      description: `Explore ${microTools.length} free open-access, schema-validated developer tools (43 in-browser/WebGPU + 45 local CLI/daemon/hybrid across 87 public GitHub repositories) and interactive God-Mode workstations.`,
+      title: `Sovereign Tool Repositories // ${microTools.length} Free Open-Access Tools (42 Browser, 1 WebGPU, 4 Hybrid, 32 CLI, 9 Daemon)`,
+      description: `Explore ${microTools.length} free open-access, schema-validated developer tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and interactive God-Mode workstations.`,
       keywords: 'developer tools, zoth webgen, 88 open-access tools, 87 public repos, offline-capable tools',
       type: 'article',
     },
@@ -384,18 +384,18 @@ export function generateSchemaGraph(path = '/') {
   const coreFaqEntities = [
     {
       '@type': 'Question',
-      'name': `Are all ${microTools.length} Zoth Studio tools, ZothOS v3.4.0, and ZothOS-Lite v1.2 100% free and open-access?`,
+      'name': `Are all ${microTools.length} Zoth Studio tools, ZothOS v3.4.0, and ZothOS-Lite v1.3 100% free and open-access?`,
       'acceptedAnswer': {
         '@type': 'Answer',
-        'text': `Yes. All ${microTools.length} Zoth Studio tools (43 in-browser/WebGPU + 45 local CLI/daemon across 87 public GitHub repositories), ${workstations.length} Studio workstations, ZothOS v3.4.0 (https://zothos.nullai.tech), ZothOS-Lite v1.2 (https://zothos-lite.nullai.tech), Zoth Civilization v3.0 (https://zoth-civilization.netlify.app), ZothNet (https://zothnet.nullai.tech), and FieldKit (https://nullai.tech/fieldkit) are 100% free and unlocked by default with zero paywalls, zero license modals, and optional Buy Us a Coffee or Solana community tips.`
+        'text': `Yes. All ${microTools.length} Zoth Studio tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories), ${workstations.length} Studio workstations, ZothOS v3.4.0 (https://zothos.nullai.tech), ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech), Zoth Civilization v3.0 (https://zoth-civilization.netlify.app), ZothNet (https://zothnet.nullai.tech), and FieldKit (https://nullai.tech/fieldkit) are 100% free and unlocked by default with zero paywalls, zero license modals, and optional Buy Us a Coffee or Solana community tips.`
       }
     },
     {
       '@type': 'Question',
-      'name': 'How do ZothOS v3.4.0, ZothOS-Lite v1.2, and Zoth Civilization v3.0 connect to Zoth Studio?',
+      'name': 'How do ZothOS v3.4.0, ZothOS-Lite v1.3, and Zoth Civilization v3.0 connect to Zoth Studio?',
       'acceptedAnswer': {
         '@type': 'Answer',
-        'text': 'ZothOS v3.4.0 (https://zothos.nullai.tech) is the persistent Debian 13 + KDE Plasma 6 AI workstation OS running 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.2 (https://zothos-lite.nullai.tech) is the Tails-style Amnesic Monotone Live USB/ISO (toram) shipping 56 curated models across 8 providers. Zoth Civilization v3.0 (https://zoth-civilization.netlify.app) is the autonomous 23-agent Pantheon simulation featuring the 22-Key Sanctuary and DeepSeek Flash × Hermes BYOK reasoning.'
+        'text': 'ZothOS v3.4.0 (https://zothos.nullai.tech) is the persistent Debian 13 + KDE Plasma 6 AI workstation OS running 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech) is the Tails-style Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers. Zoth Civilization v3.0 (https://zoth-civilization.netlify.app) is the autonomous 23-agent Pantheon simulation featuring the 22-Key Sanctuary and DeepSeek Flash × Hermes BYOK reasoning.'
       }
     },
     {
@@ -471,7 +471,7 @@ export function generateSchemaGraph(path = '/') {
       'name': `${siteConfig.name} v2 • 88 Free Open-Access Sovereign Tools`,
       'url': siteConfig.url,
       'applicationCategory': 'DeveloperApplication',
-      'operatingSystem': 'ZothOS v3.4.0, ZothOS-Lite v1.2, All Modern Browsers, Linux, macOS, Windows',
+      'operatingSystem': 'ZothOS v3.4.0, ZothOS-Lite v1.3, All Modern Browsers, Linux, macOS, Windows',
       'creator': {
         '@id': 'https://nullai.tech/#person'
       },
@@ -1755,7 +1755,7 @@ export function generateSchemaGraph(path = '/') {
               'name': 'What loopback services and telemetry does Zoth Swarm NOC & Signal Bridge v2.3.0 monitor?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Zoth Swarm NOC & Signal Bridge runs real concurrent loopback TCP and HTTP probes via GET /api/studio/bus/telemetry across 12 core ZothOS services (:3000 Studio, :8094 Neuro-Memory, :8102 Signal Bridge, :5225 SimpleX CLI, :8787 Vault, :11434 Ollama, :18000 AGY-Hermes, :8110 Budget Sentinel, :8114 Voice Call, :8135 Adytum/Netrunner, :8136 AZOTH Agent, and :8989 Swarm Coordinator), measures real p50/p95 RTT, inspects live :8102 agent sessions, and detects Unix domain sockets under /run/zoth.'
+                'text': 'Zoth Swarm NOC & Signal Bridge runs real concurrent loopback TCP and HTTP probes via GET /api/studio/bus/telemetry across 12 core ZothOS services (:3000 Studio, :8094 Neuro-Memory, :8102 Signal Bridge, :5225 SimpleX CLI, :8787 Vault, :11434 Ollama, :18000 AGY-Hermes, :8110 Budget Sentinel, :8114 Voice Call, :8135 Adytum/Netrunner, :8136 AZOTH Agent, and :8989 legacy swarm bus; the catalog multiplexer is :8141), measures real p50/p95 RTT, inspects live :8102 agent sessions, and detects Unix domain sockets under /run/zoth.'
               }
             },
             {
@@ -1986,7 +1986,7 @@ export function generateSchemaGraph(path = '/') {
               'name': 'What does Zoth GitHub Studio audit across local dual-org repositories and offline browser inputs?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Zoth GitHub Studio inspects local git, gh, gpg, and ssh toolchains alongside ~/NullAITech/ repositories over loopback 127.0.0.1:3000 (checking NullAITech + 1nc0gn30 dual-org remote parity, detached HEAD, dirty files, ahead/behind drift, and embedded credential leaks), and runs 100% client-side analyzers for pasted git status/remote output, Conventional Commits semver release notes, GitHub Actions CI-gate workflow linting, and SSH/GPG commit-signing playbooks.'
+                'text': 'Zoth GitHub Studio inspects local git, gh, gpg, and ssh toolchains alongside /opt/ repositories over loopback 127.0.0.1:3000 (checking NullAITech + 1nc0gn30 dual-org remote parity, detached HEAD, dirty files, ahead/behind drift, and embedded credential leaks), and runs 100% client-side analyzers for pasted git status/remote output, Conventional Commits semver release notes, GitHub Actions CI-gate workflow linting, and SSH/GPG commit-signing playbooks.'
               }
             },
             {
@@ -2019,7 +2019,7 @@ export function generateSchemaGraph(path = '/') {
               'name': 'What code analysis, diffing, and evaluation capabilities does Sovereign Operator IDE & Code Foundry include?',
               'acceptedAnswer': {
                 '@type': 'Answer',
-                'text': 'Sovereign Operator IDE & Code Foundry pairs a multi-file browser code editor with a zero-dependency multi-language AST and symbol outline extractor (JavaScript, JSX, TypeScript, Python, Rust, JSON, YAML, Markdown), a deterministic static security and hygiene linter, an LCS unified diff and .patch workbench, a safe recursive-descent pure-expression evaluator with zero eval() or new Function(), and read-only loopback :3000 host toolchain and ~/NullAITech/ file inspection.'
+                'text': 'Sovereign Operator IDE & Code Foundry pairs a multi-file browser code editor with a zero-dependency multi-language AST and symbol outline extractor (JavaScript, JSX, TypeScript, Python, Rust, JSON, YAML, Markdown), a deterministic static security and hygiene linter, an LCS unified diff and .patch workbench, a safe recursive-descent pure-expression evaluator with zero eval() or new Function(), and read-only loopback :3000 host toolchain and /opt/ file inspection.'
               }
             },
             {

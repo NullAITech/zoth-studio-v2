@@ -184,7 +184,7 @@ export default function ProductHuntConnectorGodModeTool() {
   const { copied, copy } = useCopy();
 
   const [productName, setProductName] = useState('ZothOS Studio');
-  const [tagline, setTagline] = useState('Local-first Linux workstation and 80-tool AI dev suite');
+  const [tagline, setTagline] = useState('Local-first Linux workstation and 88-tool AI dev suite');
   const [description, setDescription] = useState(
     'ZothOS packages local AI harnesses, CLI automation connectors, security triage tools, and a browser-accessible studio into one open-access workspace. Zero paywalls, local credential storage, and deterministic builds.',
   );
@@ -933,7 +933,7 @@ ${checklistMd}
           <SovereignCodeBlock
             title="ZOTH-PH LOCAL CLI (:8139)"
             badge="LOCAL TOKEN"
-            code={`# Check live listing status & URL diff against ~/.config/zothos/producthunt.secret.json\nzoth-ph status\n\n# Run loopback dashboard on http://127.0.0.1:8139\ncd ~/NullAITech/producthunt-connector && python3 server.py --port 8139`}
+            code={`# Check live listing status & URL diff against ~/.config/zothos/producthunt.secret.json\nzoth-ph status\n\n# Run loopback dashboard on http://127.0.0.1:8139\ncd /opt/producthunt-connector && python3 server.py --port 8139`}
             filename="zoth-ph-commands.sh"
           />
         </Box>

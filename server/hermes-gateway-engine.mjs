@@ -377,7 +377,7 @@ export function synthesizeGatewayHealth({
     warnings,
     upstreamAdvisories: [...UPSTREAM_SECURITY_UI_ADVISORIES],
     operatorCommands: [...SAFE_OPERATOR_COMMANDS],
-    maintenanceRunbookPath: '~/NullAITech/zoth-os/docs/HERMES_GATEWAY_MAINTENANCE.md',
+    maintenanceRunbookPath: '/opt/zoth-os/docs/HERMES_GATEWAY_MAINTENANCE.md',
   };
 
   return redactHermesPathsAndSecrets(payload);
@@ -463,7 +463,7 @@ export function buildOfflineHermesGatewaySnapshot(checkedAt = null) {
     ],
     upstreamAdvisories: [...UPSTREAM_SECURITY_UI_ADVISORIES],
     operatorCommands: [...SAFE_OPERATOR_COMMANDS],
-    maintenanceRunbookPath: '~/NullAITech/zoth-os/docs/HERMES_GATEWAY_MAINTENANCE.md',
+    maintenanceRunbookPath: '/opt/zoth-os/docs/HERMES_GATEWAY_MAINTENANCE.md',
   };
 }
 
@@ -582,7 +582,7 @@ export function parseOperatorDiagnosticText(rawText) {
     recommendedMaintenance.push('# Reconcile stale platform entry in ~/.hermes/gateway_state.json during maintenance window');
   }
   if (snapshot.warnings.some((w) => w.code === 'SYSTEMD_HARDENING_DEFERRED')) {
-    recommendedMaintenance.push('cp ~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/user/hermes-gateway.service ~/.config/systemd/user/hermes-gateway.service && systemctl --user daemon-reload');
+    recommendedMaintenance.push('cp /opt/zoth-os/config/includes.chroot/etc/systemd/user/hermes-gateway.service ~/.config/systemd/user/hermes-gateway.service && systemctl --user daemon-reload');
   }
 
   return redactHermesPathsAndSecrets({
@@ -638,7 +638,7 @@ export function formatHermesTelemetryExports(snapshot) {
     '## Safe Read-Only CLI Commands',
     ...(safe.operatorCommands || []).map((c) => `- \`${c.command}\` — ${c.label}`),
     '',
-    `Maintenance Runbook (opt-in only): \`${safe.maintenanceRunbookPath || '~/NullAITech/zoth-os/docs/HERMES_GATEWAY_MAINTENANCE.md'}\``,
+    `Maintenance Runbook (opt-in only): \`${safe.maintenanceRunbookPath || '/opt/zoth-os/docs/HERMES_GATEWAY_MAINTENANCE.md'}\``,
   ].join('\n');
 
   const rows = [

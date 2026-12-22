@@ -1,7 +1,7 @@
 # #137 `zoth-obsidian-tracker` — Obsidian Arsenal Tracker (`:8151`, on-demand)
 
 - **Roster:** `#137` · Tool (CLI/Daemon) · `:8151` · on-demand ·
-  repo `~/NullAITech/zoth-obsidian-tracker` (own git repo; **no remote** —
+  repo `/opt/zoth-obsidian-tracker` (own git repo; **no remote** —
   working tree + local commits only, owner must attach a remote)
 - **Surface audited:** `server.py` (loopback JSON + static vault browser),
   `public/index.html` (1517-line file-list/detail/gallery/probe cockpit),

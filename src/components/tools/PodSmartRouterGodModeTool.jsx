@@ -493,7 +493,7 @@ curl -X POST "http://127.0.0.1:8117/api/route" \\
   -d '${JSON.stringify(body)}'
 
 # Start local pod-smart-router + companion connectors (:8115 / :8116 / :8117)
-cd ~/NullAITech/pod-smart-router && python3 server.py --port 8117
+cd /opt/pod-smart-router && python3 server.py --port 8117
 pod-smart-router route --sku ${activeSku.id} --country ${activeCountry.code} --qty ${evaluation.qty} --objective ${activeObjective.id}`;
   }, [
     activeSku,

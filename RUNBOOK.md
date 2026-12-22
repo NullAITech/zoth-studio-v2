@@ -1,9 +1,11 @@
 # ZothOS Operational Runbook & Architecture Manual
 
+> **Checked 2026-12-20.** The registry for this tree is `/mnt/zoth-dev/zoth-studio-v2/public/api/tools.json`: 88 tools, 45 workstations, 86 unique loopback ports, 0 collisions. `zoth-webgen` aliases `zoth-bolt` on port 5173. `zoth-comfy-foundry` has no port. `zothos-lite` is ZothOS-Lite v1.3 (`version` `1.3.0`). `server/serve.mjs` binds `127.0.0.1` only.
+
 > **Classification**: Sovereign Local Autonomous Infrastructure  
 > **Host**: Debian 13 (trixie) | Intel Xeon E-2176M (6c/12t) | 32 GB DDR4 | NVIDIA GP107GLM [Quadro P1000 Mobile 4GB]  
 > **Security Boundary**: Zero-Egress Invariant — strictly `127.0.0.1` loopback bindings only. Never `0.0.0.0`.  
-> **Registry Truth**: `~/NullAITech/zoth-studio-v2/public/api/tools.json` (72 tools, 0 port collisions)  
+> **Registry Truth**: `/mnt/zoth-dev/zoth-studio-v2/public/api/tools.json` (88 tools, 45 workstations, 86 unique ports, 0 collisions)  
 
 ---
 
@@ -14,7 +16,7 @@ ZothOS operates as a sovereign, zero-external-dependency local developer and age
 ```
                     +-------------------------------------------------------------+
                     |             Zoth Studio Hub (127.0.0.1:3000)                |
-                    |        Vite / React SPA - 43 Workstations / 72 Tools        |
+                    |        Vite / React SPA - 45 Workstations / 88 Tools        |
                     +------------------------------+------------------------------+
                                                    |
                    +-------------------------------+-------------------------------+
@@ -48,20 +50,21 @@ ZothOS operates as a sovereign, zero-external-dependency local developer and age
 
 ---
 
-## 2. Complete Port Directory (72 Tools + Core Daemons)
+## 2. Port Directory (88 Tools + Core Daemons)
 
-Every tool has an assigned, unique loopback port verified by `registry-check`.
+`public/api/tools.json` lists 88 tools. 86 of those ports are unique. `zoth-webgen` shares `:5173` with `zoth-bolt`. `zoth-comfy-foundry` has no port. `:3000`, `:5225`, `:8787`, and `:11434` are host daemons beside the registry.
 
 | Port | Service / Tool Name | Category | Runtime / Type | Description |
 | :--- | :--- | :--- | :--- | :--- |
-| `:3000` | **Zoth Studio v2 UI** | `Hub & Studio` | Node / Vite SPA | Command center, route director, fleet & 72-tool workstation hub |
+| `:3000` | **Zoth Studio v2 UI** | `Hub & Studio` | Node / Vite SPA | Command center, route director, fleet and 88-tool workstation hub |
 | `:5225` | **SimpleX Signal Peer Bus** | `Core IPC` | SimpleX SMP | End-to-end encrypted sovereign agent signal mesh |
 | `:8140` | **Vaelor L1 Account-Lattice DAG** | `Sovereign FinTech` | Node.js / BFT | Feeless sub-15ms DAG ledger, PoUW mining & 17-tool MCP hub |
-| `:8145` | **ZothOS-Lite v1.1 Webtop** | `Amnesic OS` | Node.js / Braille | 1-Bit Monotone Amnesic RAM OS with AZOTH & Chain of Thoughts |
+| `:8145` | **ZothOS-Lite v1.3 Webtop** (`zothos-lite`) | `Amnesic OS` | local_cli | Amnesic Monotone RAM OS. Display name ZothOS-Lite v1.3. Package version 1.3.0. 58 curated models across 9 providers. |
 | `:8787` | **Zoth Vault Daemon** | `Security Enclave` | Rust binary | Argon2id + ChaCha20-Poly1305 memory-only credential enclave |
 | `:11434` | **Ollama LLM Engine** | `Core LLM` | Go / llama.cpp | Local weights execution engine bound to 127.0.0.1 |
-| `:5173` | **Zoth Bolt** (`bolt.diy`) | `Autonomous Web` | local_cli | Flagship Full-Stack AI Web & Motion Architect on 127.0.0.1:5173. Supports 23+ AI prov... |
+| `:5173` | **Zoth Bolt** (`bolt.diy`) | `Autonomous Web` | local_cli | Flagship Full-Stack AI Web & Motion Architect on 127.0.0.1:5173. Supports 19+ AI providers. `zoth-webgen` is an alias of this row. |
 | `:5174` | **CronRhythm Studio** (`cron-rhythm-studio`) | `Automation` | browser | High-precision cron AST parser, 24x7 rhythm heatmap, countdown timeline, multi-dialec... |
+| `:5185` | **CreatorPlaybooks** (`creatorplaybooks`) | `Education & Growth` | browser | Curated reading lists and tactical playbooks with client-side search on 127.0.0.1:5185. |
 | `:8080` | **Payload Entropy Studio** (`payload-entropy-studio`) | `Security & Recon` | browser | 100% in-browser Shannon entropy waveform visualizer, 32-byte sliding window, recursiv... |
 | `:8081` | **Datamosh Glitch Studio** (`datamosh-glitch-studio`) | `Media & 3D` | browser | 100% in-browser parametric video datamosh synthesizer, H.264 I-frame drop corruption,... |
 | `:8082` | **Nexus 3D Scene Studio** (`nexus-3d-scene-studio`) | `Media & 3D` | browser | 100% in-browser WebGL mathematical 3D geometry engine, 4D Tesseract, parametric surfa... |
@@ -74,7 +77,6 @@ Every tool has an assigned, unique loopback port verified by `registry-check`.
 | `:8089` | **Vision Gesture Control** (`vision-gesture-control`) | `Media & 3D` | browser | 100% in-browser touchless gesture control, 21-joint 3D hand tracking, spatial air dra... |
 | `:8090` | **SubSweep Lead Scanner** (`subsweep-lead-scanner`) | `Security & Recon` | browser | 100% in-browser OSINT reconnaissance, passive DNS discovery, tech stack fingerprintin... |
 | `:8091` | **OmniPost Social Engine** (`omnipost-social-engine`) | `Automation` | browser | 100% in-browser social content formatting, viral thread splitter, virality scoring, M... |
-| `:8092` | **Zoth QuickSite Starter** (`zoth-webgen`) | `Autonomous Web` | local_cli | Simple 3-step static template & 1-click Netlify launcher on 127.0.0.1:8092. Pick a re... |
 | `:8093` | **CertPath Roadmap Studio** (`certpath-roadmap-studio`) | `Automation` | browser | 100% in-browser certification DAG solver, career roadmap planner, and study guide gen... |
 | `:8094` | **Neuro-Memory Daemon** (`neuro-memory-daemon`) | `Memory & Brain` | local_cli | Biological-fidelity memory substrate with 3D Cosmic Nebula and federated Zoth Memory ... |
 | `:8095` | **Agent Egress Sentinel** (`agent-egress-sentinel`) | `Security & Network` | browser | Autonomous zero-dependency network interceptor, TLS SNI sniffer, kinetic egress radar... |
@@ -126,12 +128,24 @@ Every tool has an assigned, unique loopback port verified by `registry-check`.
 | `:8143` | **YourDigitalSpace POD Showcase** (`storefront-catalog`) | `Commerce & POD` | local_cli | 10 master Etsy Print-on-Demand products optimized for 55+ demographic with 62.6% blen... |
 | `:8144` | **Zela Glasses Guide** (`zela-glasses-guide`) | `Swarm & Core` | browser | Sovereign wearable AI mission coach for Ray-Ban Meta smart glasses over Tailscale — f... |
 | `:8146` | **Zoth Bot Desktop Companion** (`zoth-bot`) | `Swarm & Core` | local_cli | Local-first always-on 3D WebGL desk companion for Zoth OS — multi-harness neural engi... |
+| `:8147` | **Zoth Egregore** (`zoth-egregore`) | `Swarm & Core` | local_cli | OpenAI-compatible collective-intelligence inference proxy on 127.0.0.1:8147. |
 | `:8148` | **PixelCast** (`pixel-cast`) | `Hardware & OS` | local_cli | Ultra-low latency Google Pixel screenshare, camera bridge, and sovereign wireless ADB... |
+| `:8149` | **Zoth OSINT Workstation** (`zoth-osint`) | `Security & Recon` | hybrid | Sovereign OSINT investigation workstation and subdomain takeover auditing on 127.0.0.1:8149. |
+| `:8150` | **WCAG & APCA Contrast Guard Studio** (`wcag-contrast-guard`) | `Accessibility & UI` | browser | WCAG 2.2 and APCA contrast checks, colorblindness simulation, and focus indicators on 127.0.0.1:8150. |
+| `:8151` | **Zoth Obsidian Tracker** (`zoth-obsidian-tracker`) | `Swarm & Core` | local_cli | Sovereign Second Brain vault explorer on 127.0.0.1:8151. |
+| `:8152` | **Zoth X Connector** (`zoth-x-connector`) | `Swarm & Core` | local_cli | Local X multi-account API controller on 127.0.0.1:8152. |
+| `:8160` | **Aether Observatory** (`aether-observatory`) | `System & Telemetry` | local_cli | Zero-egress telemetry command deck for live sockets and Zoth daemons on 127.0.0.1:8160. |
+| `:8161` | **Chronicle Vault** (`zoth-memory-vault`) | `Memory & Brain` | local_cli | Hermes and AGY conversation consolidation and continuity recall on 127.0.0.1:8161. |
+| `:8162` | **Zoth Red/Blue Arena** (`zoth-redblue-arena`) | `Security & Network` | local_cli | Red/Blue team wing and browser-local PE and ELF dissector on 127.0.0.1:8162. |
+| `:8190` | **Zoth Bot OS** (`zoth-bot-os`) | `Swarm & Core` | local_cli | Mobile PWA, Android APK, and desktop command deck on 127.0.0.1:8190. |
+| `:8192` | **Zoth AutoBot** (`zoth-autobot`) | `Swarm & Core` | local_cli | Context-window autonomous bot governor v4.3.0 on 127.0.0.1:8192. |
 | `:8765` | **Zoth Relay (MCP Agent Bridge)** (`zoth-relay`) | `Swarm & Core` | local_cli | Hardened local MCP/HTTP bridge so many AI agents share one ZothOS machine with per-ag... |
 | `:8823` | **Zoth Scene Foundry** (`zoth-scene-foundry`) | `Media & 3D` | browser | Procedural ZothOS-style ASCII + pixel-art scene engine — 1000 deterministic scenes wi... |
 | `:9393` | **Zoth Civilization Hub** (`zoth-civilization`) | `Swarm & Core` | local_cli | The living heart of the 21-agent society. Runs the GameBoy pixel world simulation, Ad... |
 | `:9395` | **Likeness Desk (AI Video Double)** (`likeness-desk`) | `Voice & Real-Time` | local_cli | Local video double on GPU; Chatterbox Turbo voice cloning and Wav2Lip photorealistic ... |
 | `:9494` | **Zoth Bounty Research Hub** (`zoth-bounty`) | `Security & Enclave` | local_cli | Zero-false-positive security research & responsible disclosure workspace tracking Ong... |
+| `:9900` | **ZothNet** (`zothnet`) | `Swarm & Core` | local_cli | Zero-DNS darknet mesh. Web UI on 127.0.0.1:9900. |
+| `:9995` | **Zoth Math Pillar HUD** (`zoth-math-pillar`) | `Security & Enclave` | local_cli | Mathematical security and compute telemetry HUD on 127.0.0.1:9995. |
 
 ---
 
@@ -233,7 +247,7 @@ Before making commits or modifying tool definitions:
 registry-check
 ```
 The gate asserts:
-1. Zero port collisions across all 72 tools and 9 core hubs.
+1. Zero port collisions across 88 tools: 86 unique loopback ports, with `zoth-webgen` aliased to `zoth-bolt` on `:5173`.
 2. Exact parity between `public/api/tools.json`, `dist/api/tools.json`, and `catalog.json`.
 3. Valid JSON schema and reachable local file paths.
 

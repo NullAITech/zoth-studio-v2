@@ -32,7 +32,7 @@
 1. **Memory Recall**: `zoth-memory-vault recall "aeo-graph-engine"` — flagged recurring topic (`6+` past Hermes/AGY threads).
 2. **Temp Daemon Boot & Cleanup (`:8127`)**:
    - Pre-audit `ss -tlnp | grep 8127`: `PORT_8127_IDLE`.
-   - Booted `python3 ~/NullAITech/aeo-graph-engine/server.py --port 8127 --host 127.0.0.1`: ready in `240 ms`, RSS `26,844 KB` (`~26.2 MB`), loopback-only `127.0.0.1:8127`.
+   - Booted `python3 /opt/aeo-graph-engine/server.py --port 8127 --host 127.0.0.1`: ready in `240 ms`, RSS `26,844 KB` (`~26.2 MB`), loopback-only `127.0.0.1:8127`.
    - Note: Visiting `http://127.0.0.1:3000/tools/aeo-graph-engine` also triggered Zoth Studio's on-demand launcher to spawn `python3 server.py --port 8127` (PID `179726`). Both temporary audit PIDs were cleanly stopped; post-audit `ss -tlnp | grep 8127` confirmed `PORT_8127_IDLE_CONFIRMED` and `NO_8127_SERVER_RUNNING`.
 3. **REST API & Security Probes (`127.0.0.1:8127`)**:
    - `GET /` (`200`, `183,366 B`), `GET /health` / `/api/health` / `/api/status` (`200`, `version: "1.0.0"`), `GET /api/schema` (`200`, `2,390 B`), `GET /api/mcp/config` (`200`, `python3 -m aeo_graph_engine.mcp_server`).
@@ -136,7 +136,7 @@
    - **Location**: [public/index.html](https://github.com/1nc0gn30/aeo-graph-engine/blob/main/public/index.html#L2947-L3062), [public/index.html](https://github.com/1nc0gn30/aeo-graph-engine/blob/main/public/index.html#L3639-L3665), [public/index.html](https://github.com/1nc0gn30/aeo-graph-engine/blob/main/public/index.html#L3735-L3742), [public/index.html](https://github.com/1nc0gn30/aeo-graph-engine/blob/main/public/index.html#L3841-L3876)
    - **Evidence**: Untrusted crawled HTML metadata (`p.title`, `p.url`, `p.h1`, `item.issue`, `q.quote`, `ent.name`) is interpolated directly into `innerHTML`. Scanning a malicious page executes JS in `http://127.0.0.1:8127` and can steal plaintext API keys from `localStorage`.
 2. **[P1] 47 MB Unused Asset Bloat in `public/assets/`**
-   - **Location**: `~/NullAITech/aeo-graph-engine/public/assets/` (79 files, `47M`)
+   - **Location**: `/opt/aeo-graph-engine/public/assets/` (79 files, `47M`)
    - **Evidence**: Contains 57 unreferenced `gpu-blender-v1.glb`..`gpu-blender-v57.glb` files (~22 MB) plus `gpu-showreel-sfx.wav` (5.7 MB), `gpu-ad-15s.mp4` (4.8 MB), `gpu-showreel-30s.mp4` (4.8 MB), `gpu-ad-vertical-9x16.mp4` (3.9 MB).
 3. **[P1] 183 KB Monolith + Stale 90 KB Duplicate Template + External CDN Egress**
    - **Location**: [public/index.html](https://github.com/1nc0gn30/aeo-graph-engine/blob/main/public/index.html#L128-L132), [ui_server.py](https://github.com/1nc0gn30/aeo-graph-engine/blob/main/src/aeo_graph_engine/ui_server.py#L49-L2278)

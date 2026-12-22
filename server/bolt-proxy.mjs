@@ -1,4 +1,4 @@
-// Zoth Bolt single source of truth: ~/NullAITech/bolt.diy on 127.0.0.1:5173.
+// Zoth Bolt single source of truth: /opt/bolt.diy on 127.0.0.1:5173.
 // /bolt/* is a same-origin passthrough (HTML, assets, HMR websocket, API) so
 // the real workbench can be embedded in an iframe from loopback, LAN or
 // Tailscale without COOP/COEP or mixed-content breakage. The proxy strips
@@ -10,7 +10,7 @@ import { isLocalHost, isLocalRequest } from './studio-api.mjs';
 const BOLT_HOST = '127.0.0.1';
 const BOLT_PORT = 5173;
 const OFFLINE_HTML =
-  '<!doctype html><meta charset="utf-8"><body style="background:#07080d;color:#d4af37;font-family:monospace;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><p>⚡ Zoth Bolt fork is offline on :5173</p><p style="color:#888;font-size:12px">cd ~/NullAITech/bolt.diy &amp;&amp; npm run dev -- --port 5173</p></div></body>';
+  '<!doctype html><meta charset="utf-8"><body style="background:#07080d;color:#d4af37;font-family:monospace;display:grid;place-items:center;height:100vh;margin:0"><div style="text-align:center"><p>⚡ Zoth Bolt fork is offline on :5173</p><p style="color:#888;font-size:12px">cd /opt/bolt.diy &amp;&amp; npm run dev -- --port 5173</p></div></body>';
 
 export function boltProxyMiddleware(req, res, next) {
   if (!req.url || !req.url.startsWith('/bolt/')) return next();

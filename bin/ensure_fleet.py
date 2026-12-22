@@ -2,7 +2,7 @@
 """
 Ensure all Zoth Studio v2 local fleet ports and enclave daemons are online.
 Supports --watch to keep all daemons + Zoth Studio (:3000) running continuously.
-Paths resolve under $HOME (NullAITech layout) so the script is portable.
+Paths resolve from NULLAITECH_ROOT, the dev volume, or /opt.
 """
 
 import os
@@ -13,7 +13,18 @@ import subprocess
 from pathlib import Path
 
 HOME = Path(os.environ.get("HOME") or Path.home())
-NULLAI = Path(os.environ.get("NULLAITECH_ROOT") or (HOME / "NullAITech"))
+
+def _product_root() -> Path:
+    explicit = (os.environ.get("NULLAITECH_ROOT") or "").strip()
+    if explicit:
+        return Path(explicit)
+    dev = (os.environ.get("ZOTH_SRC_ROOT") or os.environ.get("ZOTH_DEV_ROOT") or "/mnt/zoth-dev").strip() or "/mnt/zoth-dev"
+    for root in (Path(dev), Path("/opt"), Path("/opt/zoth")):
+        if (root / "zoth-studio-v2").is_dir() or (root / "zoth-os").is_dir():
+            return root
+    return Path("/opt/zoth")
+
+NULLAI = _product_root()
 STUDIO = Path(os.environ.get("ZOTH_STUDIO_ROOT") or (NULLAI / "zoth-studio-v2"))
 WEBGEN = Path(os.environ.get("ZOTH_WEBGEN_ROOT") or (NULLAI / "zoth-webgen"))
 BOLT = Path(os.environ.get("ZOTH_BOLT_ROOT") or (NULLAI / "bolt.diy"))

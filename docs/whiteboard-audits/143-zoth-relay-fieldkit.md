@@ -6,7 +6,7 @@
   recorded as config drift, not touched; repo code audited instead)
 - **Surface audited:** `mcp/fieldkit_mcp_server.py` (hardened JSON-RPC 2.0
   stdio server, 10 tools), `sdk/python`, `cli/`, `site/` portal,
-  `~/NullAITech/fieldkit` repo (own git repo, `origin`
+  `/opt/fieldkit` repo (own git repo, `origin`
   `NullAITech/fieldkit` — push attempted, recorded below)
 - **Baseline:** `8.60 / 10` (`NEEDS FIX`) → **Final:** `9.60 / 10`
   (`9.6 / 9.6 / 9.7 / 9.6 / 9.5`) — **`PASS`**

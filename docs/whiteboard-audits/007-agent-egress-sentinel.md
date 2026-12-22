@@ -8,8 +8,8 @@
 | **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Target repo source files untouched (`git status -sb` clean: `## main...origin/master`). |
 | **Audit Start (EST / UTC)** | `2026-11-25 23:41:19 EST` / `2026-11-26 04:41:19 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-25 23:46:25 EST` / `2026-11-26 04:46:25 UTC` |
-| **Repo & Git State** | `~/NullAITech/agent-egress-sentinel` (`main` @ `cd2d9f2`, `origin=https://github.com/1nc0gn30/agent-egress-sentinel.git`, **missing `NullAITech` remote**, tracking `origin/master`) |
-| **Standalone Surfaces Tested** | On-demand `python3 ~/NullAITech/agent-egress-sentinel/server.py --web-port 8095 --proxy-port 8195` (`127.0.0.1:8095` Web Radar & REST API + `127.0.0.1:8195` HTTP/HTTPS `CONNECT` Proxy; startup `245 ms`, RSS `24.3 MB`; cleanly terminated after audit and confirmed idle) |
+| **Repo & Git State** | `/opt/agent-egress-sentinel` (`main` @ `cd2d9f2`, `origin=https://github.com/1nc0gn30/agent-egress-sentinel.git`, **missing `NullAITech` remote**, tracking `origin/master`) |
+| **Standalone Surfaces Tested** | On-demand `python3 /opt/agent-egress-sentinel/server.py --web-port 8095 --proxy-port 8195` (`127.0.0.1:8095` Web Radar & REST API + `127.0.0.1:8195` HTTP/HTTPS `CONNECT` Proxy; startup `245 ms`, RSS `24.3 MB`; cleanly terminated after audit and confirmed idle) |
 | **Studio Surfaces Tested** | `http://127.0.0.1:3000/tools/agent-egress-sentinel` & `http://127.0.0.1:3000/workstations/agent-egress-sentinel` (live Studio PID `530452`, untouched) |
 | **Observed Versions (Drift)** | `2.5.0` (`package.json`, `/health`, `cli.py --version`, `toolsData.js`) vs `0.1.0` (`pyproject.toml`, `server.py:65` `Server:` header, `collector.py:284` & `radar_engine.js:806` HAR creator, `banner.png` / `og-image.png`) |
 | **Automated Test Baseline** | `PYTHONPATH=src python3 -m pytest -v tests` → **`27 passed in 1.47s`** (exit `0`), but zero coverage for `/api/record`, `/api/run`, Origin bypass, Host validation, live proxy forwarding/SSRF, or `allowlist_only` |
@@ -33,7 +33,7 @@
 ### 2.1 Level 1 — Server Boot, REST APIs, Security & Proxy Probes
 
 **On-Demand Boot Verification:**
-- Command: `python3 ~/NullAITech/agent-egress-sentinel/server.py --web-port 8095 --proxy-port 8195`
+- Command: `python3 /opt/agent-egress-sentinel/server.py --web-port 8095 --proxy-port 8195`
 - Observed: Startup **`245 ms`**, RSS **`24,304 KB` (`24.3 MB`)**, VSZ `267,728 KB`.
 - Listener verification (`ss -tlnp`): `127.0.0.1:8095` (web) and `127.0.0.1:8195` (proxy) — strictly loopback-only (`0.0.0.0` not bound).
 - Shutdown verification: Terminated temporary server PIDs cleanly after capture/CDP tests; `ss -tlnp | grep -E ':(8095|8195)\b'` returned empty (`CONFIRMED: Ports 8095 and 8195 are IDLE`), while Studio `:3000` (PID `530452`) remained untouched and listening.
@@ -73,7 +73,7 @@
 | :--- | :--- |
 | `agent-egress-sentinel` (`5,068 B`, sha256 `fe5f60ba...`) | Identical across `/usr/local/bin/agent-egress-sentinel`, `~/.local/bin/agent-egress-sentinel`, `zoth-os/.../usr/local/bin/agent-egress-sentinel`, and `/usr/local/bin/zoth-egress-sentinel`. `agent-egress` symlinks to it in all 3 locations, **shadowing** repo `bin/agent-egress` (`337 B`, sha256 `f9352f82...`) and venv `/opt/zothos-ai-env/bin/agent-egress`. |
 | `agent-egress-sentinel --help`, `--version`, `--status`, `--json` | All exit `0` (`v2.5.0`); `--json` queries live `:8095/health` and emits valid JSON (`daemon_running: true`). |
-| `agent-egress-sentinel bogus-cmd` vs `~/NullAITech/agent-egress-sentinel/bin/agent-egress bogus-cmd` | Host wrapper exits **`0`** (prints status banner because `payload` has `nargs='*'`); repo `bin/agent-egress` properly exits **`2`** (`invalid choice`). |
+| `agent-egress-sentinel bogus-cmd` vs `/opt/agent-egress-sentinel/bin/agent-egress bogus-cmd` | Host wrapper exits **`0`** (prints status banner because `payload` has `nargs='*'`); repo `bin/agent-egress` properly exits **`2`** (`invalid choice`). |
 | `agent-egress stats --json` | Exits `0`, passes through to `agent_egress_sentinel.cli`, returns live daemon + SQLite stats JSON. |
 | `agent-egress-sentinel-tui --json` | Exits `0`, emits **synthetic boilerplate** (`math.sin()` braille wave, `"audio_lufs": -14.0`, `"slug": "canvasui-html-effects"`, `"benchmark_ms": 0.455`). **Parity drift**: host/chroot copy (`3,827 B`, sha256 `9f6a0e47...`) differs from repo `bin/agent-egress-sentinel-tui` (`3,724 B`, sha256 `c8025cb8...`). |
 | `zoth-os/.../etc/systemd/system/agent-egress-sentinel.service` | Line `11`: `ExecStart=... --web-port 8095 --proxy-host 127.0.0.1 --proxy-port 8096` (**wrong proxy port `8096`**), `KillMode=process`, **zero systemd hardening directives** (`NoNewPrivileges`, `ProtectSystem`, `PrivateTmp`, `RestrictAddressFamilies` all missing). |
@@ -96,7 +96,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-007/cdp_probe.mjs`, sav
 
 ### 2.4 Level 3 — Automated Test Baseline (`pytest`)
 
-- Command: `cd ~/NullAITech/agent-egress-sentinel && PYTHONPATH=src python3 -m pytest -v tests`
+- Command: `cd /opt/agent-egress-sentinel && PYTHONPATH=src python3 -m pytest -v tests`
 - Result: **`27 passed in 1.47s`** (exit `0`):
   - `test_bind_host.py` (`3/3`), `test_origin_guard.py` (`2/2`), `test_sentinel.py` (`13/13`), `test_static_traversal.py` (`9/9`).
 - **Observed Test Gaps:**
@@ -134,11 +134,11 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-007/cdp_probe.mjs`, sav
 6. **CLI / TUI / Systemd / Chroot / Remote & Asset Hygiene Drift (P1).**
    - Host wrapper `/usr/local/bin/agent-egress-sentinel:56` defines `payload` `nargs='*'`, so `agent-egress-sentinel bogus-cmd` prints the banner and exits **`0`** (vs repo `bin/agent-egress` exiting `2`).
    - `bin/agent-egress-sentinel-tui` (and host/chroot copies) is fake `math.sin()` / `-14.0 LUFS` / `canvasui-html-effects` boilerplate with sha256 drift (`3,724 B` repo vs `3,827 B` host/chroot).
-   - `~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/system/agent-egress-sentinel.service:11,14` passes wrong `--proxy-port 8096`, uses `KillMode=process`, and lacks systemd sandboxing directives. Chroot `/opt/agent-egress-sentinel` is stale and missing `electron/` + `bin/agent-egress-sentinel-tui`.
+   - `/opt/zoth-os/config/includes.chroot/etc/systemd/system/agent-egress-sentinel.service:11,14` passes wrong `--proxy-port 8096`, uses `KillMode=process`, and lacks systemd sandboxing directives. Chroot `/opt/agent-egress-sentinel` is stale and missing `electron/` + `bin/agent-egress-sentinel-tui`.
    - Repo `git remote -v` lacks the `NullAITech` remote; `public/assets/` carries **73 unused `gpu-*` files (`42 MB` of `46 MB`)**; `public/api/{health,stats,status}` are fake static JSON files (`"proxy_port": 8096`, `"inspected_packets": 14820`); `package.json:14` includes `"serve:public": "python3 -m http.server 8095 --directory public"` (which breaks `/api/*` endpoints).
 
 ### L2 — User & Live Radar Workflow Utility
-1. **Studio God-Mode Deck is a Disconnected Mock (P0).** `~/NullAITech/zoth-studio-v2/src/components/tools/AgentEgressSentinelGodModeTool.jsx:27-138`: zero `fetch()` calls to `http://127.0.0.1:8095`; operates solely on hardcoded `INITIAL_PACKETS` and a local string heuristic (`handleSimulatePacket`). Meanwhile `EnclaveToolsSuite.jsx:1284` contains a second unmounted mock `AgentEgressSentinelTool`.
+1. **Studio God-Mode Deck is a Disconnected Mock (P0).** `/opt/zoth-studio-v2/src/components/tools/AgentEgressSentinelGodModeTool.jsx:27-138`: zero `fetch()` calls to `http://127.0.0.1:8095`; operates solely on hardcoded `INITIAL_PACKETS` and a local string heuristic (`handleSimulatePacket`). Meanwhile `EnclaveToolsSuite.jsx:1284` contains a second unmounted mock `AgentEgressSentinelTool`.
 2. **Fake Kernel Quarantine Section & Dead Buttons (P1).** `public/index.html:826-868`: `#kernelQuarantineSection` renders a hardcoded static hex dump (`00000000: 4500 003c ... [SNI: api.openai.com] QUARANTINE_ARMED`) and two non-functional buttons (`⚡ RST Injector: ACTIVE`, `↻ Automated Replay`) with no `onclick` handlers or `id`s.
 3. **Hardcoded Port Gate & Fake Seeded Fallback (P1).** `public/radar_engine.js:49,69-79,151-197`: `const isLocalDaemon = (window.location.port === "8095" || window.location.port === "8096")`. Launching `server.py --web-port 8099` or behind any reverse proxy silently drops the UI into `seedStaticEnvironment()` (`1,420` fake requests, `simulatePeriodicActivity()`). Probe `/api/health` instead of checking `window.location.port`.
 4. **Wrong Proxy Port Shown in UI & Incomplete Rule Controls (P1).** `public/index.html:730,817` tells users the proxy runs on **`127.0.0.1:8096`** instead of fetching the live `proxy_port` (`8195`) from `/api/stats`. Users cannot view/remove custom blocklist or allowlist entries in the UI (only block via Inspect modal), and clicking `⚡ Simulate` writes fake events directly into the production SQLite database (`radar_engine.js:927-936`).
@@ -153,7 +153,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-007/cdp_probe.mjs`, sav
    - **Fix:** Replace inline `onclick` string concatenation with `addEventListener` + `data-*` attributes or `document.createElement` / `textContent`.
 2. **Version Drift & Port Registry Conflicts (P1).**
    - Version drift: `package.json:3` (`2.5.0`), `server.py:98` (`2.5.0`), `cli.py:164,224` (`2.5.0`) vs `pyproject.toml:7` (`0.1.0`), `server.py:65` (`AgentEgressSentinel/0.1.0`), `collector.py:284` (`0.1.0`), `radar_engine.js:806` (`0.1.0`), `banner.png` (`v0.1.0`).
-   - `~/NullAITech/zoth-studio-v2/src/components/tools/ZothOSGodModeTool.jsx:63,65`: lists `agent-egress` on **`port: 8090`** with invalid command `/usr/local/bin/agent-egress-sentinel --strict` and assigns `envguard-vault` to `port: 8095`.
+   - `/opt/zoth-studio-v2/src/components/tools/ZothOSGodModeTool.jsx:63,65`: lists `agent-egress` on **`port: 8090`** with invalid command `/usr/local/bin/agent-egress-sentinel --strict` and assigns `envguard-vault` to `port: 8095`.
    - `src/agent_egress_sentinel/server.py:13,366,385`: unused `import queue`; missing `Tuple` import from `typing` (masked only by `from __future__ import annotations`).
 3. **Concurrency, Memory & Listener Leaks (P1).**
    - `src/agent_egress_sentinel/collector.py:68-77,152-155,370-396,409-413`: opens/closes a new SQLite connection and runs `PRAGMA journal_mode=WAL` on every read/write; swallows all write exceptions (`except Exception: pass`); spawns an unbounded thread per `record()` posting to `127.0.0.1:8094/api/memories` (even during unit tests!); `get_default_collector()` lacks a lock.
@@ -177,8 +177,8 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-007/cdp_probe.mjs`, sav
 
 ### L5 — Readability, Copy, Honesty & Accessibility
 1. **Contradictory Runtime Metadata & Phantom MCP Tool (P0).**
-   - `~/NullAITech/zoth-studio-v2/src/data/toolsData.js:646` and `public/api/tools.json:696-702` set `executionType: 'browser'` and `"runtimes": ["browser", "webgpu", "cli", "zero-egress"]`, causing Studio to display `✓ Runs 100% in your browser — no local install or backend required` right next to `● Local Daemon Reachable (:8095)` (`tools_agent-egress-sentinel_desktop.jpg`).
-   - `~/NullAITech/zoth-studio-v2/src/data/toolsDocumentation.js:1068-1089` and `src/data/workstations.js:192,198` advertise wrong proxy port **`8096`** (real default `8195`), phantom MCP tool **`egress_audit_status`** (not implemented), and dead legacy path **`/studio/egress-sentinel.html`** (`HTTP 404`).
+   - `/opt/zoth-studio-v2/src/data/toolsData.js:646` and `public/api/tools.json:696-702` set `executionType: 'browser'` and `"runtimes": ["browser", "webgpu", "cli", "zero-egress"]`, causing Studio to display `✓ Runs 100% in your browser — no local install or backend required` right next to `● Local Daemon Reachable (:8095)` (`tools_agent-egress-sentinel_desktop.jpg`).
+   - `/opt/zoth-studio-v2/src/data/toolsDocumentation.js:1068-1089` and `src/data/workstations.js:192,198` advertise wrong proxy port **`8096`** (real default `8195`), phantom MCP tool **`egress_audit_status`** (not implemented), and dead legacy path **`/studio/egress-sentinel.html`** (`HTTP 404`).
 2. **Semantic Heading & Form Accessibility Failures (P0).**
    - Standalone `:8095` (`public/index.html`) has **zero `<h1>` tags** (brand title is `<span class="brand-title">`, first heading is `<h2>Live Egress Traffic Stream</h2>`), and **`4 / 4` (100%)** visible inputs (`#runAgentName`, `#runCommandInput`, `#policyModeSelect`, `#tableSearchInput`) lack bound `<label for>` or `aria-label`.
    - Studio `/tools/agent-egress-sentinel` skips heading levels (`H1 → H2 → H6` and `H2 → H5 → H6`).
@@ -235,7 +235,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-007/cdp_probe.mjs`, sav
 | **Remediation Completion (EST / UTC)** | `2026-11-26 00:10:04 EST` / `2026-11-26 05:10:04 UTC` |
 | **Unified Release Version** | **`v2.6.0`** across `package.json`, `pyproject.toml`, `__init__.py`, `server.py` (`Server: AgentEgressSentinel/2.6.0` + `/health`), `collector.py` (HAR 1.2 + OpenAPI 3.0.3), `radar_engine.js`, `cli.py`, CLI wrapper, live TUI, `toolsData.js`, `public/api/tools.json`, `banner.png` & `og-image.png` |
 | **Automated Test Suites** | `agent-egress-sentinel`: **`43 passed in 3.06s`** (`pytest`) • `zoth-studio-v2`: **`vite build` + `39/39` routes, `0` console errors (`npm test`)** • `zoth-os`: **`12 passed in 4.74s`** (`pytest`) |
-| **Public Asset Footprint** | Reduced `~/NullAITech/agent-egress-sentinel/public/` from **`46 MB` → `456 KB`** (**-99.0%**) by pruning 73 unused `gpu-*` files, unrelated `og-banner.jpg`, fake `public/api/*`, and broken `sovereign-upgrade.js` |
+| **Public Asset Footprint** | Reduced `/opt/agent-egress-sentinel/public/` from **`46 MB` → `456 KB`** (**-99.0%**) by pruning 73 unused `gpu-*` files, unrelated `og-banner.jpg`, fake `public/api/*`, and broken `sovereign-upgrade.js` |
 | **Post-Audit Port State** | Temporary `:8095`/`:8195` server cleanly terminated (`ss -tlnp`: **`CONFIRMED: Ports 8095 and 8195 are IDLE`**; Studio `:3000` untouched) |
 | **Gitleaks / Secret Scan** | `zoth-studio-v2` `bash tools/scan-secrets.sh` → **`0 leaks`** • `zoth-os` `bash tools/scan-secrets.sh` → **`0 leaks`** |
 | **Overall v2 Verdict** | **`PASS`** — **`9.56 / 10`** (All 5 levels `>= 9.5 / 10`) |

@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#036` — `digital-asset-forge` (**Digital Asset Forge** — LIVE `:8118` Standalone Daemon + Zoth Studio `/tools/digital-asset-forge` + ZothOS CLI/TUI/Chroot) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero source code edits in `~/NullAITech/digital-asset-forge`, `~/NullAITech/zoth-studio-v2`, or `~/NullAITech/zoth-os` (only this audit dossier + `INDEX.md` updated). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero source code edits in `/opt/digital-asset-forge`, `/opt/zoth-studio-v2`, or `/opt/zoth-os` (only this audit dossier + `INDEX.md` updated). |
 | **Audit Start (EST / UTC)** | `2026-11-26 21:12:05 EST` / `2026-11-27T02:12:05Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 21:21:00 EST` / `2026-11-27T02:21:00Z` |
-| **Repo & Git State** | `~/NullAITech/digital-asset-forge` (`main` @ `188a88dde1f72c657c556674b84c0d7305cad6fb`, clean working tree; **single remote `origin https://github.com/1nc0gn30/digital-asset-forge.git` — missing `nullai` remote**); `~/NullAITech/zoth-studio-v2` (`main` @ `6f6a1fa39601142d95b67c2128834ed9fc8ba8e3`); `~/NullAITech/zoth-os` (`main` @ `730570165fd424e36720419a79cf10656b4dbcaf`, clean). |
+| **Repo & Git State** | `/opt/digital-asset-forge` (`main` @ `188a88dde1f72c657c556674b84c0d7305cad6fb`, clean working tree; **single remote `origin https://github.com/1nc0gn30/digital-asset-forge.git` — missing `nullai` remote**); `/opt/zoth-studio-v2` (`main` @ `6f6a1fa39601142d95b67c2128834ed9fc8ba8e3`); `/opt/zoth-os` (`main` @ `730570165fd424e36720419a79cf10656b4dbcaf`, clean). |
 | **Live `:8118` Daemon & Isolated `:18118` Probe Lifecycle** | Original live daemon **PID `1169157`** (`python3 server.py --port 8118` listening on `127.0.0.1:8118`, no systemd unit configured) was probed **strictly read-only** (`GET`/`HEAD`/`OPTIONS` only) and left completely untouched (confirmed alive & healthy at completion with original PID `1169157`). Mutating `POST` security/validation/DoS probes were executed against an isolated ephemeral instance (`python3 server.py --host 127.0.0.1 --port 18118`), then cleanly terminated and verified closed (`TEMP_18118_CLEANLY_STOPPED=True`). All standing local daemons (`:3000`, `:8088`, `:8094`, `:8102`, `:8110`, `:8114`, `:8116`, `:8118`, `:8122`, `:8135`, `:8136`, `:8160`, `:8161`, `:8787`, `:8799`, `:11434`, `:18000`) remained undisturbed. |
 | **Live Surfaces Audited** | Live `:8118` (`GET`/`HEAD` `/`, `/health`, `/api/ratios`, `/api/health`, `/api/stats`, `/robots.txt`, `/sitemap.xml`, `/favicon.ico`, `/assets/`, `/../package.json`, `/%2e%2e/package.json`, `/nonexistent-404`, `Host: evil.example.invalid`, `Origin: https://evil.example.invalid`, `Origin: http://127.0.0.1:81180`, `OPTIONS /api/generate_pack` with evil & `:81180` origins); Isolated `:18118` (`POST /api/generate_pack`, `/api/printing_guide`, `/api/etsy_copy`, `/api/validate_dpi`, evil `Origin`, `:181180` port-suffix `Origin`, evil `Host`, `{bad-json`, `[1,2,3]` JSON array, invalid DPI string, `2 MB` body amplification, `/api/unknown`); Studio `127.0.0.1:3000/tools/digital-asset-forge` + Studio API `Host`/`Origin` `403` probes; MCP JSON-RPC 2.0 stdio (`initialize`, `tools/list`, `tools/call`, error path leak); CLI `digital-asset-forge` & `digital-asset-forge-tui`; **30** triple-viewport (`390×844`, `820×1180`, `1440×900`) × dual-theme (Light & Dark) Chrome CDP screenshots + **3** brand assets (`banner.png`, `public/og-banner.jpg`, `icon.png`) visually inspected via `read_file`. |
 | **Automated Test Baseline** | `PYTHONPATH=src python3 -m pytest -q` → **`11 / 11` PASS** (`0.06s`, `exit 0`) across 3 test files (`test_asset_forge.py`, `test_bind_host.py`, `test_origin_guard.py`). `scripts/verify_ui.py` is **broken** (`"UNLOCKED" in badge.upper()` fails against `"✦ 100% OPEN ACCESS"`). Studio `scripts/test-routes.mjs:63` includes `/tools/digital-asset-forge` **without route-specific `FAQPage`/`SoftwareApplication`/phantom-MCP invariants**. |
@@ -74,7 +74,7 @@
 - `PYTHONPATH=src python3 -m pytest -q` → **`exit 0` (`11 passed in 0.06s`)** across `tests/test_asset_forge.py`, `tests/test_bind_host.py`, `tests/test_origin_guard.py`.
 - Zero hardcoded API keys/secrets (`0` hits), zero `eval`/`exec`/`os.system` in `src/`.
 - **External Network Egress (P0)**: `public/style.css:2` imports `https://fonts.googleapis.com/css2?family=Space+Grotesk...&family=Syne...&family=JetBrains+Mono...`, triggering **4 external HTTP requests** (`fonts.googleapis.com` + 3× `fonts.gstatic.com` `.woff2`) on BOTH standalone `:8118` AND Studio `:3000/tools/digital-asset-forge` (via the embedded `:8118` iframe!).
-- **`du -sh ~/NullAITech/digital-asset-forge` → `70 MB`**:
+- **`du -sh /opt/digital-asset-forge` → `70 MB`**:
   - `public/`: **`45 MB`** (`public/assets/` = **`43 MB`**: **`59`** unreferenced `gpu-blender-*.glb` = **`22 MB`**, `gpu-showreel-sfx.wav` `5.5M`, `gpu-ad-15s.mp4` `4.6M`, `gpu-showreel-30s.mp4` `4.6M`, `gpu-ad-vertical-9x16.mp4` `1.9M`, `gpu-hero-4k.png` `901K`, `gpu-showreel.webm` `899K`, `gpu-ad-vertical-9x16.webm` `801K`, `gpu-ad-vertical-9x16.png` `690K`, `gpu-bento-feature.png` `666K`, `scenes_30s/`, unused `sovereign-upgrade.js` & JSON briefs) + `445 KB` extension-spoofed `public/og-banner.jpg`.
   - `.git/`: **`25 MB`**; `src/`: `192 KB`; `tests/`: `48 KB`; `bin/`: `20 KB`.
 - Dead/redundant code & sinks:
@@ -193,7 +193,7 @@
    - Delete `59` unreferenced `public/assets/gpu-blender-*.glb` (`22 MB`), promo `.wav`/`.mp4`/`.webm`/`scenes_30s/`/`gpu-*.png`, and dead `public/assets/sovereign-upgrade.js` (~`43 MB` reduction).
 4. **Fix 4-Way CLI/TUI Parity, `.desktop` Launcher, `/opt/digital-asset-forge` Chroot Staging & MCP Hygiene**:
    - Add `desktop` (launches/opens `:8118` cleanly) and `mcp` subcommands to `src/digital_asset_forge/cli.py`.
-   - Remove hardcoded `/home/<user>/` from `bin/digital-asset-forge:9` (resolve `/opt/digital-asset-forge`, `ZOTH_REPO_DIR`, then `~/NullAITech/digital-asset-forge`) and sync across all 4 locations + stage `/opt/digital-asset-forge` on host & `zoth-os/config/includes.chroot/opt/digital-asset-forge`.
+   - Remove hardcoded `/home/<user>/` from `bin/digital-asset-forge:9` (resolve `/opt/digital-asset-forge`, `ZOTH_REPO_DIR`, then `/opt/digital-asset-forge`) and sync across all 4 locations + stage `/opt/digital-asset-forge` on host & `zoth-os/config/includes.chroot/opt/digital-asset-forge`.
    - Replace generic sine-wave `digital-asset-forge-tui` stub with a real Digital Asset Forge Braille TUI (probing `:8118/health`, displaying the 5 300 DPI ratios, supporting `--status` & `--json`, synced 4-way).
    - Fix `.desktop` `Comment=` truncation and `-e`/`--` + `Categories=` parity across host & chroot; update `mcp_server.py` `serverInfo.version` to `2.6.0`, echo `req_id` on errors, and remove raw `traceback.format_exc()` path leaks.
 5. **Reconcile Studio God-Mode Deck, Docs, Legal Pages & `package.json`**:
@@ -212,7 +212,7 @@
 
 ### P2 — Operational Hygiene
 8. **Git Remote Parity & Systemd Service**:
-   - Add `nullai` remote (`https://github.com/NullAITech/digital-asset-forge.git`) to `~/NullAITech/digital-asset-forge` if publishing to the org.
+   - Add `nullai` remote (`https://github.com/NullAITech/digital-asset-forge.git`) to `/opt/digital-asset-forge` if publishing to the org.
    - Optionally package a portable user systemd unit referencing `/opt/digital-asset-forge/server.py` (zero literal user home paths) and bump version consistently to `2.6.0` across `pyproject.toml`, `package.json`, `server.py`, `cli.py`, `mcp_server.py`, `public/index.html`, `toolsData.js`, and `DigitalAssetForgeGodModeTool.jsx`.
 
 

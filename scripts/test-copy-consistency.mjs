@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Audit #152: public-repo count copy consistency pin.
-// Ground truth: the studio catalog holds 85 tools across 79 public GitHub
-// repositories (faqsData: "79 public tool repositories (${TOOL_COUNT} in
-// the catalog)"). Every user-visible count must say 79 — never a stale 82.
+// Ground truth: tools.json has 88 tools and 87 unique github URLs
+// (zoth-webgen and zoth-bolt share https://github.com/1nc0gn30/bolt.diy).
+// faqsData says "87 public tool repositories (${TOOL_COUNT} in the catalog)".
+// Every catalog surface must say 87 public. The stale pins are 79 and 82.
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,10 +32,10 @@ describe('public repo count copy consistency (#152)', () => {
     assert.deepEqual(hits, []);
   });
 
-  it('all four catalog surfaces state the 79-repo ground truth', () => {
+  it('all four catalog surfaces state the 87-repo ground truth', () => {
     for (const rel of SCANNED) {
       const s = fs.readFileSync(path.join(root, rel), 'utf8');
-      assert.match(s, /79 public/, `${rel} must state the 79-repo ground truth`);
+      assert.match(s, /87 public/, `${rel} must state the 87-repo ground truth`);
     }
   });
 });

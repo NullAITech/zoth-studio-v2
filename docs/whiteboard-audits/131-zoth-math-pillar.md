@@ -1,7 +1,7 @@
 # #131 `zoth-math-pillar` — Sovereign Math Telemetry & Pillar HUD (`:9995`)
 
 - **Roster:** `#131` · Tool (CLI/Daemon) · `:9995` · on-demand ·
-  repo `~/NullAITech/zoth-math-pillar` (**symlink → `/opt/zoth-math-pillar`**,
+  repo `/opt/zoth-math-pillar` (**symlink → `/opt/zoth-math-pillar`**,
   single copy; **no git repo / no remote** — working tree only)
 - **Surface audited:** Electron `main.js` (1734 lines: live transcript/ollama/
   `ps` scrapers, UDP `:9996` + HTTP `:9995` ingest, IPC actions),

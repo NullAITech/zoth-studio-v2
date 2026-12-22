@@ -1,6 +1,6 @@
 # #105 zoth-bootstrap — 9.6/10 PASS (oneshot provisioner, apt-list guard)
 
-- slug: `zoth-bootstrap` · source: `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-bootstrap`
+- slug: `zoth-bootstrap` · source: `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-bootstrap`
   + unit `config/includes.chroot/etc/systemd/system/zoth-bootstrap.service`
   (script byte-identical to live `/usr/local/bin/zoth-bootstrap`).
 - shape: `Type=oneshot`, `ConditionPathExists=!/var/lib/zothos/.bootstrap-done`,

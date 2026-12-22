@@ -529,7 +529,7 @@ export default function PodMarginSentinelGodModeTool() {
   };
 
   const cliSnippet = `# Start local POD Margin Sentinel workstation & REST API (port 8120)
-cd ~/NullAITech/pod-margin-sentinel && python3 server.py --port 8120
+cd /opt/pod-margin-sentinel && python3 server.py --port 8120
 
 # Check daemon health & wholesale benchmarks
 pod-margin-sentinel status

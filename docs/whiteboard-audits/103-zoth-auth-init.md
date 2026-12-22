@@ -1,6 +1,6 @@
 # #103 zoth-auth-init — 9.6/10 PASS (oneshot boot service, purge-glob narrowed)
 
-- slug: `zoth-auth-init` · source: `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-auth-init`
+- slug: `zoth-auth-init` · source: `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-auth-init`
   + unit `config/includes.chroot/etc/systemd/system/zoth-auth-init.service`
   (both verified byte-identical to live `/usr/local/bin/` + `/etc/systemd/system/`).
 - shape: `Type=oneshot`, `RemainAfterExit=yes`, `TimeoutSec=15`, `WantedBy=basic.target`,

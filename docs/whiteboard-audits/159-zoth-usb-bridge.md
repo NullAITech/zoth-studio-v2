@@ -1,7 +1,7 @@
 # #159 `zoth-usb-bridge` — Zoth USB Bridge (hardware, on-demand, no remote)
 
 - **Roster:** `#159` · OS App / Repo · `hardware` · on-demand ·
-  `~/NullAITech/zoth-usb-bridge`
+  `/opt/zoth-usb-bridge`
 - **Surface audited:** `server.mjs` (loopback adb/scrcpy bridge,
   `:8153`) + `public/app.js` console UI; no git remote — local commits
   only, owner must attach one

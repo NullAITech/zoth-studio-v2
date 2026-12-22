@@ -1,7 +1,7 @@
 # #167 `zothnet-android` — ZothNet Android Client (mobile repo, no remote)
 
 - **Roster:** `#167` · Ecosystem Repo · `mobile` · repo ·
-  `~/NullAITech/zothnet-android`
+  `/opt/zothnet-android`
 - **Surface audited:** `MainActivity.java` (WebView shell) +
   `ZothNetService.java` (foreground mesh daemon) +
   `AndroidManifest.xml` + `assets/dashboard.html` (in-app console);

@@ -573,7 +573,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-webgen/",
       "version": "3.5.0",
-      "pull": "zoth-bolt dev  # or: cd ~/NullAITech/bolt.diy && npm run dev -- --port 5173",
+      "pull": "zoth-bolt dev  # or: cd /opt/bolt.diy && npm run dev -- --port 5173",
       "execution_type": "local_cli",
       "runtimes": [
         "node",
@@ -1255,7 +1255,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-osint/",
       "version": "4.0.0",
-      "pull": "cd ~/NullAITech/zoth-osint && python3 server.py --host 127.0.0.1 --port 8149  # or: zoth-osint --help",
+      "pull": "cd /opt/zoth-osint && python3 server.py --host 127.0.0.1 --port 8149  # or: zoth-osint --help",
       "execution_type": "hybrid",
       "runtimes": [
         "python",
@@ -1296,7 +1296,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-civilization/",
       "version": "3.0.0",
-      "pull": "cd ~/NullAITech/zoth-civilization && ENABLE_KOKORO_VOICE=0 node server.js  # or: zoth-civ status",
+      "pull": "cd /opt/zoth-civilization && ENABLE_KOKORO_VOICE=0 node server.js  # or: zoth-civ status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1316,7 +1316,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/storefront-catalog/",
       "version": "2.5.0",
-      "pull": "cd ~/NullAITech/storefront-catalog && python3 server.py --port 8143  # or: storefront-catalog --status",
+      "pull": "cd /opt/storefront-catalog && python3 server.py --port 8143  # or: storefront-catalog --status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1336,7 +1336,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/shodan-surface-sentinel/",
       "version": "3.5.0",
-      "pull": "cd ~/NullAITech/shodan-surface-sentinel && python3 server.py --port 8130  # or: shodan-sentinel scan 1.1.1.1",
+      "pull": "cd /opt/shodan-surface-sentinel && python3 server.py --port 8130  # or: shodan-sentinel scan 1.1.1.1",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1376,7 +1376,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-ascii-magic/",
       "version": "2.7.0",
-      "pull": "cd ~/NullAITech/zoth-ascii-magic && python3 server.py --port 8132  # or: zoth-ascii-magic --preset merkaba --mode braille",
+      "pull": "cd /opt/zoth-ascii-magic && python3 server.py --port 8132  # or: zoth-ascii-magic --preset merkaba --mode braille",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1396,7 +1396,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/yara-sigma-forge/",
       "version": "3.4.0",
-      "pull": "cd ~/NullAITech/yara-sigma-forge && python3 server.py --port 8133  # or: yara-sigma-forge --scan sample.bin",
+      "pull": "cd /opt/yara-sigma-forge && python3 server.py --port 8133  # or: yara-sigma-forge --scan sample.bin",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1416,7 +1416,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/reality-shader-forge/",
       "version": "3.4.0",
-      "pull": "cd ~/NullAITech/reality-shader-forge && python3 server.py --port 8134  # or: reality-forge --reality gold --format kde",
+      "pull": "cd /opt/reality-shader-forge && python3 server.py --port 8134  # or: reality-forge --reality gold --format kde",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1436,7 +1436,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/producthunt-connector/",
       "version": "1.1.0",
-      "pull": "cd ~/NullAITech/producthunt-connector && python3 server.py --port 8139  # or: zoth-ph status",
+      "pull": "cd /opt/producthunt-connector && python3 server.py --port 8139  # or: zoth-ph status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1476,7 +1476,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zela-glasses-guide/",
       "version": "0.5.0",
-      "pull": "cd ~/NullAITech/zela-glasses-guide && python3 server.py --port 8144  # or: zela-glasses-guide --status",
+      "pull": "cd /opt/zela-glasses-guide && python3 server.py --port 8144  # or: zela-glasses-guide --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1496,7 +1496,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-bot/",
       "version": "1.0.0",
-      "pull": "cd ~/NullAITech/zoth-bot && python3 server.py --port 8146  # or: zoth-bot --status",
+      "pull": "cd /opt/zoth-bot && python3 server.py --port 8146  # or: zoth-bot --status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1516,7 +1516,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-bounty/",
       "version": "1.0.0",
-      "pull": "cd ~/NullAITech/zoth-bounty && node server.js  # or: zoth-bounty --status",
+      "pull": "cd /opt/zoth-bounty && node server.js  # or: zoth-bounty --status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1536,7 +1536,7 @@
       "published": true,
       "studio_url": "https://zoth.nullai.tech/tools/zoth-scene-foundry/",
       "version": "1.0.0",
-      "pull": "cd ~/NullAITech/zoth-scene-foundry && python3 server.py --port 8823  # or: zoth-scene-foundry --status",
+      "pull": "cd /opt/zoth-scene-foundry && python3 server.py --port 8823  # or: zoth-scene-foundry --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1569,8 +1569,8 @@
     },
     {
       "id": "zothos-lite",
-      "name": "ZothOS-Lite v1.2 (Amnesic Monotone OS)",
-      "description": "Tails-style Amnesic Monotone Security & AI OS (#F7F7F4 / #000000 \u00b7 Debian 13 Live \u00b7 toram noswap) supporting 56 curated AI models across 8 providers, interactive onboarding, ZothNet P2P mesh, external USB/cloud persistence, and lightweight media/dev tools on :8145.",
+      "name": "ZothOS-Lite v1.3 (Amnesic Monotone OS)",
+      "description": "Tails-style Amnesic Monotone Security & AI OS (#F7F7F4 / #000000 \u00b7 Debian 13 Live \u00b7 toram noswap) supporting 58 curated AI models across 9 providers, interactive onboarding, ZothNet P2P mesh, external USB/cloud persistence, and lightweight media/dev tools on :8145.",
       "category": "Hardware & OS",
       "github": "https://github.com/1nc0gn30/zothos-lite",
       "published": true,

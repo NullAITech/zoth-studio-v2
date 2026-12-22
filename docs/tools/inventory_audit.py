@@ -2,7 +2,7 @@
 """Sovereign ecosystem inventory + parity audit.
 
 Collects real evidence (filesystem, git, ports, CLI binaries) for every repo
-under ~/NullAITech and emits a JSON ledger. No network, no writes to
+under /opt and emits a JSON ledger. No network, no writes to
 any repo.
 """
 import json
@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from datetime import datetime, timezone
 
-BASE = "~/NullAITech"
+BASE = "/opt"
 STUDIO = os.path.join(BASE, "zoth-studio-v2")
 CHROOT_BIN = os.path.join(BASE, "zoth-os/config/includes.chroot/usr/local/bin")
 LOCAL_BIN = "~/.local/bin"

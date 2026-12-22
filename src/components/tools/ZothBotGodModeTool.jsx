@@ -587,7 +587,7 @@ export default function ZothBotGodModeTool() {
     const parsedPort = Number.parseInt(portalPort, 10) || 9335;
     return [
       '# 1. Start Zoth Bot loopback telemetry server on http://127.0.0.1:8146',
-      'cd ~/NullAITech/zoth-bot && python3 server.py --host 127.0.0.1 --port 8146',
+      'cd /opt/zoth-bot && python3 server.py --host 127.0.0.1 --port 8146',
       '',
       '# 2. Launch 3D WebGL Electron desktop companion (summon: Ctrl+Shift+Space / Super+Shift+Z)',
       `ZOTH_PORTAL_HOST=${portalHost.trim() || '127.0.0.1'} ZOTH_PORTAL_PORT=${parsedPort} npm start`,
@@ -1213,7 +1213,7 @@ export default function ZothBotGodModeTool() {
         <SovereignAlertBanner
           severity="info"
           title="Runtime Disclosure · Client-Side Policy & Dry-Run Workbench"
-          message="Command synthesis, Security Ring (0–3) authority simulation, lib/providers.js model validation, and JSON/YAML config exports run 100% locally in your browser with zero remote fetches. To run the 3D WebGL Electron companion, OS keyring safeStorage, or loopback telemetry server, start python3 server.py --port 8146 and npm start in ~/NullAITech/zoth-bot."
+          message="Command synthesis, Security Ring (0–3) authority simulation, lib/providers.js model validation, and JSON/YAML config exports run 100% locally in your browser with zero remote fetches. To run the 3D WebGL Electron companion, OS keyring safeStorage, or loopback telemetry server, start python3 server.py --port 8146 and npm start in /opt/zoth-bot."
         />
       </Box>
       <SovereignWorkstationShell

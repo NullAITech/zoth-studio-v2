@@ -35,8 +35,8 @@ import { useSovereignRuntime } from '../utils/sovereignRuntime';
 const mono = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace';
 
 const HARNESS_OPTIONS = [
-  { id: 'hermes-agent', name: 'Hermes Agent', icon: '🐲' },
-  { id: 'agy', name: 'Antigravity (Agy)', icon: '🐺' },
+  { id: 'hermes-agent', name: 'Hermes Agent · Cloud', icon: '🐲' },
+  { id: 'agy', name: 'AGY · Cloud', icon: '🐺' },
   { id: 'codex', name: 'OpenAI Codex CLI', icon: '🤖' },
   { id: 'claude-code', name: 'Claude Code CLI', icon: '🦊' },
   { id: 'opencode', name: 'OpenCode CLI', icon: '⚡' },
@@ -46,6 +46,7 @@ const HARNESS_OPTIONS = [
 ];
 
 const MODEL_OPTIONS = [
+  'nousresearch/hermes-4-70b',
   'claude-3-7-sonnet',
   'claude-3-5-sonnet',
   'gemini-2.5-pro',
@@ -97,13 +98,13 @@ export default function SwarmDaemonMultiplexer({ embedded = false }) {
   const [agentStates, setAgentStates] = useState(() => {
     const states = {};
     pantheonAgents.forEach((agent, idx) => {
-      const defaultHarness = idx % 2 === 0 ? 'agy' : (idx % 3 === 0 ? 'hermes-agent' : 'claude-code');
-      const defaultModel = idx % 2 === 0 ? 'claude-3-7-sonnet' : 'deepseek-r1:70b';
+      const defaultHarness = idx % 2 === 0 ? 'hermes-agent' : 'agy';
+      const defaultModel = defaultHarness === 'hermes-agent' ? 'nousresearch/hermes-4-70b' : 'gemini-2.5-pro';
       const defaultPwd = agent.cadre === 'Security'
-        ? '~/NullAITech/NullAI-HexStrike-AI-Terminal'
+        ? '/opt/NullAI-HexStrike-AI-Terminal'
         : (agent.cadre === 'Creative'
-          ? '~/NullAITech/zoth-webgen'
-          : '~/NullAITech/zoth-studio-v2');
+          ? '/opt/zoth-webgen'
+          : '/opt/zoth-studio-v2');
 
       states[agent.id] = {
         harness: defaultHarness,
@@ -332,7 +333,7 @@ export default function SwarmDaemonMultiplexer({ embedded = false }) {
                 )}
               </Box>
               <Typography variant="caption" sx={{ color: isDark ? '#9CA3AF' : '#475467', fontFamily: mono }}>
-                LOCAL-FIRST PROCESS MULTIPLEXER // WORKSPACE HARNESS
+                Cloud agents start on Hermes Agent or AGY. Claude Code, Codex, OpenCode, Ollama, Groq, and OpenRouter stay in the harness list.
               </Typography>
             </Box>
           </Box>

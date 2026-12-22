@@ -1,7 +1,7 @@
 # #168 `zothnet-website` — ZothNet Website (static site, no repo)
 
 - **Roster:** `#168` · Ecosystem Repo · `web` · repo ·
-  `~/NullAITech/zothnet-website`
+  `/opt/zothnet-website`
 - **Surface audited:** `public/index.html` static page (1948 lines) +
   `netlify.toml` deploy headers + `robots/sitemap/JSON-LD/OG/LLMs`
   posture; no server, no standing unit (static Netlify site; no git

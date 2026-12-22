@@ -1,7 +1,7 @@
 # #155 `zoth-termux` — Zoth Termux Mobile Stack (ecosystem repo)
 
 - **Roster:** `#155` · Ecosystem Repo · `mobile` · repo ·
-  `~/NullAITech/zoth-termux`
+  `/opt/zoth-termux`
 - **Surface audited:** the Zoth overlay only — `bin/zoth-termux-tui`
   (60-line Braille TUI/benchmark CLI) + README/docs claims. The Android
   app itself is upstream Termux code, explicitly out of scope; the

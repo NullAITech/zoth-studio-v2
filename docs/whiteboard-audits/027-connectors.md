@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#027` — `connectors` (**Connectors Hub — Studio Workstation**; currently titled *"Zoth Tool Bench & Integration Ecosystem"* in `workstations.js` and aliased to `McpLensGodModeTool`) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2`, `~/NullAITech/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2`, `/opt/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 14:34:35 EST` / `2026-11-26T19:34:35Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 14:41:00 EST` / `2026-11-26T19:41:00Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `9d32ddb2fa9f849fbaa0479183520780ff78ab47`, Studio-native workstation; companion `zoth-os` references inspected read-only) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `9d32ddb2fa9f849fbaa0479183520780ff78ab47`, Studio-native workstation; companion `zoth-os` references inspected read-only) |
 | **Live Server Inspected (Untouched)** | `http://127.0.0.1:3000` (`node server/serve.mjs --port 3000`, `pid=1197431`, healthy and untouched throughout audit; `GET /api/studio/status` → `200 OK` with `ollama :11434` (`16` models), `agy-hermes-proxy :18000` (`v2.0.0`, `27` models), `memory :8094`, `bridge :8102`, `vault :8787`, `chronicleVault :8161`, `webgen :5173` UP; `GET /api/studio/fleet` → `200 OK` with `30` live / `58` dark of `88` ports; `GET /api/studio/composer/providers` → `200 OK`; `127.0.0.1:8109` `mcp-lens` daemon offline) |
 | **Live Surfaces Audited** | `GET`/`HEAD` `/workstations/connectors`, `/tools/connectors`, `/studio/connectors.html`, `/api/workstations.json`, `/api/connectors`, `/api/studio/connectors`, `/api/studio/status`, `/api/studio/fleet`, `/api/studio/composer/providers`, `/api/studio/ax/audit`, `/robots.txt`, `/sitemap.xml`, DNS-rebinding `GET` (`Host: evil.example.invalid`) & cross-origin/DNS-rebinding `POST` (`/api/studio/tool/wake`), CLI `node ./bin/zoth.js open connectors --json`, and triple-viewport dual-theme Playwright/CDP probes (`390×844`, `820×1180`, `1440×900`) |
 | **Automated Test Baseline (`npm test`)** | `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `83` unique ports / `0` collisions / `45` unique workstations; `test-dag-engine.mjs`: `8/8`; `test-ax-engine.mjs`: `10/10`; `test-brand-engine.mjs`: `7/7`; `test-bus-monitor-engine.mjs`: `8/8`; `test-chronicle-engine.mjs`: `9/9`; `test-city-desk-engine.mjs`: `5/5`; `test-cockpit-engine.mjs`: `7/7`; `test-arsenal.mjs`: `85/85`; `test-ground-truth.mjs`: `12/12`; `test-serve.mjs` + `test-routes.mjs`: `50/50` routes, `0` console errors — **omits both `/workstations/connectors` and `/tools/connectors` plus any Connectors Hub engine unit tests**) |
@@ -54,7 +54,7 @@
 | `which -a connectors zoth-connectors` | Not found (`exit 1`) — Studio-native workstation (no standalone `connectors` binary). |
 | `which -a mcp-lens` | Found at `~/.local/bin/mcp-lens` and `/usr/local/bin/mcp-lens` (separate tool `:8109` currently colliding onto `'connectors'`). |
 | `zoth run connectors --input ./params.json` | Advertised by `toolsDocumentation.js:3914` fallback on `/workstations/connectors`, **does not exist** in `bin/zoth.js`. |
-| `~/NullAITech/zoth-os/config/` references | Referenced in Obsidian Vault (`Studio/Workstations/Workstation connectors.md:4,15,19` — still lists stale `Static Entrypoint: /studio/connectors.html`; `Studio/Legacy/Legacy connectors.md:2,6,10`) and `opt/agy-hermes-proxy/README.md:94` (explicitly cites `/workstations/connectors` as a consumer of `agy-hermes-proxy :18000`). |
+| `/opt/zoth-os/config/` references | Referenced in Obsidian Vault (`Studio/Workstations/Workstation connectors.md:4,15,19` — still lists stale `Static Entrypoint: /studio/connectors.html`; `Studio/Legacy/Legacy connectors.md:2,6,10`) and `opt/agy-hermes-proxy/README.md:94` (explicitly cites `/workstations/connectors` as a consumer of `agy-hermes-proxy :18000`). |
 
 ### 2.3 Level 2 — Interactive CDP, Contrast, A11y & Network-Egress Audit (`/tmp/whiteboard-audit-027/`)
 
@@ -71,7 +71,7 @@ Executed strictly read-only against live `http://127.0.0.1:3000` (`cdp_probe.mjs
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
+Command: `cd /opt/zoth-studio-v2 && npm test` → **`exit 0`**:
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools == `catalog.json`, `83` unique ports, `0` collisions, `45` unique workstations).
 - `node --test scripts/test-dag-engine.mjs`: **PASS** (`8/8`).
 - `node --test scripts/test-ax-engine.mjs`: **PASS** (`10/10`, `0` AX drift).
@@ -181,7 +181,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 ### P2 — Polish & Cleanup
 | # | Fix | Target Location |
 | :-: | :--- | :--- |
-| **P2-1** | **Add `'connectors'` motion override, clean residual `McpLensGodModeTool.jsx` bugs & sync ZothOS vault note**: add a tailored `'connectors'` entry to `TOOL_MOTION_OVERRIDES` in `src/components/tools/ToolMotionShowcase.jsx`; in `McpLensGodModeTool.jsx` (still used by `/tools/mcp-lens`), replace blocking `alert()` calls (`:252,269`), fix mobile banner overflow (`:356,375`), remove duplicate Coffee/Solana bar (`:387-420`), render real `<code>` tags instead of literal backticks (`:944`), add Tab 2 copy buttons, and fix Light Mode contrast; update `~/NullAITech/zoth-os/config/includes.chroot/etc/skel/Documents/Obsidian Vault/Studio/Workstations/Workstation connectors.md:19` to replace `/studio/connectors.html` with `/workstations/connectors`. | `src/components/tools/ToolMotionShowcase.jsx`, `src/components/tools/McpLensGodModeTool.jsx`, `~/NullAITech/zoth-os/.../Workstation connectors.md` |
+| **P2-1** | **Add `'connectors'` motion override, clean residual `McpLensGodModeTool.jsx` bugs & sync ZothOS vault note**: add a tailored `'connectors'` entry to `TOOL_MOTION_OVERRIDES` in `src/components/tools/ToolMotionShowcase.jsx`; in `McpLensGodModeTool.jsx` (still used by `/tools/mcp-lens`), replace blocking `alert()` calls (`:252,269`), fix mobile banner overflow (`:356,375`), remove duplicate Coffee/Solana bar (`:387-420`), render real `<code>` tags instead of literal backticks (`:944`), add Tab 2 copy buttons, and fix Light Mode contrast; update `/opt/zoth-os/config/includes.chroot/etc/skel/Documents/Obsidian Vault/Studio/Workstations/Workstation connectors.md:19` to replace `/studio/connectors.html` with `/workstations/connectors`. | `src/components/tools/ToolMotionShowcase.jsx`, `src/components/tools/McpLensGodModeTool.jsx`, `/opt/zoth-os/.../Workstation connectors.md` |
 
 
 ---
@@ -211,11 +211,11 @@ All P0, P1, and P2 findings documented in Sections 1–4 have been resolved, bui
 - **CLI Verification (`node ./bin/zoth.js open connectors --json`)**: `exit 0` → canonical `route: "/workstations/connectors"`, `name: "Connectors Hub // AI Providers, CLI Harnesses & MCP Bridges"`
 - **Prerender Verification (`dist/tools/connectors/index.html`)**: `<title>Connectors Hub // AI Providers, CLI Harnesses & MCP Bridges // Zoth Studio</title>` + embedded `FAQPage` JSON-LD
 - **Test Suites**:
-  - `cd ~/NullAITech/zoth-studio-v2 && npm run build && npm test` → **`exit 0`** (`registry-check.py` `85` tools / `45` workstations, `test-connectors-engine.mjs` `6/6` PASS, `test-serve.mjs` all checks PASS, `test-routes.mjs` **`52/52` PASS**, `0` console errors)
-  - `cd ~/NullAITech/zoth-os && pytest -q` → **`12 passed in 13.39s`**
+  - `cd /opt/zoth-studio-v2 && npm run build && npm test` → **`exit 0`** (`registry-check.py` `85` tools / `45` workstations, `test-connectors-engine.mjs` `6/6` PASS, `test-serve.mjs` all checks PASS, `test-routes.mjs` **`52/52` PASS**, `0` console errors)
+  - `cd /opt/zoth-os && pytest -q` → **`12 passed in 13.39s`**
 - **Secret Scans**:
-  - `bash ~/NullAITech/zoth-studio-v2/tools/scan-secrets.sh` → `70.85 MB` scanned, **`0 leaks`**
-  - `bash ~/NullAITech/zoth-os/tools/scan-secrets.sh` → `582.34 MB` scanned, **`0 leaks`**
+  - `bash /opt/zoth-studio-v2/tools/scan-secrets.sh` → `70.85 MB` scanned, **`0 leaks`**
+  - `bash /opt/zoth-os/tools/scan-secrets.sh` → `582.34 MB` scanned, **`0 leaks`**
 - **Preserved Local Daemons**: `:3000`, `:8094`, `:8102`, `:8110`, `:8114`, `:8135`, `:8136`, `:8160`, `:8161`, `:8787`, `:8799`, `:11434`, `:18000` all verified `UP`.
 
 ### 6.3 Triple-Viewport Dual-Theme Visual Verification Table (All Captures Inspected via `read_file`)

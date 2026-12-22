@@ -2,7 +2,7 @@
 
 - **Roster:** `#127` · OS App · `autostart` · generated · `chroot /opt/zoth-hud`
   (source:
-  `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-hud/`, in-sync with
+  `/opt/zoth-os/config/includes.chroot/opt/zoth-hud/`, in-sync with
   `/opt/zoth-hud`)
 - **Stack:** Electron (`main.js` privileged /proc+ps+iptables telemetry,
   fixed-argv execFile IPC actions), contextIsolation bridge (`preload.js`),

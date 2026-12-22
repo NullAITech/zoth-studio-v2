@@ -19,13 +19,40 @@ import threading
 
 DAEMON_PORT = 8790
 SWARM_BUS_PORT = 8989
-WORKSPACE_ROOT = str(
-    Path(os.environ.get("NULLAITECH_ROOT") or (Path(os.environ.get("HOME") or Path.home()) / "NullAITech"))
+def _product_root() -> Path:
+    """Product tree. A personal checkout is never the default."""
+    explicit = (os.environ.get("NULLAITECH_ROOT") or "").strip()
+    if explicit:
+        return Path(explicit)
+    dev = (os.environ.get("ZOTH_SRC_ROOT") or os.environ.get("ZOTH_DEV_ROOT") or "/mnt/zoth-dev").strip() or "/mnt/zoth-dev"
+    for root in (Path(dev), Path("/opt"), Path("/opt/zoth")):
+        if (root / "zoth-studio-v2").is_dir() or (root / "zoth-os").is_dir():
+            return root
+    return Path("/opt/zoth")
+
+
+WORKSPACE_ROOT = str(_product_root())
+
+# Cloud agents from Hermes Agent or AGY are the seats a new session starts on.
+# The other ids stay selectable so those harnesses still return results.
+PRIMARY_HARNESS = "hermes-agent"
+PRIMARY_HARNESS_VENDOR = "Nous Research"
+PRIMARY_EXECUTION = "cloud"
+PRIMARY_CLOUD_HARNESSES = ("hermes-agent", "agy")
+AVAILABLE_HARNESSES = (
+    "hermes-agent",
+    "agy",
+    "claude-code",
+    "codex",
+    "opencode",
+    "ollama",
+    "groq",
+    "openrouter",
 )
 
 # 21 Canonical Pantheon Agents
 PANTHEON_AGENTS = [
-    {"id": "AZOTH", "name": "Azoth Prime", "role": "Sovereign Alchemist & Prime Architect", "cadre": "Architects", "pet": "/pets/azoth-neon.jpg", "harness": "agy", "model": "claude-3-7-sonnet", "pwd": f"{WORKSPACE_ROOT}/zoth-studio-v2"},
+    {"id": "AZOTH", "name": "Azoth Prime", "role": "Sovereign Alchemist & Prime Architect", "cadre": "Architects", "pet": "/pets/azoth-neon.jpg", "harness": "hermes-agent", "model": "nousresearch/hermes-4-70b", "pwd": f"{WORKSPACE_ROOT}/zoth-studio-v2"},
     {"id": "NEXUS", "name": "Nexus Quantum", "role": "Lead Architect & Quantum Synthesis", "cadre": "Architects", "pet": "/mascot/antigravity.jpg", "harness": "agy", "model": "gemini-2.5-pro", "pwd": f"{WORKSPACE_ROOT}/zoth-studio-v2"},
     {"id": "VIGIL", "name": "Vigil Arbiter", "role": "Cosmic Reasoner & AST Arbiter", "cadre": "Architects", "pet": "/mascot/grok.jpg", "harness": "hermes-agent", "model": "deepseek-r1:70b", "pwd": f"{WORKSPACE_ROOT}/NullAI-HexStrike-AI-Terminal"},
     {"id": "MERCURY", "name": "Mercury Messenger", "role": "Tool-Calling Executor & Release Hardener", "cadre": "Architects", "pet": "/mascot/hermes.jpg", "harness": "hermes-agent", "model": "hermes-3:70b", "pwd": f"{WORKSPACE_ROOT}/neuro-memory-daemon"},
@@ -113,6 +140,11 @@ class SwarmHTTPHandler(BaseHTTPRequestHandler):
                 "version": "2.5.0",
                 "port": self.server.server_port,
                 "airgap": True,
+                "primaryExecution": PRIMARY_EXECUTION,
+                "primaryHarnesses": list(PRIMARY_CLOUD_HARNESSES),
+                "primaryHarness": PRIMARY_HARNESS,
+                "primaryHarnessVendor": PRIMARY_HARNESS_VENDOR,
+                "availableHarnesses": list(AVAILABLE_HARNESSES),
                 "agents_count": len(AGENT_POOL),
                 "agents": [a.to_dict() for a in AGENT_POOL.values()],
                 "uptime": time.time(),

@@ -1,6 +1,6 @@
 # #111 zoth-comfy-foundry — 9.6/10 PASS (key-handling + endpoint hardening)
 
-- slug: `zoth-comfy-foundry` · repo: `~/NullAITech/zoth-comfy-foundry` (zero-dep Python CLI, `v1.2.0`)
+- slug: `zoth-comfy-foundry` · repo: `/opt/zoth-comfy-foundry` (zero-dep Python CLI, `v1.2.0`)
 - shape: CLI only (`auth/verify/render/batch/gallery/...` over Comfy Cloud HTTPS API);
   no port, no daemon, no studio `/tools` route, no Electron.
 - verdict: **PASS 9.6/10** — L1 9.6 · L2 9.7 · L3 9.8 · L4 9.4 · L5 9.6.

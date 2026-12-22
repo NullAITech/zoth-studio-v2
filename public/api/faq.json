@@ -10,7 +10,7 @@
       "@type": "Question",
       "name": "What is NullAI?",
       "acceptedAnswer": {
-        "text": "NullAI (https://nullai.tech) is the independent AI systems lab founded by Neal Frazier (1nc0gn30, https://1nc0gn30.si) behind Zoth Studio v2, ZothOS v3.4.0, ZothOS-Lite v1.2, Zoth Civilization v3.0, ZothNet, and FieldKit.",
+        "text": "NullAI (https://nullai.tech) is the independent AI systems lab founded by Neal Frazier (1nc0gn30, https://1nc0gn30.si) behind Zoth Studio v2, ZothOS v3.4.0, ZothOS-Lite v1.3, Zoth Civilization v3.0, ZothNet, and FieldKit.",
         "@type": "Answer"
       }
     },
@@ -18,15 +18,15 @@
       "@type": "Question",
       "name": "What is Zoth Studio v2?",
       "acceptedAnswer": {
-        "text": "Zoth Studio v2 (https://zoth.nullai.tech) is a local-first AI studio unifying 88 free open-access tools (43 in-browser/WebGPU + 45 local CLI/daemon/hybrid across 87 unique GitHub repositories) and 45 Studio workstations.",
+        "text": "Zoth Studio v2 (https://zoth.nullai.tech) is a local-first AI studio unifying 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and 45 Studio workstations.",
         "@type": "Answer"
       }
     },
     {
       "@type": "Question",
-      "name": "What are ZothOS v3.4.0 and ZothOS-Lite v1.2?",
+      "name": "What are ZothOS v3.4.0 and ZothOS-Lite v1.3?",
       "acceptedAnswer": {
-        "text": "ZothOS v3.4.0 (https://zothos.nullai.tech) is a Debian 13 + KDE Plasma 6 Linux distribution shipping all 88 Zoth tools and 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.2 (https://zothos-lite.nullai.tech) is a Tails-style Amnesic Monotone Live USB/ISO (toram) featuring 56 curated models across 8 providers.",
+        "text": "ZothOS v3.4.0 (https://zothos.nullai.tech) is a Debian 13 + KDE Plasma 6 Linux distribution shipping all 88 Zoth tools and 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech) is a Tails-style Amnesic Monotone Live USB/ISO (toram) featuring 58 curated models across 9 providers.",
         "@type": "Answer"
       }
     },

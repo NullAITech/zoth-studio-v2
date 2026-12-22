@@ -1,6 +1,6 @@
 # #104 zoth-bolt — 9.7/10 PASS (Host/Origin/POST-guard hardening)
 
-- slug: `zoth-bolt` · repo: `~/NullAITech/zoth-bolt` (bolt.diy fork, package `3.0.0`)
+- slug: `zoth-bolt` · repo: `/opt/zoth-bolt` (bolt.diy fork, package `3.0.0`)
 - audited surface: `server.py` standalone API server; live `:5173` is the Remix
   vite:dev daemon (PID 2029, standing — never touched; all proof on ephemeral `:18099`)
 - verdict: **PASS 9.7/10** — L1 9.7 · L2 9.7 · L3 9.8 · L4 9.7 · L5 9.6.

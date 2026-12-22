@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 
 import {
   ENVGUARD_VERSION,
@@ -24,7 +24,19 @@ import {
   vaultEncrypt,
 } from '../src/utils/envguardEngine.js';
 
-const ENVGUARD_SRC = path.join(os.homedir(), 'NullAITech', 'envguard-secrets-vault', 'src');
+function resolveEnvguardSrc() {
+  const explicit = (process.env.ENVGUARD_SRC || '').trim();
+  if (explicit) return explicit;
+  const dev = (process.env.ZOTH_DEV_ROOT || '/mnt/zoth-dev').trim() || '/mnt/zoth-dev';
+  const cands = [
+    path.join(dev, 'envguard-secrets-vault', 'src'),
+    '/opt/envguard-secrets-vault/src',
+  ];
+  return cands.find((cand) => fs.existsSync(path.join(cand, 'envguard_secrets_vault'))) || '';
+}
+
+const ENVGUARD_SRC = resolveEnvguardSrc();
+const HAS_ENVGUARD_PY = Boolean(ENVGUARD_SRC);
 
 test('version and 11 real MCP tools match canonical backend', () => {
   assert.equal(ENVGUARD_VERSION, '2.6.0');
@@ -76,7 +88,7 @@ test('AES-256-CTR-HMAC-SHA256 roundtrip (JSON & armor) + tamper detection', asyn
   await assert.rejects(() => vaultDecrypt(enc.json_string, 'wrong-password'), /Authentication failed/);
 });
 
-test('exact byte-for-byte cross-platform crypto interop between JS WebCrypto and Python mcp_server', async () => {
+test('exact byte-for-byte cross-platform crypto interop between JS WebCrypto and Python mcp_server', { skip: !HAS_ENVGUARD_PY }, async () => {
   // Multi-block payload (> 16 bytes) specifically tests 128-bit CTR counter increment parity!
   const multiBlock = Array.from({ length: 10 }, (_, i) => `SECRET_KEY_${i}=value_block_${i}_abcdefghijklmnop`).join('\n') + '\n';
   const pass = 'InteropMasterPass!2026';
@@ -144,6 +156,7 @@ test('Shamir GF(256) split, combine, tamper rejection, and Python interop', asyn
   await assert.rejects(() => shamirCombine([split.shares[0], tampered, split.shares[2]]), /Share checksum mismatch/);
 
   // Cross-interop: JS shares reconstructed by Python shamir_quorum
+  if (!HAS_ENVGUARD_PY) return;
   const pySecret = execFileSync(
     'python3',
     [

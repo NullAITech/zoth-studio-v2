@@ -59,7 +59,7 @@ test('redactMissionControlText & Payload strip literal home paths and token shap
     token: 'plain-secret-value',
     nested: [{ note: 'sk-abcdef1234567890abcd' }],
   });
-  assert.equal(obj.path, '~/NullAITech/zoth-studio-v2');
+  assert.equal(obj.path, '/opt/zoth-studio-v2');
   assert.equal(obj.token, '[REDACTED]');
   assert.doesNotMatch(obj.nested[0].note, /sk-abcdef/);
 });

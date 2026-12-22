@@ -1,6 +1,6 @@
 # #098 zoth-agent-app — 9.7/10 PASS (v3.6.0 shell-injection + XSS hardened)
 
-- slug: `zoth-agent-app` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-agent-app`
+- slug: `zoth-agent-app` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-agent-app`
   (synced to live `/opt/zoth-agent-app/`; `tests/` stays repo-only to keep the OS image lean)
 - version: `3.6.0` · shape: Electron desktop OS app, on-demand via desktop launcher —
   no standing port, no daemon, no studio `/tools` route (correctly absent from

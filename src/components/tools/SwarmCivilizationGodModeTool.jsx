@@ -66,8 +66,8 @@ const ALL_AGENTS = PANTHEON_RINGS.flatMap((r, rIdx) =>
 );
 
 const HARNESS_OPTIONS = [
-  { id: 'agy', label: 'Antigravity (Agy)', badge: 'claude-opus-4-6-thinking' },
-  { id: 'hermes-agent', label: 'Hermes Agent (Nous Portal + Custom)', badge: 'nousresearch/hermes-4-70b' },
+  { id: 'hermes-agent', label: 'Hermes Agent · Cloud', badge: 'nousresearch/hermes-4-70b' },
+  { id: 'agy', label: 'AGY · Cloud', badge: 'gemini-2.5-pro' },
   { id: 'codex', label: 'OpenAI Codex CLI', badge: 'gpt-5.3-codex' },
   { id: 'claude-code', label: 'Claude Code CLI', badge: 'claude-sonnet-4-6' },
   { id: 'opencode', label: 'OpenCode CLI', badge: 'opencode/big-pickle' },
@@ -77,8 +77,8 @@ const HARNESS_OPTIONS = [
 
 const DEFAULT_HARNESS_MODELS = {
   agy: [
-    'claude-opus-4-6-thinking', 'claude-opus-4-5-thinking', 'claude-sonnet-4-6',
-    'claude-sonnet-4-5', 'claude-haiku-4-5', 'gemini-2.5-pro', 'gemini-2.5-flash',
+    'gemini-2.5-pro', 'claude-opus-4-6-thinking', 'claude-opus-4-5-thinking', 'claude-sonnet-4-6',
+    'claude-sonnet-4-5', 'claude-haiku-4-5', 'gemini-2.5-flash',
     'gemini-2.5-flash-lite', 'gemini-3-pro', 'gemini-3-flash', 'gpt-4o', 'o3', 'o4-mini',
   ],
   'hermes-agent': [
@@ -182,7 +182,7 @@ export default function SwarmCivilizationGodModeTool({ tool }) {
     Object.fromEntries(
       ALL_AGENTS.map((a) => [
         a.index,
-        a.index % 2 === 0 ? 'agy' : 'hermes-agent',
+        a.index % 2 === 0 ? 'hermes-agent' : 'agy',
       ])
     )
   );
@@ -190,7 +190,7 @@ export default function SwarmCivilizationGodModeTool({ tool }) {
   const [paneModels, setPaneModels] = useState(() =>
     Object.fromEntries(
       ALL_AGENTS.map((a) => {
-        const h = a.index % 2 === 0 ? 'agy' : 'hermes-agent';
+        const h = a.index % 2 === 0 ? 'hermes-agent' : 'agy';
         return [a.index, DEFAULT_HARNESS_MODELS[h][0]];
       })
     )
@@ -203,7 +203,7 @@ export default function SwarmCivilizationGodModeTool({ tool }) {
         a.index,
         [
           `[${a.paneId}] session attached · role="${a.role}" · pwd=${a.pwd}`,
-          `[${a.paneId}] harness ready -> ${a.index % 5 === 0 ? 'zoth-egregore (:8147)' : 'hermes x deepseek/deepseek-v4.1-flash'}`,
+          `[${a.paneId}] harness ready -> ${a.index % 2 === 0 ? 'Hermes Agent cloud' : 'AGY cloud'} (${DEFAULT_HARNESS_MODELS[a.index % 2 === 0 ? 'hermes-agent' : 'agy'][0]})`,
           `[${a.paneId}] heartbeat ACK · PBFT view=14 · Neuro-Memory(:8094)=ONLINE`,
         ],
       ])
@@ -249,7 +249,7 @@ export default function SwarmCivilizationGodModeTool({ tool }) {
   );
 
   const selectedAgent = ALL_AGENTS[selectedIdx] || ALL_AGENTS[0];
-  const selectedHarnessId = paneHarnesses[selectedAgent.index] || 'agy';
+  const selectedHarnessId = paneHarnesses[selectedAgent.index] || 'hermes-agent';
   const availableModels = useMemo(() => {
     const raw = harnessModelsMap[selectedHarnessId] || DEFAULT_HARNESS_MODELS[selectedHarnessId] || ['default'];
     return raw.map((m) => (typeof m === 'string' ? { id: m, label: m } : m));
@@ -373,7 +373,7 @@ export default function SwarmCivilizationGodModeTool({ tool }) {
         ? ALL_AGENTS.filter((a) => !faultSet.has(a.index))
         : [selectedAgent];
       targets.forEach((ag) => {
-        const hId = paneHarnesses[ag.index] || 'agy';
+        const hId = paneHarnesses[ag.index] || 'hermes-agent';
         const mId = paneModels[ag.index] || selectedModelId;
         const lines = [...(next[ag.index] || [])];
         lines.push(`[${stamp}] $ ${trimmed}`);

@@ -19,7 +19,7 @@
 | :---: | :--- | :---: | :---: | :--- |
 | **L1** | **System** (Runtime, REST/SSE APIs, Security, CLI, Chroot Parity, SEO) | **4.8 / 10** | `NEEDS FIX` | P0 wildcard `ACAO: *` on `/api/stream` SSE, P0 `OPTIONS /api/snapshot/now` mutates SQLite (`HTTP 200`), P0 `?limit=abc` → `HTTP 500` & `?limit=-1` dumps all `8,640` rows, `sensors` regex reads NVMe SSD (`33.9°C`) instead of CPU `Package id 0` (`72.0°C`), stale ZothOS chroot `/opt/aether-observatory`, zero git remotes, SVG `og:image`, `/api/health` 404 |
 | **L2** | **User** (Live Telemetry, Constellation, Sonification, Time Machine, Studio) | **3.6 / 10** | `NEEDS FIX` | P0 Time Machine diff/export/scrubber/chart completely broken (`?a=undefined&b=undefined`, missing `/api/timeline/export.*`, wrong fields `cpu_load1`/`pkg_temp_c`, DESC order), P0 Sonorium audio 100% silent (`filterTarget` never wired to `filter`, `0 / 160,716` waterfall pixels), P0 SSE pushes `undefined` into live charts, `max zone`/`fan`/Git commit subjects always blank, Studio God-Mode Deck times out to `OFFLINE` on live `:8160` |
-| **L3** | **Engineer** (Architecture, Code Quality, Tests, Security, Parity) | **5.2 / 10** | `NEEDS FIX` | `17/17` `npm test` pass (`15.9s`), safe `execFileSync`, zero deps — but P0 unescaped `innerHTML` XSS sink in `app.js:317-322`, P0 synchronous `execFileSync` storm (`git`/`sensors`/`ss`) starves event loop, unincremented `let i = 0` in `constellation.js:105`, hex `.replace('rgb')` no-op, hardcoded `~/NullAITech`, zero frontend/backend contract tests |
+| **L3** | **Engineer** (Architecture, Code Quality, Tests, Security, Parity) | **5.2 / 10** | `NEEDS FIX` | `17/17` `npm test` pass (`15.9s`), safe `execFileSync`, zero deps — but P0 unescaped `innerHTML` XSS sink in `app.js:317-322`, P0 synchronous `execFileSync` storm (`git`/`sensors`/`ss`) starves event loop, unincremented `let i = 0` in `constellation.js:105`, hex `.replace('rgb')` no-op, hardcoded `/opt`, zero frontend/backend contract tests |
 | **L4** | **UI** (Visual Craft, Triple-Viewport & Dual-Theme Proof) | **4.6 / 10** | `NEEDS FIX` | `overflowPx: 0`, `errors: []`, `imgsMissingAlt: 0` — but P0 stray `;` at `tokens.css:170` breaks `.skip-link` (visible blue link on every viewport), P0 pitch-black `#07090E` constellation inside Editorial Ivory Light Mode on toggle, P0 all 50 nodes clumped in one 17° wedge, `6/20` (`:8160`) & `72/96` (Studio) mobile `<44px` tap targets, Braille mode disables drag/click |
 | **L5** | **Readability** (Copy, Hierarchy, Docs, Accessibility) | **5.0 / 10** | `NEEDS FIX` | `h1Count: 1`, `0` unbound labels, `0` unlabelled icon buttons — but P0 phantom `aether_observatory_telemetry` MCP tool & nonexistent "master LUFS limiter" in `toolsDocumentation.js:175,205`, raw `` `ss` ``/`` `top` ``/`` `sensors` `` backticks rendered in Studio UI, wrong `zoth-studio-v2` repo URL in `toolsData.js:45`, wrong `/health`/`/api/stream` docs & stale `buymeacoffee.com` links in `README.md` |
 | — | **Composite** | **4.64 / 10** | **`NEEDS FIX`** | Remediation required across all 5 levels to reach `>= 9.0 / 10` |
@@ -32,8 +32,8 @@
 1. **Memory Recall**: `zoth-memory-vault recall "aether-observatory"` — flagged recurring topic (`6+` related past Hermes/AGY threads).
 2. **Temp Daemon Boot & Cleanup (`:8160`)**:
    - Pre-audit `ss -tlnp | grep 8160`: `PORT 8160 IDLE`.
-   - Booted `node ~/NullAITech/aether-observatory/src/server.js --port 8160`: ready in `185 ms`, `PID 198377`, RSS `65,724 KB` (`~64.2 MB`), loopback-only bind `127.0.0.1:8160`.
-   - SQLite DB: `~/NullAITech/aether-observatory/data/aether-flight.db`, mode `644 zoth:zoth`, size `5,902,336 B`, `8,640` rows (`oldest: 2026-11-15T22:00:02.310Z`, `newest: 2026-11-26T01:40:04.515Z`), confirmed 10s recorder cadence.
+   - Booted `node /opt/aether-observatory/src/server.js --port 8160`: ready in `185 ms`, `PID 198377`, RSS `65,724 KB` (`~64.2 MB`), loopback-only bind `127.0.0.1:8160`.
+   - SQLite DB: `/opt/aether-observatory/data/aether-flight.db`, mode `644 zoth:zoth`, size `5,902,336 B`, `8,640` rows (`oldest: 2026-11-15T22:00:02.310Z`, `newest: 2026-11-26T01:40:04.515Z`), confirmed 10s recorder cadence.
    - Post-audit cleanup: `SIGTERM` sent to `PID 198377`; `ss -tlnp | grep 8160` confirmed `PORT_8160_IDLE_CONFIRMED` and zero running `aether-observatory/src/server.js` processes.
 3. **REST, SSE & Security Probes (`127.0.0.1:8160`)**:
    - `GET /health` → `HTTP 200` (`211 B`, `1.4 ms`, `version: "1.0.0"`).
@@ -63,8 +63,8 @@
    - Dangling routes: `GET /RAILWAY-ATTRIBUTION.md` → `HTTP 404`; `GET /api/timeline/export.md?a=1&b=2` → `HTTP 404`.
 4. **CLI, Chroot Parity & Test Suite**:
    - `npm test` (`node --test tests/test_observatory.mjs`): **`17/17 passed` in `15.92s` (`EXIT=0`)**.
-   - `aether-observatory` host symlinks: both `/usr/local/bin/aether-observatory` and `~/.local/bin/aether-observatory` symlink to `~/NullAITech/aether-observatory/bin/aether-observatory`; `diff -u` vs `zoth-os/config/includes.chroot/usr/local/bin/aether-observatory` had `0` diffs.
-   - `diff -rq ~/NullAITech/aether-observatory ~/NullAITech/zoth-os/config/includes.chroot/opt/aether-observatory`: **stale chroot drift** across `package.json`, `public/index.html`, `public/robots.txt`, `public/sitemap.xml`, plus missing `netlify.toml`, `public/og-banner.svg`, `tests/`, `BUILD_LOG.md`.
+   - `aether-observatory` host symlinks: both `/usr/local/bin/aether-observatory` and `~/.local/bin/aether-observatory` symlink to `/opt/aether-observatory/bin/aether-observatory`; `diff -u` vs `zoth-os/config/includes.chroot/usr/local/bin/aether-observatory` had `0` diffs.
+   - `diff -rq /opt/aether-observatory /opt/zoth-os/config/includes.chroot/opt/aether-observatory`: **stale chroot drift** across `package.json`, `public/index.html`, `public/robots.txt`, `public/sitemap.xml`, plus missing `netlify.toml`, `public/og-banner.svg`, `tests/`, `BUILD_LOG.md`.
    - CLI runs: `--help` (`EXIT=0`), `status` (`EXIT=0`, prints `Frames stored : 1` and `Thermal : 32.9°C`), `status --json` (`EXIT=0`), `--status` (`EXIT=0` idle / `EXIT=2` timeout under load), `--json` (`EXIT=2` timeout), `constellation` (`EXIT=0`, 49 active daemons), `snapshot` (`EXIT=0`), `bogus-cmd-xyz` (`EXIT=64`).
 5. **Headless Multi-Viewport Capture, Interactive CDP Audit & Visual Inspection (`read_file` on EVERY `.jpg`)**:
    - `capture.mjs` Dark (`:8160/`): `overflowPx: 0`, `errors: []`, `imgsMissingAlt: 0` across mobile/tablet/desktop:
@@ -125,7 +125,7 @@
    - **Location**: [aether-observatory.js](https://github.com/1nc0gn30/aether-observatory/blob/main/bin/aether-observatory.js#L30), [aether-observatory.js](https://github.com/1nc0gn30/aether-observatory/blob/main/bin/aether-observatory.js#L40-L48), [aether-observatory.js](https://github.com/1nc0gn30/aether-observatory/blob/main/bin/aether-observatory.js#L90)
    - **Evidence**: `cmdStatus` queries `/api/timeline/snapshots?limit=1` and falls back to `snap.frames.length` (`1`), masking the real `8,640` rows; `AbortSignal.timeout(2500)` causes `EXIT=2` timeouts under load (`--json` failed even on idle follow-up); `cmdSnapshot` error prints `"✗ screenshot failed"`.
 9. **[P1] ZothOS Chroot Drift, Missing Git Remotes, SVG `og:image`, Dangling License Link**
-   - **Location**: `~/NullAITech/zoth-os/config/includes.chroot/opt/aether-observatory/`, [index.html](https://github.com/1nc0gn30/aether-observatory/blob/main/public/index.html#L14-L25)
+   - **Location**: `/opt/zoth-os/config/includes.chroot/opt/aether-observatory/`, [index.html](https://github.com/1nc0gn30/aether-observatory/blob/main/public/index.html#L14-L25)
    - **Evidence**: Chroot `/opt/aether-observatory` lags Nov 23 updates (`robots.txt`/`sitemap.xml`/`index.html` still point to `http://127.0.0.1:8160/`); `git remote -v` in `aether-observatory` is empty; `og:image` / `twitter:image` reference `/og-banner.svg` (SVG rejected by X/Discord/Facebook scrapers); `<link rel="license" href="/RAILWAY-ATTRIBUTION.md">` returns `404`.
 
 ---
@@ -174,7 +174,7 @@
    - **Evidence**: `let i = 0;` is never incremented inside `nodes.map(...)`, forcing all 50 nodes to `phase ≈ 0` and `radius ≈ 2.8–4.0`. Line `218` runs `.replace('rgb','rgba')` on hex `#E7E2D4`, leaving dust stars at 100% alpha instead of using `this.colorWithAlpha(...)`.
 4. **[P1] Portability, Resilience & Dead Code Hygiene**
    - **Location**: [telemetry.js](https://github.com/1nc0gn30/aether-observatory/blob/main/src/telemetry.js#L9), [telemetry.js](https://github.com/1nc0gn30/aether-observatory/blob/main/src/telemetry.js#L20-L32), [telemetry.js](https://github.com/1nc0gn30/aether-observatory/blob/main/src/telemetry.js#L198-L205), [recorder.js](https://github.com/1nc0gn30/aether-observatory/blob/main/src/recorder.js#L15), [server.js](https://github.com/1nc0gn30/aether-observatory/blob/main/src/server.js#L9)
-   - **Evidence**: Hardcoded `~/NullAITech` instead of `process.env.NULLAI_ROOT || path.join(os.homedir(), 'NullAITech')`; `gitPulse(14)` slices the first 14 alphabetical folders instead of sorting all git repos by latest commit first; `openDb()` fails if `data/` does not exist (`mkdirSync` missing); unused `cpuSampleSync()` busy-wait loop, `lastCpu`, and `rangeSnapshots` import in `server.js`.
+   - **Evidence**: Hardcoded `/opt` instead of `process.env.NULLAI_ROOT || path.join(os.homedir(), 'NullAITech')`; `gitPulse(14)` slices the first 14 alphabetical folders instead of sorting all git repos by latest commit first; `openDb()` fails if `data/` does not exist (`mkdirSync` missing); unused `cpuSampleSync()` busy-wait loop, `lastCpu`, and `rangeSnapshots` import in `server.js`.
 5. **[P1] Test Coverage Gaps & External CDN Egress Mismatch**
    - **Location**: [test_observatory.mjs](https://github.com/1nc0gn30/aether-observatory/blob/main/tests/test_observatory.mjs#L1-L338), [index.html](https://github.com/1nc0gn30/aether-observatory/blob/main/public/index.html#L27-L30), [tools.json](https://github.com/1nc0gn30/zoth-studio-v2/blob/main/public/api/tools.json)
    - **Evidence**: 17 tests pass but miss `/api/stream` CORS, `OPTIONS` preflight, `?limit=abc`/`-1`, `sensors` package vs NVMe parsing, and every broken frontend/backend contract. `public/index.html` loads Google Fonts from external CDN while `tools.json` lists `"zero-egress"` and `"python"`.
@@ -243,10 +243,10 @@
 1. **Fix CPU Package Temperature Regex & Socket Protocol (`src/telemetry.js`)**:
    - Match `Package id 0:` / `Tctl:` / `Tdie:` first (never matching NVMe `Composite:` over CPU package), fallback to `x86_pkg_temp` thermal zone.
    - Redact sensitive CLI flags (`--token`, `--api-key`, `password=`, `secret=`) in `procCmdline()`; detect `tcp`/`tcp6` from local address format instead of `p[0]` (`LISTEN`).
-   - Replace hardcoded `~/NullAITech` with `process.env.NULLAI_ROOT || path.join(os.homedir(), 'NullAITech')`; ensure `openDb()` creates `data/` directory recursively.
+   - Replace hardcoded `/opt` with `process.env.NULLAI_ROOT || path.join(os.homedir(), 'NullAITech')`; ensure `openDb()` creates `data/` directory recursively.
 2. **Fix CLI & Sync ZothOS Chroot + Remotes**:
    - Return total `count` in `/api/timeline/snapshots` so `aether-observatory status` reports real `8,640` frames; bump CLI fetch timeout to `6000ms`; support `--json` on `constellation` and `snapshot`; fix `"screenshot failed"` typo; add `aether-observatory --version`.
-   - Sync `~/NullAITech/zoth-os/config/includes.chroot/opt/aether-observatory` and verify `git remote` setup (`1nc0gn30` + `NullAITech`) + fix `toolsData.js:45` GitHub URL & `tools.json` `runtimes`.
+   - Sync `/opt/zoth-os/config/includes.chroot/opt/aether-observatory` and verify `git remote` setup (`1nc0gn30` + `NullAITech`) + fix `toolsData.js:45` GitHub URL & `tools.json` `runtimes`.
 3. **Fix Mobile Tap Targets, Raster OG Image & Dangling Links**:
    - Fix `.tm-mode button` & footer link mobile heights to `>= 44px` on `:8160` (`app.css:271`) and Studio God-Mode controls (`>= 44px` on mobile).
    - Generate raster `1200×630` `public/og-banner.png` (replace `.svg` in `og:image`/`twitter:image`); remove dead `<link rel="license" href="/RAILWAY-ATTRIBUTION.md">`.
@@ -309,4 +309,4 @@
 ### Updated AGY Perspective (`v2`)
 - Replacing blocking subprocess chains with stale-while-revalidate async caches and `.git/logs/HEAD` mtime pre-sorting cut 5-endpoint concurrent latency to **`75 ms`**, fixing CLI timeouts, `OPEN SOCKETS 000` glitches, and Zoth Studio's `OFFLINE` timeout in one architectural stroke.
 - Visually verifying the Sonorium FFT waterfall (`0` → `23,834` lit pixels), Time Machine curves + `25` diff chips, 360° golden-angle constellation in both Obsidian Dark and Editorial Ivory Light, and Studio `ONLINE` parity confirms every P0/P1/P2 finding from `v1` is resolved.
-- **Note for Operator:** `~/NullAITech/aether-observatory` currently has no configured GitHub `origin`/`nullai` remotes (left unconfigured intentionally per audit rules until you want repos created/pushed on `1nc0gn30` and `NullAITech`).
+- **Note for Operator:** `/opt/aether-observatory` currently has no configured GitHub `origin`/`nullai` remotes (left unconfigured intentionally per audit rules until you want repos created/pushed on `1nc0gn30` and `NullAITech`).

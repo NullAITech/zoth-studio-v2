@@ -1,7 +1,7 @@
 # #141 `zoth-osint` — Domain Intel OSINT Scout (`osint-scout-skill`, `:8149`)
 
 - **Roster:** `#141` · Tool (CLI/Daemon) · `:8149` · on-demand ·
-  repo `~/NullAITech/osint-scout-skill` (interface port in the roster is the
+  repo `/opt/osint-scout-skill` (interface port in the roster is the
   product port; the server itself defaults to `:8085`, `--port`-overridable —
   recorded here so the next audit doesn't re-derive it)
 - **Stack:** stdlib Python server (loopback-guarded recon API), static recon

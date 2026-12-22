@@ -1143,7 +1143,7 @@ console.log(JSON.stringify(data, null, 2));`;
         <SovereignCodeBlock
           title="SHOPIFY-CONNECTOR LOCAL CLI (:8113)"
           badge="LOCAL TOKEN"
-          code={`# Check local Shopify connector & MCP tool registration\nshopify-connector status\n\n# Launch loopback workbench on http://127.0.0.1:8113 (reads ~/.config/zothos/shopify.env)\ncd ~/NullAITech/shopify-connector && python3 server.py --port 8113`}
+          code={`# Check local Shopify connector & MCP tool registration\nshopify-connector status\n\n# Launch loopback workbench on http://127.0.0.1:8113 (reads ~/.config/zothos/shopify.env)\ncd /opt/shopify-connector && python3 server.py --port 8113`}
           filename="shopify-connector.sh"
           accent={ACCENT_RAW}
         />

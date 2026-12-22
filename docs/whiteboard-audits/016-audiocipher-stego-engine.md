@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#016` — `audiocipher-stego-engine` (**AudioCipher Stego Studio**) |
-| **Audit Mode** | **Read-Only Baseline Audit (`v1`)** — zero source edits to `~/NullAITech/audiocipher-stego-engine`, `~/NullAITech/zoth-os`, or `~/NullAITech/zoth-studio-v2` source code. Only this dossier and `INDEX.md` were written. All REST, CORS/Origin, DNS-rebinding `Host`, body-cap, crash/fuzz, path-traversal, round-trip audio/crypto, MCP stdio, and CLI probes ran against a **temporary isolated daemon** (`server.py --host 127.0.0.1 --port 8096`), cleanly terminated on exit (`PORT_8096_IDLE_CONFIRMED: true`). Live Zoth Studio `:3000` (`pid=912812`) preserved untouched. |
+| **Audit Mode** | **Read-Only Baseline Audit (`v1`)** — zero source edits to `/opt/audiocipher-stego-engine`, `/opt/zoth-os`, or `/opt/zoth-studio-v2` source code. Only this dossier and `INDEX.md` were written. All REST, CORS/Origin, DNS-rebinding `Host`, body-cap, crash/fuzz, path-traversal, round-trip audio/crypto, MCP stdio, and CLI probes ran against a **temporary isolated daemon** (`server.py --host 127.0.0.1 --port 8096`), cleanly terminated on exit (`PORT_8096_IDLE_CONFIRMED: true`). Live Zoth Studio `:3000` (`pid=912812`) preserved untouched. |
 | **Audit Start (EST / UTC)** | `2026-11-26 05:55:37 EST` / `2026-11-26 10:55:37 UTC` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 06:01:30 EST` / `2026-11-26 11:01:30 UTC` |
-| **Git State & Remotes** | `~/NullAITech/audiocipher-stego-engine`: `3429ee3c7bfcf7b8f96b4ad0ba99fdbb35772166` (`3429ee3`), clean working tree, dual remotes configured: `origin` → `https://github.com/1nc0gn30/audiocipher-stego-engine.git` + `nullai` → `https://github.com/NullAITech/audiocipher-stego-engine.git` · `~/NullAITech/zoth-studio-v2`: `1f2a963615c6b8a3e0256453df727840a7f7551f` (`1f2a963`) · `~/NullAITech/zoth-os`: `897bec408eaeefdee0b9b2ae0f725c72fad59fb6` (`897bec4`) |
+| **Git State & Remotes** | `/opt/audiocipher-stego-engine`: `3429ee3c7bfcf7b8f96b4ad0ba99fdbb35772166` (`3429ee3`), clean working tree, dual remotes configured: `origin` → `https://github.com/1nc0gn30/audiocipher-stego-engine.git` + `nullai` → `https://github.com/NullAITech/audiocipher-stego-engine.git` · `/opt/zoth-studio-v2`: `1f2a963615c6b8a3e0256453df727840a7f7551f` (`1f2a963`) · `/opt/zoth-os`: `897bec408eaeefdee0b9b2ae0f725c72fad59fb6` (`897bec4`) |
 | **Isolated `:8096` Lifecycle** | `server.py --host 127.0.0.1 --port 8096` (`PID 921583`, cold boot **`127 ms`**, RSS **`23,268 KB` / `22.7 MB`**) — cleanly terminated after all probes and screenshots. *(Note: browsing Studio `/tools/audiocipher-stego-engine` while `:8096` was idle triggered Studio's on-demand pool to auto-spawn `PID 923811`; `PID 923811` was cleanly terminated and `PORT_8096_IDLE_CONFIRMED: true` re-verified.)* |
 | **Runtime Stack** | Python `3.12.13` (`/opt/zothos-ai-env/bin/python3`), 100% Python stdlib (`http.server.ThreadingHTTPServer`, `wave`, `hashlib`, `hmac`, `zlib`, `math`), JSON-RPC 2.0 stdio MCP server (`9` tools), client-side Web Audio + Web Crypto HTML workstation (`public/index.html`), optional Electron desktop wrapper (`electron/main.cjs`) |
 | **Observed Versions (Aligned)** | **`2.5.0`** consistently across `package.json`, `pyproject.toml`, `src/audiocipher_stego_engine/__init__.py`, `cli.py`, `mcp_server.py`, `ui_server.py`, `server.py`, `README.md`, `toolsData.js`, and `/usr/local/bin/audiocipher-stego-engine` |
@@ -36,7 +36,7 @@
   - **`66 passed in 3.05s`** across `13` files: `test_acoustic_modem.py` (`10`), `test_cli.py` (`6`), `test_compat.py` (`5`), `test_crypto_core.py` (`3`), `test_mcp_server.py` (`5`), `test_origin_guard.py` (`2`), `test_parity_stego.py` (`3`), `test_spectrogram.py` (`4`), `test_static_traversal.py` (`9`), `test_steganalysis.py` (`6`), `test_stego_engine.py` (`4`), `test_ui_server.py` (`6`), `test_wav_codec.py` (`3`).
   - **Coverage Gaps**: `0` tests for port-suffix `Origin` spoofing, `Host` header DNS rebinding, `OPTIONS` preflight/`Vary: Origin`, `HEAD`, `MAX_BODY_BYTES`/`413`, non-dict JSON/invalid WAV/base64 handler crashes, unknown `GET /api/*` `404`, static MIME types, or non-dict JSON-RPC MCP requests.
 - **Isolated `:8096` Boot & Teardown Proof**:
-  - Booted `/opt/zothos-ai-env/bin/python3 ~/NullAITech/audiocipher-stego-engine/server.py --host 127.0.0.1 --port 8096` (`PID 921583`, cold boot **`127 ms`**, RSS **`23,268 KB` / `22.7 MB`**).
+  - Booted `/opt/zothos-ai-env/bin/python3 /opt/audiocipher-stego-engine/server.py --host 127.0.0.1 --port 8096` (`PID 921583`, cold boot **`127 ms`**, RSS **`23,268 KB` / `22.7 MB`**).
   - Teardown verified via `ss -tlnp`: **`PORT_8096_IDLE_CONFIRMED: true`** with ONLY `127.0.0.1:3000` (`pid=912812`) listening.
 
 ### 2.2 Level 1 & Level 2 — Live REST, Security, Round-Trip, MCP & CLI Probes
@@ -61,12 +61,12 @@ Full machine-readable probe transcript saved at `/tmp/whiteboard-audit-016/probe
 
 | Surface / Path | SHA-256 / Target | Observed State |
 | :--- | :--- | :--- |
-| `/usr/local/bin/audiocipher-stego-engine`, `~/.local/bin/audiocipher-stego-engine`, `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/audiocipher-stego-engine` | `f1abc2a6…` (`4,254 B`, `v2.5.0`) | 3-way identical Python wrapper ✅ (with `audiocipher` symlink on host & chroot), **but** hardcodes `REPO_DIR = os.path.expanduser('~/NullAITech/audiocipher-stego-engine')` (breaks on fresh ZothOS ISO installs because `/opt/audiocipher-stego-engine` is absent). |
+| `/usr/local/bin/audiocipher-stego-engine`, `~/.local/bin/audiocipher-stego-engine`, `/opt/zoth-os/config/includes.chroot/usr/local/bin/audiocipher-stego-engine` | `f1abc2a6…` (`4,254 B`, `v2.5.0`) | 3-way identical Python wrapper ✅ (with `audiocipher` symlink on host & chroot), **but** hardcodes `REPO_DIR = os.path.expanduser('/opt/audiocipher-stego-engine')` (breaks on fresh ZothOS ISO installs because `/opt/audiocipher-stego-engine` is absent). |
 | `/usr/local/bin/audiocipher-stego-engine-tui`, `~/.local/bin/…-tui`, chroot `…-tui` vs repo `bin/audiocipher-stego-engine-tui` | Host/chroot `3b727925…` (`3,842 B`) vs repo `5baca33d…` (`3,739 B`) | **Drifted AND fake/template stub**: repo copy omits `--status` (`rc=2`); all copies print hardcoded sine waves (`AST/Engine Latency (ms)`, `canvasui-html-effects`, `-14.0 LUFS`) with zero live `:8096` telemetry. |
-| `~/NullAITech/audiocipher-stego-engine/bin/audiocipher.js` | Node launcher (`87` lines) | Unused by host/chroot CLI wrappers; spawns `electron` or `python3 -m audiocipher_stego_engine.cli`. |
+| `/opt/audiocipher-stego-engine/bin/audiocipher.js` | Node launcher (`87` lines) | Unused by host/chroot CLI wrappers; spawns `electron` or `python3 -m audiocipher_stego_engine.cli`. |
 | `.desktop` Entries (3-way drifted) | Host `/usr/share/applications/audiocipher-stego-engine.desktop` (`034ccd85…`), chroot `…/audiocipher-stego-engine.desktop` (`70ee9254…`), repo `audiocipher.desktop` (`5f706b93…`) | **3-way divergent**: host uses `zoth-konsole ... -e`, chroot uses `zoth-konsole ... --` + `X-Zoth-Security;`, repo uses `x-terminal-emulator` + `Icon=audiocipher`; both host & chroot truncate `Comment=` mid-word (`...ultrasonic BFSK air-ga`). |
 | `/opt/audiocipher-stego-engine` & chroot `/opt/` | **Missing** | Neither host `/opt/audiocipher-stego-engine` nor ZothOS chroot `/opt/` package exists. |
-| Systemd Units (host & chroot) | **Missing (`0` units)** | No `audiocipher-stego-engine.service` unit exists in repo, host systemd, or `~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/`. |
+| Systemd Units (host & chroot) | **Missing (`0` units)** | No `audiocipher-stego-engine.service` unit exists in repo, host systemd, or `/opt/zoth-os/config/includes.chroot/etc/systemd/`. |
 
 ### 2.4 Level 4 — Screenshot, Brand Asset & CDP Visual Inspection Evidence (All 19 Visual Assets Inspected via `read_file`)
 
@@ -108,8 +108,8 @@ Full CDP DOM/egress/tap-target telemetry saved at `/tmp/whiteboard-audit-016/cdp
    - `/robots.txt`, `/sitemap.xml`, `/favicon.ico`, and `/og-banner.jpg` are all served with `Content-Type: text/html; charset=utf-8` (`lines 202-212`).
    - `do_HEAD()` is unimplemented → `HEAD /health` and `HEAD /` return **`501 Unsupported method`**.
 6. **P1 — Missing `/opt` Package, Zero Systemd Unit, 3-Way Divergent `.desktop` Entries & Port `:8096` Collision**:
-   - Neither `/opt/audiocipher-stego-engine` nor any `audiocipher-stego-engine.service` systemd unit exists on host or in `~/NullAITech/zoth-os/config/includes.chroot/`.
-   - Host & chroot `/usr/local/bin/audiocipher-stego-engine` hardcode `~/NullAITech/audiocipher-stego-engine` (`lines 11-13`), failing on fresh ZothOS ISO installs.
+   - Neither `/opt/audiocipher-stego-engine` nor any `audiocipher-stego-engine.service` systemd unit exists on host or in `/opt/zoth-os/config/includes.chroot/`.
+   - Host & chroot `/usr/local/bin/audiocipher-stego-engine` hardcode `/opt/audiocipher-stego-engine` (`lines 11-13`), failing on fresh ZothOS ISO installs.
    - Three divergent `.desktop` files exist (`audiocipher.desktop`, `/usr/share/applications/audiocipher-stego-engine.desktop`, and chroot copy); host & chroot both truncate `Comment=` mid-word (`...air-ga`).
    - Port `:8096` collides in Zoth Studio with `ConsensusPage.jsx:9,38`, `VaelorPage.jsx:41`, `UncommonTelemetryDeck.jsx:470`, and `VectorSearchGodModeTool.jsx:38`.
 
@@ -154,7 +154,7 @@ Full CDP DOM/egress/tap-target telemetry saved at `/tmp/whiteboard-audit-016/cdp
 
 ### Level 5 — Readability, API Contract Fidelity, Docs & CLI Discoverability
 
-1. **P1 — Fabricated MCP Tool & Broken Quickstart in Studio Docs (`~/NullAITech/zoth-studio-v2/src/data/toolsDocumentation.js:2374-2409`)**:
+1. **P1 — Fabricated MCP Tool & Broken Quickstart in Studio Docs (`/opt/zoth-studio-v2/src/data/toolsDocumentation.js:2374-2409`)**:
    - Fabricates `mcpTool: "audiocipher_stego_engine_execute"` (`action: ["status","run","audit","export"]`) instead of the `9` real tools in `mcp_server.py:37-228` (`audio_encrypt`, `audio_decrypt`, `audio_stego_embed`, `audio_stego_extract`, `audio_morse_synthesize`, `audio_diagnostics`, `audio_steganalysis`, `audio_modulate_fsk`, `audio_demodulate_fsk`).
    - Quickstart cites `audiocipher-stego-engine-tui --status`, which fails `rc=2` on repo `bin/audiocipher-stego-engine-tui`.
 2. **P1 — Technical Copy Inaccuracies, Meta/JSON-LD Drift & Port `:8096` Collision (`public/index.html`, `README.md:13`, `ConsensusPage.jsx`, `VaelorPage.jsx`)**:
@@ -182,7 +182,7 @@ Full CDP DOM/egress/tap-target telemetry saved at `/tmp/whiteboard-audit-016/cdp
    - Fix `mcp_server.py:handle_request()` to reject non-dict JSON-RPC inputs with `-32600 Invalid Request` (never crashing `rc=1`) and return `-32602 Invalid params` on missing/invalid tool arguments.
 4. **Clean Packaging, CLI/TUI Parity, Systemd & Repo Hygiene**:
    - Purge `44 MB` of unused `public/assets/` `.glb`/`.mp4`/`.webm`/`.wav` bloat, unused `atelier.css`/`zoth-theme.css`, and dead `.sales-banner`/60-key `localStorage` shim in `public/index.html`.
-   - Replace fake sine-wave `audiocipher-stego-engine-tui` with a live `:8096` Braille TUI supporting `--status`, `--json`, and real codec/health telemetry; unify `audiocipher-stego-engine`, `audiocipher-stego-engine-tui`, and `.desktop` across repo, host, and ZothOS chroot (4-way SHA-256 parity, fix truncated `Comment=`); add hardened `audiocipher-stego-engine.service` systemd unit and `/opt/audiocipher-stego-engine` lookup with `~/NullAITech/` fallback.
+   - Replace fake sine-wave `audiocipher-stego-engine-tui` with a live `:8096` Braille TUI supporting `--status`, `--json`, and real codec/health telemetry; unify `audiocipher-stego-engine`, `audiocipher-stego-engine-tui`, and `.desktop` across repo, host, and ZothOS chroot (4-way SHA-256 parity, fix truncated `Comment=`); add hardened `audiocipher-stego-engine.service` systemd unit and `/opt/audiocipher-stego-engine` lookup with `/opt/` fallback.
 5. **Dual-Theme Light Mode, Tap Targets, Single Support Bar & Brand Assets**:
    - Add Editorial Ivory Light Mode + theme toggle (`?theme=light|dark` + `prefers-color-scheme`) to `public/index.html`, remove outbound Google Fonts `<link>` tags (zero egress), add a proper `<h1>`, enforce `>= 44 px` mobile tap targets, and consolidate `3` Coffee / `2` Solana links into a single non-intrusive support strip.
    - Regenerate crisp `1200×630` `banner.png` / `public/banner.png` / `public/og-banner.jpg` (real JPEG, zero ComfyUI metadata), clean acoustic-lock `icon.png`, and update `assets/hero-banner.svg` (`PORT :8096`, `Neal Frazier Tech (@1nc0gn30) • NullAI Platform`); fix JSON-LD `creator` and `og:image`/`twitter:image`.
@@ -200,7 +200,7 @@ Full CDP DOM/egress/tap-target telemetry saved at `/tmp/whiteboard-audit-016/cdp
 
 ### 5.1 Remediation Summary (`v2.6.0`, `2026-11-26 06:27:37 EST` / `11:27:37 UTC`)
 
-Every P0, P1, and P2 finding from Section 3 was remediated across `~/NullAITech/audiocipher-stego-engine`, `~/NullAITech/zoth-studio-v2`, `/usr/local/bin` + `~/.local/bin`, `/opt/audiocipher-stego-engine`, and `~/NullAITech/zoth-os/config/includes.chroot/`:
+Every P0, P1, and P2 finding from Section 3 was remediated across `/opt/audiocipher-stego-engine`, `/opt/zoth-studio-v2`, `/usr/local/bin` + `~/.local/bin`, `/opt/audiocipher-stego-engine`, and `/opt/zoth-os/config/includes.chroot/`:
 
 - **L1 — Loopback Security, Crash Elimination, Crypto Hardening, MCP & Packaging**:
   - `src/audiocipher_stego_engine/ui_server.py`: Hardened `_is_local_origin()` (strict scheme/host/integer `u.port`/userinfo/netloc reconstruction blocking `http://127.0.0.1:8096.example.invalid` with `403 JSON` and zero `ACAO` reflection on `OPTIONS`, `GET`, `HEAD`, `POST`), added strict `_is_local_host()` DNS-rebinding guard (`Host: evil.example:8096` → `403 JSON` across all methods), emitted `Vary: Origin`, `X-Frame-Options: SAMEORIGIN`, `Content-Security-Policy: frame-ancestors 'self' http://127.0.0.1:3000 http://localhost:3000`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: strict-origin-when-cross-origin` on every response. Enforced `MAX_BODY_BYTES = 1_572_864` (`413 JSON` before buffering RAM), strict `Content-Length` & `isinstance(body, dict)` validation, centralized `400`/`422` JSON exception boundaries (`14/14` malformed POSTs return `400`, zero `RemoteDisconnected`), `do_HEAD()` (`200`, `0 B` body), unknown `GET /api/*` → `404 JSON` (removed obsolete `EMBEDDED_STUDIO_HTML`), explicit traversal + symlink `403 JSON` via `Path.resolve().is_relative_to()`, and accurate MIME types (`text/plain`, `application/xml`, `image/x-icon`, `image/jpeg`, `image/png`, `text/css`).

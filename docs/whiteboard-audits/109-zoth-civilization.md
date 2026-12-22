@@ -1,6 +1,6 @@
 # #109 zoth-civilization — 9.6/10 PASS (Host/CORS/body-cap/proxy hardening)
 
-- slug: `zoth-civilization` · repo: `~/NullAITech/zoth-civilization` (node, 2064-line server)
+- slug: `zoth-civilization` · repo: `/opt/zoth-civilization` (node, 2064-line server)
 - audited surface: `server.js` API + SSE + static `public/` + `main.js` Electron shell;
   no live `:9393` occupant (on-demand — all proof on ephemeral `:18099`)
 - verdict: **PASS 9.6/10** — L1 9.6 · L2 9.7 · L3 9.7 · L4 9.6 · L5 9.5.

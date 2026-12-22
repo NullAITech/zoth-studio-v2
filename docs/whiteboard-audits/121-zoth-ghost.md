@@ -1,6 +1,6 @@
 # #121 zoth-ghost — 9.6/10 PASS (service daemon + hardened unit, untouched)
 
-- slug: `zoth-ghost` · source: `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/zoth-ghost`
+- slug: `zoth-ghost` · source: `/opt/zoth-os/config/includes.chroot/usr/local/bin/zoth-ghost`
   + unit `config/includes.chroot/etc/systemd/system/zoth-ghost.service`
   (both byte-identical to live `/usr/local/bin/zoth-ghost` +
   `/etc/systemd/system/zoth-ghost.service`)

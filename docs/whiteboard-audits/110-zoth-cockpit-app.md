@@ -1,6 +1,6 @@
 # #110 zoth-cockpit-app — 9.7/10 PASS (kill-gate + launch-pin + CSP hardening)
 
-- slug: `zoth-cockpit-app` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-cockpit-app`
+- slug: `zoth-cockpit-app` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-cockpit-app`
   (synced live to `/opt/zoth-cockpit-app/`; `tests/` stays repo-only)
 - version: `2.5.0` → `2.6.0` · shape: Electron desktop OS app, on-demand via desktop launcher —
   no standing port, no daemon, no studio `/tools` route (like #098/#099, correctly absent).

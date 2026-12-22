@@ -84,14 +84,23 @@ export const AI_PROVIDER_CONNECTORS = Object.freeze([
   },
 ]);
 
+/** Cloud agents from Hermes Agent or AGY are what Zoth Studio and ZothOS start on. */
+export const PRIMARY_AGENT_HARNESS_ID = 'hermes';
+export const PRIMARY_CLOUD_HARNESS_IDS = Object.freeze(['hermes', 'agy']);
+
 export const AGENT_HARNESS_CONNECTORS = Object.freeze([
   {
     id: 'hermes',
     name: 'Hermes Agent',
+    vendor: 'Nous Research',
     binary: 'hermes',
     category: 'harness',
+    role: 'primary',
+    execution: 'cloud',
+    servesResults: true,
     configPath: '~/.hermes/config.yaml',
-    description: 'Autonomous local agent gateway with skills, memory, and MCP orchestration.',
+    docsUrl: 'https://hermes-agent.nousresearch.com/ai-agent-hosting',
+    description: 'Cloud agents through Hermes Agent by Nous Research, with skills, memory, and MCP orchestration.',
     recommendedProvider: 'agy-hermes-proxy',
   },
   {
@@ -99,8 +108,11 @@ export const AGENT_HARNESS_CONNECTORS = Object.freeze([
     name: 'Antigravity CLI',
     binary: 'agy',
     category: 'harness',
+    role: 'primary',
+    execution: 'cloud',
+    servesResults: true,
     configPath: '~/.gemini/antigravity-cli/mcp/',
-    description: 'Interactive coding agent runtime with lazy-loaded MCP server directories.',
+    description: 'Cloud agents through the Antigravity CLI, with lazy-loaded MCP server directories.',
     recommendedProvider: 'agy-hermes-proxy',
   },
   {
@@ -108,6 +120,8 @@ export const AGENT_HARNESS_CONNECTORS = Object.freeze([
     name: 'Claude Code CLI',
     binary: 'claude',
     category: 'harness',
+    role: 'available',
+    servesResults: true,
     configPath: '~/.claude.json',
     description: 'Terminal coding agent supporting stdio/SSE MCP servers and custom base URLs.',
     recommendedProvider: 'agy-hermes-proxy',
@@ -117,6 +131,8 @@ export const AGENT_HARNESS_CONNECTORS = Object.freeze([
     name: 'OpenAI Codex CLI',
     binary: 'codex',
     category: 'harness',
+    role: 'available',
+    servesResults: true,
     configPath: '~/.codex/config.toml',
     description: 'TOML-configured terminal coding agent compatible with loopback OpenAI providers.',
     recommendedProvider: 'agy-hermes-proxy',
@@ -126,6 +142,8 @@ export const AGENT_HARNESS_CONNECTORS = Object.freeze([
     name: 'Gemini CLI',
     binary: 'gemini',
     category: 'harness',
+    role: 'available',
+    servesResults: true,
     configPath: '~/.gemini/settings.json',
     description: 'Terminal agent supporting MCP tool registries and local tool execution.',
     recommendedProvider: 'ollama',
@@ -135,6 +153,8 @@ export const AGENT_HARNESS_CONNECTORS = Object.freeze([
     name: 'OpenCode CLI',
     binary: 'opencode',
     category: 'harness',
+    role: 'available',
+    servesResults: true,
     configPath: '~/.config/opencode/config.json',
     description: 'Open-source terminal coding assistant with pluggable local OpenAI providers.',
     recommendedProvider: 'ollama',
@@ -734,6 +754,8 @@ export function filterConnectors(items = [], { status = 'ALL', query = '' } = {}
     const hay = [
       item.id,
       item.name,
+      item.vendor,
+      item.role,
       item.category,
       item.protocol,
       item.transport,
@@ -889,11 +911,12 @@ export function buildConnectorsMarkdownExport(snapshot) {
     '',
     '## Agent Harnesses & CLI Runtimes',
     '',
-    '| Harness | Binary | Status | Sanitized Location |',
-    '| :--- | :--- | :---: | :--- |',
+    '| Harness | Vendor | Role | Binary | Status | Sanitized Location |',
+    '| :--- | :--- | :--- | :--- | :---: | :--- |',
   );
   for (const h of clean.harnesses || []) {
-    lines.push(`| ${h.name} | \`${h.binary}\` | ${h.present ? 'DETECTED' : (h.status || 'MISSING').toUpperCase()} | \`${h.location || '—'}\` |`);
+    const role = h.role === 'primary' ? 'primary' : 'available';
+    lines.push(`| ${h.name} | ${h.vendor || '—'} | ${role} | \`${h.binary}\` | ${h.present ? 'DETECTED' : (h.status || 'MISSING').toUpperCase()} | \`${h.location || '—'}\` |`);
   }
 
   lines.push(

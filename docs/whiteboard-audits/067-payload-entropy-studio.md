@@ -4,7 +4,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#067` — `payload-entropy-studio` (**Payload & Entropy Studio `v2.5.0`**, zero-dependency Python `ThreadingHTTPServer` + entropy/threat/deobfuscation/polyglot/Markov engines + MCP server in `~/NullAITech/payload-entropy-studio`, Studio route `/tools/payload-entropy-studio`, `payload` CLI) |
+| **Audit Item** | `#067` — `payload-entropy-studio` (**Payload & Entropy Studio `v2.5.0`**, zero-dependency Python `ThreadingHTTPServer` + entropy/threat/deobfuscation/polyglot/Markov engines + MCP server in `/opt/payload-entropy-studio`, Studio route `/tools/payload-entropy-studio`, `payload` CLI) |
 | **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across the repo, an isolated ephemeral server (`:18098`, repo code + real `public/`), live read-only Studio checks, and the Studio route suite. Zero kills/restarts of standing services. Zero git pushes executed by this report step (coordinator dual-push). |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 10:39:00 EST` / `2026-11-28T15:39:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `5.40 / 10` (`L1: 4.5`, `L2: 7.0`, `L3: 6.5`, `L4: 4.5`, `L5: 7.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.68 / 10`** (`L1: 9.6`, `L2: 9.8`, `L3: 9.7`, `L4: 9.6`, `L5: 9.7`, **`PASS`**). |

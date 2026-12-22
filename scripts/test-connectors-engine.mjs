@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import {
   CONNECTORS_SCHEMA_VERSION,
   AI_PROVIDER_CONNECTORS,
+  PRIMARY_AGENT_HARNESS_ID,
+  PRIMARY_CLOUD_HARNESS_IDS,
   AGENT_HARNESS_CONNECTORS,
   ZOTH_BRIDGE_CONNECTORS,
   sanitizeConnectorText,
@@ -42,6 +44,30 @@ test('connectorsEngine.js and server/connectors-engine.mjs are byte-identical', 
   assert.equal(AI_PROVIDER_CONNECTORS.length, 4);
   assert.equal(AGENT_HARNESS_CONNECTORS.length, 6);
   assert.equal(ZOTH_BRIDGE_CONNECTORS.length, 8);
+  assert.deepEqual(
+    AGENT_HARNESS_CONNECTORS.map((h) => h.id),
+    ['hermes', 'agy', 'claude', 'codex', 'gemini', 'opencode'],
+  );
+  assert.equal(PRIMARY_AGENT_HARNESS_ID, 'hermes');
+  assert.deepEqual(PRIMARY_CLOUD_HARNESS_IDS, ['hermes', 'agy']);
+  assert.equal(AGENT_HARNESS_CONNECTORS[0].id, PRIMARY_AGENT_HARNESS_ID);
+  assert.equal(AGENT_HARNESS_CONNECTORS[0].vendor, 'Nous Research');
+  assert.equal(AGENT_HARNESS_CONNECTORS[0].role, 'primary');
+  assert.equal(AGENT_HARNESS_CONNECTORS[0].execution, 'cloud');
+  assert.equal(AGENT_HARNESS_CONNECTORS[0].servesResults, true);
+  assert.equal(AGENT_HARNESS_CONNECTORS[0].docsUrl, 'https://hermes-agent.nousresearch.com/ai-agent-hosting');
+  assert.equal(AGENT_HARNESS_CONNECTORS[1].id, 'agy');
+  assert.equal(AGENT_HARNESS_CONNECTORS[1].role, 'primary');
+  assert.equal(AGENT_HARNESS_CONNECTORS[1].execution, 'cloud');
+  assert.equal(AGENT_HARNESS_CONNECTORS[1].servesResults, true);
+  const available = AGENT_HARNESS_CONNECTORS.filter((h) => h.role === 'available');
+  assert.equal(available.length, 4);
+  for (const harness of available) {
+    assert.equal(harness.servesResults, true);
+    assert.ok(harness.binary);
+    assert.ok(harness.configPath);
+    assert.ok(harness.recommendedProvider);
+  }
 });
 
 test('validateLoopbackProbeTarget blocks SSRF (external hosts, IMDS, RFC1918, privileged ports, bad schemes, traversal) and allows loopback 1024..65535', () => {
@@ -134,7 +160,7 @@ test('sanitizeConnectorText, sanitizeConnectorPayload & redactMcpServerConfig sc
   });
   assert.equal(payload.apiKey, '[REDACTED_SECRET]');
   assert.equal(payload.envKeyVar, 'ZOTH_API_KEY');
-  assert.equal(payload.nestedPath, '~/NullAITech');
+  assert.equal(payload.nestedPath, '/opt');
 });
 
 test('Config generators emit valid MCP JSON, OpenAI .env, Hermes YAML, and Codex TOML strictly with ${ENV_VAR} placeholders', () => {

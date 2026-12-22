@@ -382,7 +382,7 @@ export const TOOL_MOTION_OVERRIDES = {
     secondary: '#10B981',
     archetype: 'capsule',
     anchorName: 'Zero-Egress AST Outline, Static Security Linter & Unified Patch Foundry',
-    formula: 'AST(Symbols) ∧ Lint(ZeroEval ∧ ZeroCDN) ∧ Diff(LCS) ∧ ReadOnly(realpath ⊂ ~/NullAITech)',
+    formula: 'AST(Symbols) ∧ Lint(ZeroEval ∧ ZeroCDN) ∧ Diff(LCS) ∧ ReadOnly(realpath ⊂ /opt)',
     badge: 'SOVEREIGN IDE · v2.3.0',
     clip: 'tools',
     execLabel: 'HYBRID IDE · /api/studio/ide{,/status,/inspect}',

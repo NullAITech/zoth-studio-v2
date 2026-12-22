@@ -11,7 +11,7 @@ import {
 ```
 
 You can see every component live, in light and dark mode, at **`/ui-kit`** (`src/pages/UiKitPage.jsx`).
-The matching zero-build HTML/CSS/JS version is `~/NullAITech/zoth-ui-kit` (`zoth-ui.css` + `zoth-ui.js`).
+The matching zero-build HTML/CSS/JS version is `/opt/zoth-ui-kit` (`zoth-ui.css` + `zoth-ui.js`).
 
 ## Never hand-roll these
 
@@ -81,7 +81,7 @@ zoth-scaffold list                                    # everything above, as JSO
 zoth-scaffold studio-tool my-tool --archetype auditor --variant hex-lattice   # React tool in src/components/tools/
 zoth-scaffold web my-tool --archetype diff-converter  # standalone Netlify app (HTML + zoth-ui)
 zoth-scaffold site my-product --archetype landing     # product website
-zoth-scaffold audit ~/NullAITech/my-tool --json       # 8-point guardrail check (SEO graph, robots, sitemap, netlify, support links, viewport…)
+zoth-scaffold audit /opt/my-tool --json       # 8-point guardrail check (SEO graph, robots, sitemap, netlify, support links, viewport…)
 ```
 
 Archetypes: `workstation`, `auditor`, `diff-converter`, `landing`.

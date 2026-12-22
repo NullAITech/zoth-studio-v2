@@ -16,7 +16,7 @@ sys.path.insert(0, HERE)
 import parity_probe as pp  # noqa: E402
 
 SCRATCH = "~/.hermes/cache/scratch"
-STUDIO = "~/NullAITech/zoth-studio-v2"
+STUDIO = "/opt/zoth-studio-v2"
 PAGE = os.path.join(STUDIO, "src/pages/RealToolWorkspacePage.jsx")
 COMPDIR = os.path.join(STUDIO, "src/components/tools")
 

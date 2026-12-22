@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#017` — `ax-powerhouse` (**Zoth AX Powerhouse & Contract Studio**) |
-| **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2` source code or `~/NullAITech/zoth-os` (`git status` clean except audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2` source code or `/opt/zoth-os` (`git status` clean except audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 06:35:34 EST` / `2026-11-26T11:35:34Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 06:41:30 EST` / `2026-11-26T11:41:30Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `774676293f2a87b4a9c6287eca9daf96d4c8c10a`, Studio-native workstation — no standalone repo) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `774676293f2a87b4a9c6287eca9daf96d4c8c10a`, Studio-native workstation — no standalone repo) |
 | **Live Server Inspected** | `http://127.0.0.1:3000` (`server/serve.mjs`, untouched) |
 | **Live Surfaces Audited** | `/workstations/ax-powerhouse`, `/tools/ax-powerhouse`, `/ax`, `/ax/docs`, `/studio/ax-powerhouse.html`, `/llms.txt`, `/llms-full.txt`, `/ai.txt`, `/.well-known/mcp.json`, `/.well-known/agent.json`, `/.well-known/ai-plugin.json`, `/.well-known/llms.txt`, `/.well-known/llms-full.txt`, `/.well-known/ai.txt`, `/robots.txt`, `/sitemap.xml`, `/api/tools.json`, `/api/index.json`, `/api/faq.json`, `/api/graph.json`, `/api/services.json`, `/api/netlify-ax.json`, `/api/netlify-ax-mcp.json`, `/api/showcase.json` |
 | **Automated Test Baseline** | `npm test` → `exit 0` (`registry-check.py`: 85 tools / 44 workstations / 0 port collisions; `test-dag-engine.mjs`: 8/8; `test-arsenal.mjs`: 85/85; `test-ground-truth.mjs`: 12/12; `test-serve.mjs` + `test-routes.mjs`: 39/39 routes, 0 console errors) — **covers `/ax` & `/ax/docs`, but omits `/workstations/ax-powerhouse`, `/tools/ax-powerhouse`, `/api/tools.json`, and all AX contract invariants** |
@@ -58,7 +58,7 @@
 | `zoth open ax-powerhouse --json` | `exit 0` ✅ — outputs canonical JSON (`kind: "workstation"`, `route: "/workstations/ax-powerhouse"`, `localUrl: "http://127.0.0.1:3000/workstations/ax-powerhouse"`, `productionUrl: "https://zoth.nullai.tech/workstations/ax-powerhouse"`). |
 | `which -a ax-powerhouse zoth-ax` | Not found (`exit 1`) — Studio-native workstation (no standalone CLI binary). |
 | `zoth run ax-powerhouse --input ./params.json` | Advertised by `toolsDocumentation.js:3630` fallback, **does not exist** in `bin/zoth.js:389-413` (silently prints help and exits `0`). |
-| `~/NullAITech/zoth-os` references | Present in Obsidian Vault skeleton notes (`Workstation ax-powerhouse.md`, `Legacy ax-powerhouse.md`, `MOC Workstations.md`). |
+| `/opt/zoth-os` references | Present in Obsidian Vault skeleton notes (`Workstation ax-powerhouse.md`, `Legacy ax-powerhouse.md`, `MOC Workstations.md`). |
 
 ### 2.3 Level 2 — Interactive CDP Audit (`/tmp/whiteboard-audit-017/cdp_probe.mjs`)
 
@@ -76,7 +76,7 @@ Executed against live `http://127.0.0.1:3000` (results saved in `/tmp/whiteboard
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` (`exit 0`):
+Command: `cd /opt/zoth-studio-v2 && npm test` (`exit 0`):
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools declared, `83` unique loopback ports, `0` collisions, `44` unique workstations).
 - `node --test scripts/test-dag-engine.mjs`: **PASS** (`8/8`).
 - `node scripts/test-arsenal.mjs`: **PASS** (`85/85` tools verified).

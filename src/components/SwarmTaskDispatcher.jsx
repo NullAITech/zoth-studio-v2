@@ -28,9 +28,18 @@ const TRIAD_ENGINES = [
     label: 'Hermes Agent',
     version: 'v0.21.5',
     binary: '~/.local/bin/hermes',
-    desc: 'Nous Research Autonomous Skill & Mesh Execution Engine',
+    desc: 'Nous Research cloud agent. Skills, memory, and mesh execution.',
     icon: TerminalIcon,
     accent: '#D4AF37',
+  },
+  {
+    id: 'agy',
+    label: 'AGY Cloud Agent',
+    version: 'agy',
+    binary: 'agy',
+    desc: 'Antigravity cloud agent for interactive and scripted coding runs.',
+    icon: TerminalIcon,
+    accent: '#38BDF8',
   },
   {
     id: 'cursor',
@@ -63,7 +72,7 @@ const TRIAD_ENGINES = [
     id: 'zothos',
     label: 'ZothOS Conductor',
     version: 'v1.0.0',
-    binary: '~/NullAITech/bin/zoth-agent-conductor',
+    binary: '/opt/bin/zoth-agent-conductor',
     desc: '22-Daemon Loopback Orchestrator & Cryptographic Chain Engine',
     icon: MemoryIcon,
     accent: '#10B981',
@@ -77,7 +86,7 @@ export default function SwarmTaskDispatcher() {
   const goldSoft = isDark ? 'rgba(212,175,55,0.14)' : '#FEF9E7';
 
   const [prompt, setPrompt] = useState('Build high-throughput E2EE WebSocket proxy with biomorphic memory recall');
-  const [selectedEngine, setSelectedEngine] = useState('auto');
+  const [selectedEngine, setSelectedEngine] = useState('hermes');
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
@@ -150,7 +159,7 @@ export default function SwarmTaskDispatcher() {
               Frontier Coding Triad & 21-Pantheon Task Dispatcher
             </Typography>
             <Typography variant="caption" color="text.secondary" sx={{ fontFamily: mono }}>
-              Unified orchestration across Hermes Agent, Cursor Agent CLI, and ZothOS Conductor
+              Cloud agents run through Hermes Agent or AGY. Cursor, Grok, Ollama, and the ZothOS conductor stay on the desk.
             </Typography>
           </Box>
         </Box>

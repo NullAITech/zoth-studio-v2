@@ -1,6 +1,6 @@
 # #101 zoth-arsenal — 9.6/10 PASS (v1.1.0 installer injection closed + real CLI)
 
-- slug: `zoth-arsenal` · source: `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-arsenal`
+- slug: `zoth-arsenal` · source: `/opt/zoth-os/config/includes.chroot/opt/zoth-arsenal`
   + `usr/local/bin/zoth-arsenal` (synced live to `/opt/zoth-arsenal/` and
   `/usr/local/bin/zoth-arsenal`).
 - version: index `1.0.0` → `1.1.0` · shape: OS app — pentest registry

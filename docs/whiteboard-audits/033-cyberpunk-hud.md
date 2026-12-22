@@ -5,10 +5,10 @@
 | Field | Value |
 | :--- | :--- |
 | **Audit Item** | `#033` — `cyberpunk-hud` (**Cyberpunk Telemetry HUD Cockpit** — Studio Workstation `/workstations/cyberpunk-hud` & `/tools/cyberpunk-hud`, currently aliased to `AttackSurfaceSentinelGodModeTool`) |
-| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `~/NullAITech/zoth-studio-v2` source code, `~/NullAITech/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
+| **Audit Mode** | Baseline (`v1`) strict read-only 5-level audit. Zero edits to `/opt/zoth-studio-v2` source code, `/opt/zoth-os`, or any other repository (`git status` clean everywhere except this audit dossier + `INDEX.md`). |
 | **Audit Start (EST / UTC)** | `2026-11-26 19:02:43 EST` / `2026-11-27T00:02:43Z` |
 | **Audit Completion (EST / UTC)** | `2026-11-26 19:09:30 EST` / `2026-11-27T00:09:30Z` |
-| **Repo & Git State** | `~/NullAITech/zoth-studio-v2` (`main` @ `83eff92cc4bcc7ed23d087ac85b5ebe24be13964`, Studio-native workstation; ZothOS Obsidian Vault notes, `zoth-tool-nexus`, `/usr/local/bin/zoth-agent-hud`, and `/usr/local/bin/zoth-hud` inspected strictly read-only) |
+| **Repo & Git State** | `/opt/zoth-studio-v2` (`main` @ `83eff92cc4bcc7ed23d087ac85b5ebe24be13964`, Studio-native workstation; ZothOS Obsidian Vault notes, `zoth-tool-nexus`, `/usr/local/bin/zoth-agent-hud`, and `/usr/local/bin/zoth-hud` inspected strictly read-only) |
 | **Live Daemons Inspected (Untouched)** | `http://127.0.0.1:3000` (`node server/serve.mjs --port 3000`, `pid=1704769`, healthy and untouched throughout audit); live loopback daemons confirmed UP via `ss` / `/api/studio/status` (`:8088`, `:8094`, `:8102`, `:8110`, `:8114`, `:8116`, `:8118`, `:8122`, `:8135`, `:8136`, `:8160`, `:8161`, `:8787`, `:8799`, `:11434`, `:18000` — all untouched); `GET /api/studio/fleet` reports `33` live / `55` dark of `88` ports. |
 | **Live Surfaces Audited** | `GET`/`HEAD` `/workstations/cyberpunk-hud`, `/tools/cyberpunk-hud`, `/studio/cyberpunk-hud.html`, `/api/workstations.json`, `/api/studio/cyberpunk-hud`, `/api/studio/host`, `/api/studio/status`, `/api/studio/fleet`, `/api/studio/ax/audit`, `/robots.txt`, `/sitemap.xml`, DNS-rebinding `GET` (`Host: evil.example.invalid`) & cross-origin/DNS-rebinding `POST` (`/api/studio/tool/wake`, `/api/studio/cyberpunk-hud`, `/api/studio/status`), CLI `node ./bin/zoth.js open cyberpunk-hud --json`, and triple-viewport (`390×844`, `820×1180`, `1440×900`) × dual-theme (`light` / `dark`) CDP visual + WCAG audit (`34` inspected screenshots). |
 | **Automated Test Baseline (`npm test`)** | `npm test` → **`exit 0`** (`registry-check.py`: `85` tools / `83` unique ports / `0` collisions / `45` unique workstations; `12` pure engine suites passing; `test-arsenal.mjs`: `85/85`; `test-ground-truth.mjs`: `12/12`; `test-serve.mjs` + `test-routes.mjs`: `58/58` routes, `0` console errors — **omits BOTH `/workstations/cyberpunk-hud` and `/tools/cyberpunk-hud` plus any Cyberpunk HUD engine/API unit tests**). |
@@ -53,7 +53,7 @@
 | `node ./bin/zoth.js open cyberpunk-hud --json` | `exit 0` ✅ — outputs `{"ok":true,"id":"cyberpunk-hud","name":"Cyberpunk Telemetry HUD Cockpit","kind":"workstation","route":"/workstations/cyberpunk-hud","localUrl":"http://127.0.0.1:3000/workstations/cyberpunk-hud","productionUrl":"https://zoth.nullai.tech/workstations/cyberpunk-hud"}`. |
 | `which -a cyberpunk-hud zoth-cyberpunk-hud` | Not found (`exit 1`) — Studio-native workstation (no standalone `cyberpunk-hud` CLI). |
 | `zoth run cyberpunk-hud --input ./params.json` | Advertised by `toolsDocumentation.js:4048` fallback on `/workstations/cyberpunk-hud`, **does not exist** in `bin/zoth.js:378-395`. |
-| `~/NullAITech/zoth-os` references & companion HUD binaries | (1) Obsidian Vault `Workstation cyberpunk-hud.md:17,22` still lists stale **`Static Path: /studio/cyberpunk-hud.html`** (`MOC Workstations.md:18` & `Netrunner Cyber-Cortex Knowledge Map.canvas:80` link to it); (2) `zoth-os/.../usr/local/bin/zoth-tool-nexus:40` registers `("cyberpunk-hud", "Full-viewport 360 radar & telemetry cockpit", "zoth-agent-hud", "none")` pointing to Tkinter `/usr/local/bin/zoth-agent-hud` (`v3.5 ULTRA`, which hardcodes `chrome --app=file:///opt/zoth-studio/index.html` at `:30`); (3) `/usr/local/bin/zoth-hud` separately launches Electron `/opt/zoth-hud` (`zothos-apex-hud v5.0.0`). None of these are documented in Studio's `toolsDocumentation.js`. |
+| `/opt/zoth-os` references & companion HUD binaries | (1) Obsidian Vault `Workstation cyberpunk-hud.md:17,22` still lists stale **`Static Path: /studio/cyberpunk-hud.html`** (`MOC Workstations.md:18` & `Netrunner Cyber-Cortex Knowledge Map.canvas:80` link to it); (2) `zoth-os/.../usr/local/bin/zoth-tool-nexus:40` registers `("cyberpunk-hud", "Full-viewport 360 radar & telemetry cockpit", "zoth-agent-hud", "none")` pointing to Tkinter `/usr/local/bin/zoth-agent-hud` (`v3.5 ULTRA`, which hardcodes `chrome --app=file:///opt/zoth-studio/index.html` at `:30`); (3) `/usr/local/bin/zoth-hud` separately launches Electron `/opt/zoth-hud` (`zothos-apex-hud v5.0.0`). None of these are documented in Studio's `toolsDocumentation.js`. |
 
 ### 2.3 Level 2 — Interactive CDP, Contrast, A11y & Network-Egress Audit (`/tmp/whiteboard-audit-033/audit.mjs`)
 
@@ -69,7 +69,7 @@ Executed strictly read-only against live `http://127.0.0.1:3000` (full raw telem
 
 ### 2.4 Level 3 — Automated Test Baseline (`npm test`)
 
-Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
+Command: `cd /opt/zoth-studio-v2 && npm test` → **`exit 0`**:
 - `python3 scripts/registry-check.py`: **PASS** (`85` tools == `catalog.json`, `83` unique ports, `0` collisions, `45` unique workstations).
 - `12` pure engine suites (`test-dag-engine`, `test-ax-engine`, `test-brand-engine`, `test-bus-monitor-engine`, `test-chronicle-engine`, `test-city-desk-engine`, `test-cockpit-engine`, `test-connectors-engine`, `test-consensus-engine`, `test-cron-rhythm-engine`, `test-cwv-speed-engine`, `test-cyber-turtle-engine`): **ALL PASS** (**zero Cyberpunk HUD unit tests exist**).
 - `node scripts/test-arsenal.mjs`: **PASS** (`85/85`, `0` port collisions).
@@ -161,7 +161,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 ### P2 — Polish & Ecosystem Hygiene
 | # | Fix | Target Location |
 | :-: | :--- | :--- |
-| **P2-1** | **ZothOS Obsidian Vault & Companion Reference Sync + Residual `AttackSurfaceSentinelGodModeTool` Cleanup**: update ZothOS Obsidian Vault `Workstation cyberpunk-hud.md:17,22` to replace dead `/studio/cyberpunk-hud.html` with `/workstations/cyberpunk-hud`, and document the relationship between Studio's `/workstations/cyberpunk-hud` and ZothOS desktop launchers (`zoth-agent-hud` / `zoth-hud`); when auditing `shodan-surface-sentinel` / `AttackSurfaceSentinelGodModeTool.jsx` in its own pass, fix its hardcoded dark slab in Light Mode, duplicate Coffee/SOL buttons, literal backticks, `H5` heading skip, and unlabeled `<TextField>`. | `~/NullAITech/zoth-os/config/includes.chroot/etc/skel/Documents/Obsidian Vault/Studio/Workstations/Workstation cyberpunk-hud.md`, `src/components/tools/AttackSurfaceSentinelGodModeTool.jsx` (deferred to its own tool pass) |
+| **P2-1** | **ZothOS Obsidian Vault & Companion Reference Sync + Residual `AttackSurfaceSentinelGodModeTool` Cleanup**: update ZothOS Obsidian Vault `Workstation cyberpunk-hud.md:17,22` to replace dead `/studio/cyberpunk-hud.html` with `/workstations/cyberpunk-hud`, and document the relationship between Studio's `/workstations/cyberpunk-hud` and ZothOS desktop launchers (`zoth-agent-hud` / `zoth-hud`); when auditing `shodan-surface-sentinel` / `AttackSurfaceSentinelGodModeTool.jsx` in its own pass, fix its hardcoded dark slab in Light Mode, duplicate Coffee/SOL buttons, literal backticks, `H5` heading skip, and unlabeled `<TextField>`. | `/opt/zoth-os/config/includes.chroot/etc/skel/Documents/Obsidian Vault/Studio/Workstations/Workstation cyberpunk-hud.md`, `src/components/tools/AttackSurfaceSentinelGodModeTool.jsx` (deferred to its own tool pass) |
 
 ---
 
@@ -173,7 +173,7 @@ Command: `cd ~/NullAITech/zoth-studio-v2 && npm test` → **`exit 0`**:
 | :--- | :--- |
 | **Remediation Completed (EST / UTC)** | `2026-11-26 19:32:00 EST` / `2026-11-27T00:32:00Z` |
 | **Target Release** | `v2.3.0` (`cyberpunk-hud` — Cyberpunk Telemetry HUD Cockpit) |
-| **Working Trees Verified (Uncommitted)** | `~/NullAITech/zoth-studio-v2` (synced `dist/` + `server/` to `/opt/zoth-studio/` & reloaded `zoth-studio.service`), `~/NullAITech/zoth-os` (Obsidian Vault note synced) |
+| **Working Trees Verified (Uncommitted)** | `/opt/zoth-studio-v2` (synced `dist/` + `server/` to `/opt/zoth-studio/` & reloaded `zoth-studio.service`), `/opt/zoth-os` (Obsidian Vault note synced) |
 | **Secret Scans & Regression Suites** | `zoth-studio-v2`: `npm run build && npm test` → **`exit 0`** (`60/60` routes PASS, `0` console errors, `13` engine test suites PASS including `test:cyberpunk-hud`), `tools/scan-secrets.sh` → **`0 leaks`** (`71.80 MB`); `zoth-os`: `/opt/zothos-ai-env/bin/pytest -q` → **`12 passed`**, `tools/scan-secrets.sh` → **`0 leaks`** (`586.75 MB`). |
 | **Overall Post-Remediation Verdict** | **`PASS`** — **`9.68 / 10`** (up from `3.16 / 10` baseline, `+6.52`) |
 

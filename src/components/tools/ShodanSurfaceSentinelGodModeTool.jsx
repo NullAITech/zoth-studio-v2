@@ -610,7 +610,7 @@ export default function ShodanSurfaceSentinelGodModeTool() {
     const safeIp = targetIp.replace(/[^0-9a-fA-F.:]/g, '') || '1.1.1.1';
     return [
       '# Start local Shodan Attack Surface Sentinel daemon on 127.0.0.1:8130',
-      'cd ~/NullAITech/shodan-surface-sentinel && python3 server.py --port 8130',
+      'cd /opt/shodan-surface-sentinel && python3 server.py --port 8130',
       '',
       '# Or run directly via ZothOS CLI binary',
       `shodan-sentinel scan ${safeIp}`,

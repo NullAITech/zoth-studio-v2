@@ -688,7 +688,7 @@ export default function StorefrontCatalogGodModeTool() {
   ];
 
   const cliSnippet = `# Launch YourDigitalSpace local catalog workstation & REST API (port 8143)
-cd ~/NullAITech/storefront-catalog && python3 server.py --port 8143
+cd /opt/storefront-catalog && python3 server.py --port 8143
 
 # Inspect CLI status & JSON summary
 storefront-catalog --status

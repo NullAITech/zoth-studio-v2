@@ -1,6 +1,6 @@
 # #107 zoth-bot-os — 9.7/10 PASS (Host/CORS/tailnet-aware hardening)
 
-- slug: `zoth-bot-os` · repo: `~/NullAITech/zoth-bot-os` (python, 2221-line server)
+- slug: `zoth-bot-os` · repo: `/opt/zoth-bot-os` (python, 2221-line server)
 - audited surface: `ZothBotHandler` (token auth, threads/macros/chat/vault-proxy/
   module delegation, static UI + APK serving); live `:8190` (PID 1220642,
   standing — never touched; all proof on ephemeral `:18099`)

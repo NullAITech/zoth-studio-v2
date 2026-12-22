@@ -19,7 +19,7 @@ Usage:
 """
 import argparse, json, os, re, socket, subprocess, sys, time, contextlib, signal
 
-STUDIO = "~/NullAITech/zoth-studio-v2"
+STUDIO = "/opt/zoth-studio-v2"
 SCRATCH = "~/.hermes/cache/scratch"
 CAPTURE = "~/.gemini/config/skills/ui-verification-loop/scripts/capture.mjs"
 sys.path.insert(0, os.path.join(STUDIO, "docs", "tools"))

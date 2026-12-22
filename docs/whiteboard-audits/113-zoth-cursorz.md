@@ -1,6 +1,6 @@
 # #113 zoth-cursorz — 9.6/10 PASS (token gate + Host/CORS/panel hardening)
 
-- slug: `zoth-cursorz` · repo: `~/NullAITech/zoth-cursorz` (python daemon + static control panel)
+- slug: `zoth-cursorz` · repo: `/opt/zoth-cursorz` (python daemon + static control panel)
 - audited surface: `daemon/server.py` multi-agent cursor/computer-use API (`:9990`,
   loopback-bound) + `control_panel.html`; no live occupant (on-demand — all
   proof on ephemeral `:18099` + `:18096`)

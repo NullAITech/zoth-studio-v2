@@ -1,6 +1,6 @@
 # #106 zoth-bot — 9.7/10 PASS (Host/CORS/preload-allowlist hardening)
 
-- slug: `zoth-bot` · repo: `~/NullAITech/zoth-bot` (node + Electron companion)
+- slug: `zoth-bot` · repo: `/opt/zoth-bot` (node + Electron companion)
 - audited surface: `server.py` API (`:8146`, on-demand — no live occupant) +
   `preload.js` bridge + `main.js` window config; live proof on ephemeral `:18099`
 - verdict: **PASS 9.7/10** — L1 9.7 · L2 9.7 · L3 9.8 · L4 9.7 · L5 9.6.

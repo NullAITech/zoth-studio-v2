@@ -688,7 +688,7 @@ PILLS = {
         ["Pick a ready-made template",
          "Preview it live",
          "One-click Netlify deploy or HTML/ZIP export"],
-        "Ship a real site in about a minute, on 127.0.0.1:8092.",
+        "Ship a real site in about a minute. zoth-webgen is the bolt.diy alias on 127.0.0.1:5173.",
         "Beginners & sellers",
     ),
     "zoth-x-connector": (

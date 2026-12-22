@@ -248,12 +248,12 @@ func startNativeServer(port int, distDir string) (*http.Server, error) {
 			"checkedAt": time.Now().UTC().Format(time.RFC3339),
 			"kvm":       runtime.GOOS == "linux",
 			"services": map[string]any{
-				"swarm":        map[string]any{"name": "Swarm multiplexer", "port": 8989, "up": isPortListening(8989) || isPortListening(8790)},
+				"swarm":        map[string]any{"name": "Swarm multiplexer", "port": 8141, "up": isPortListening(8141)},
 				"memory":       map[string]any{"name": "Neuro memory daemon", "port": 8094, "up": isPortListening(8094)},
 				"bridge":       map[string]any{"name": "Sovereign agent bridge", "port": 8102, "up": isPortListening(8102)},
 				"vault":        map[string]any{"name": "Vault daemon", "port": 8787, "up": isPortListening(8787)},
 				"ollama":       map[string]any{"name": "Ollama", "port": 11434, "up": isPortListening(11434), "models": []string{}},
-				"webgen":       map[string]any{"name": "Zoth WebGen Foundry", "port": 8092, "up": isPortListening(8092)},
+				"webgen":       map[string]any{"name": "Zoth Bolt (bolt.diy fork)", "port": 5173, "up": isPortListening(5173)},
 				"civilization": map[string]any{"name": "Zoth civilization", "port": 9393, "up": isPortListening(9393)},
 			},
 		})
@@ -338,7 +338,7 @@ func main() {
 		fmt.Printf("  Ollama   : %v (127.0.0.1:11434)\n", isPortListening(11434))
 		fmt.Printf("  Bridge   : %v (127.0.0.1:8102)\n", isPortListening(8102))
 		fmt.Printf("  Memory   : %v (127.0.0.1:8094)\n", isPortListening(8094))
-		fmt.Printf("  WebGen   : %v (127.0.0.1:8092)\n", isPortListening(8092))
+		fmt.Printf("  WebGen   : %v (127.0.0.1:5173)\n", isPortListening(5173))
 		return
 	}
 

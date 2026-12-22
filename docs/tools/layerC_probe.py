@@ -27,9 +27,9 @@ import parity_probe as pp  # noqa: E402
 
 S1 = "/usr/local/bin"
 S2 = os.path.expanduser("~/.local/bin")
-S3 = "~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin"
+S3 = "/opt/zoth-os/config/includes.chroot/usr/local/bin"
 SURFACES = (("S1", S1), ("S2", S2), ("S3", S3))
-ZOTHOS = "~/NullAITech/zoth-os"
+ZOTHOS = "/opt/zoth-os"
 SCRATCH = "~/.hermes/cache/scratch"
 
 

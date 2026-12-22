@@ -921,7 +921,7 @@ ${remediation.trim() || '_Describe server-side fix and regression test._'}
         <SovereignCodeBlock
           title="ZOTH-BOUNTY CLI"
           badge="LOCAL :9494"
-          code={`# Check local zoth-bounty hub status\nzoth-bounty --status\n\n# Start loopback command center on http://127.0.0.1:9494\ncd ~/NullAITech/zoth-bounty && node server.js`}
+          code={`# Check local zoth-bounty hub status\nzoth-bounty --status\n\n# Start loopback command center on http://127.0.0.1:9494\ncd /opt/zoth-bounty && node server.js`}
           filename="zoth-bounty-commands.sh"
         />
       </SovereignCard>

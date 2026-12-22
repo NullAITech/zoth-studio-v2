@@ -55,7 +55,7 @@ Tools launch instantly in < 16ms with zero server latency.`,
 
 • npx @nullaitech/zoth status: Checks which Zoth services are up on 127.0.0.1 and whether /dev/kvm is available.
 • npx @nullaitech/zoth up: Clones Zoth Studio, installs it, and runs it at http://127.0.0.1:3000.
-• npx @nullaitech/zoth pull <tool>: Clones any of the 79 public tool repositories (${TOOL_COUNT} in the catalog) from the @NullAITech ecosystem into an isolated ./tools/<tool> directory with independent package configs.
+• npx @nullaitech/zoth pull <tool>: Clones any of the 87 public tool repositories (${TOOL_COUNT} in the catalog) from the @NullAITech ecosystem into an isolated ./tools/<tool> directory with independent package configs.
 
 This allows developers to inspect, modify, or embed individual tools into custom pipelines or run them as dedicated local micro-apps.`,
     summary: 'npx @nullaitech/zoth provides local CLI control to scaffold sovereign tool repositories, verify environment readiness, and run tools in standalone micro-app isolation.',

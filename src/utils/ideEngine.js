@@ -1727,7 +1727,7 @@ export function buildLiveIdeSnapshot({ toolchains = [], repos = [], checkedAt = 
       repoCount: safeRepos.length,
     },
     repos: safeRepos,
-    note: 'Read-only loopback host toolchain and ~/NullAITech/ workspace inspector active. Secret files (.env*, *.pem, *.key, id_rsa*, hosts.yml, *.db) are strictly blocked.',
+    note: 'Read-only loopback host toolchain and /opt/ workspace inspector active. Secret files (.env*, *.pem, *.key, id_rsa*, hosts.yml, *.db) are strictly blocked.',
   };
 }
 

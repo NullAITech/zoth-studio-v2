@@ -4,7 +4,7 @@
 
 | Field | Value |
 | :--- | :--- |
-| **Audit Item** | `#081` — `shodan-surface-sentinel` (**Shodan Attack Surface Sentinel `v3.5.0`**, zero-dependency Python `ThreadingHTTPServer` cockpit + InternetDB query engine + local-enclave auditor in `~/NullAITech/shodan-surface-sentinel`, Studio route `/tools/shodan-surface-sentinel`) |
+| **Audit Item** | `#081` — `shodan-surface-sentinel` (**Shodan Attack Surface Sentinel `v3.5.0`**, zero-dependency Python `ThreadingHTTPServer` cockpit + InternetDB query engine + local-enclave auditor in `/opt/shodan-surface-sentinel`, Studio route `/tools/shodan-surface-sentinel`) |
 | **Audit Mode** | Post-Remediation (`v2`) full 5-level verification across the repo, an isolated ephemeral server (`:18099`, repo code + real `public/`), live read-only checks, and the Studio route suite. No standing daemon on `:8130` (on-demand tool). Standing `:8094`, `:8799`, `:8188`, `:11434`, Studio `:3000` service, OBS untouched. |
 | **Audit Timestamp (EST / UTC)** | `2026-11-28 15:41:00 EST` / `2026-11-28T20:41:00Z` |
 | **Baseline (`v1`) vs Remediated (`v2`)** | Baseline (`v1`): `6.20 / 10` (`L1: 4.5`, `L2: 7.0`, `L3: 6.5`, `L4: 4.5`, `L5: 7.5`, `NEEDS FIX`) → Remediated (`v2`): **`9.72 / 10`** (`9.6 / 9.8 / 9.7 / 9.6 / 9.9`, **`PASS`**). |

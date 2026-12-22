@@ -429,7 +429,7 @@ const PRIMITIVE_SNIPPETS = {
     badge: 'TELEMETRY PILL',
     filename: 'SovereignStatusPillUsage.jsx',
     desc: 'Live daemon & port telemetry pill with animated CSS pulse beacon, port tag, and latency readout.',
-    code: `<SovereignStatusPill status="online" label="DAEMON ACTIVE" port={8092} pingMs={14} />`,
+    code: `<SovereignStatusPill status="online" label="DAEMON ACTIVE" port={8141} pingMs={14} />`,
   },
   SovereignJsonTree: {
     title: 'SovereignJsonTree',
@@ -638,7 +638,7 @@ zoth-scaffold studio-tool ${safeSlug} \\
   --variant ${bandVariant}
 
 # 3) Run built-in 8-point Sovereign Guardrail Audit
-zoth-scaffold audit ~/NullAITech/${safeSlug} --json`;
+zoth-scaffold audit /opt/${safeSlug} --json`;
 
     const reactImportsByArch = {
       auditor: `  SovereignGauge,\n  SovereignTimeline,\n  SovereignDataTable,\n  SovereignTerminalLog,`,
@@ -956,7 +956,7 @@ ${reactBodyByArch[archetype] || reactBodyByArch.workstation}
       case 'SovereignStatusPill':
         return (
           <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center' }}>
-            <SovereignStatusPill status="online" label="ACTIVE DAEMON" port={8092} pingMs={12} />
+            <SovereignStatusPill status="online" label="ACTIVE DAEMON" port={8141} pingMs={12} />
             <SovereignStatusPill status="syncing" label="SYNCHRONIZING" pingMs={45} />
             <SovereignStatusPill status="standby" label="IDLE STANDBY" />
             <SovereignStatusPill status="offline" label="OFFLINE SERVICE" />
@@ -970,7 +970,7 @@ ${reactBodyByArch[archetype] || reactBodyByArch.workstation}
               tool: 'zoth-ui',
               version: '3.0.0',
               architecture: { ssr: true, dualTheme: true, components: 29 },
-              ports: [8092, 5173, 3000],
+              ports: [8141, 5173, 3000],
               status: 'nominal',
             }}
             initialDepth={2}

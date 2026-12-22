@@ -66,7 +66,7 @@
 
 ### Level 1 — System Level (7.5 / 10)
 - **Runtime Stability (Verified)**: `server.py` runs cleanly on `127.0.0.1:8135` (PID `1514`, 19.2 MB RSS, 0.0% CPU, loopback-only socket, zero port conflicts). `/health`, `/api/health`, `/api/status` return consistent JSON.
-- **CLI Packaging Parity (Verified)**: All 3 binaries (`adytum`, `adytum-alchemist-ai-workflow`, `adytum-alchemist-ai-workflow-tui`) match byte-for-byte across `/usr/local/bin/`, `~/.local/bin/`, and `~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin/`. No stale `~/.local/bin` shadowing exists.
+- **CLI Packaging Parity (Verified)**: All 3 binaries (`adytum`, `adytum-alchemist-ai-workflow`, `adytum-alchemist-ai-workflow-tui`) match byte-for-byte across `/usr/local/bin/`, `~/.local/bin/`, and `/opt/zoth-os/config/includes.chroot/usr/local/bin/`. No stale `~/.local/bin` shadowing exists.
 - **Defect 1.1 — Missing `OPTIONS` CORS Preflight Handler (`server.py:28-73`)**: `AdytumHandler` inherits `SimpleHTTPRequestHandler` without defining `do_OPTIONS()`. Any browser preflight (`OPTIONS /api/status`) receives `501 Unsupported method ('OPTIONS')`.
 - **Defect 1.2 — Host Filesystem Existence Oracle & Fragile Origin Parser (`server.py:21-25, 68-71`)**:
   - `os.path.join(DIST_DIR, req_path)` is checked with `os.path.exists(full_path)` without resolving/confining `realpath` inside `DIST_DIR`. Confirmed: `GET /../../../../../etc/passwd` returns `404` while `GET /../../../../../etc/nonexistent_xyz` returns `200` (`index.html`), exposing host file existence.
@@ -238,13 +238,13 @@ The single biggest drag on Item `#001` is **narrative drift outpacing code reali
 
 | # | Check / Command | Observed Result | Status |
 | :-: | :--- | :--- | :---: |
-| 1 | `cd ~/NullAITech/adytum-alchemist-ai-workflow && npx tsc --noEmit && npm run build` | `exit 0`, built `dist/` (`1868` modules, `3.25s`) | `PASS` |
+| 1 | `cd /opt/adytum-alchemist-ai-workflow && npx tsc --noEmit && npm run build` | `exit 0`, built `dist/` (`1868` modules, `3.25s`) | `PASS` |
 | 2 | `npm test` (`node --test tests/test_adytum.mjs`) | **`5/5 pass`** (`0 fail`), including `1200×630` `og-banner.jpg`, `480×720` HD cards, runtime API-key redaction check, CLI parity, and HTTP API tests | `PASS` |
 | 3 | `pytest -v` (`tests/test_server.py`) | **`6 passed in 0.13s`** (`/health`, `urlparse` + `.port` CORS rejection of `127.0.0.1:8135.evil.com`, `OPTIONS 204`, traversal `400 == 400`, `/api/keys`, negation-aware `/api/validate` & `/api/harden`) | `PASS` |
 | 4 | Live `:8135` daemon probes (`ss -tlnp`, `curl` `/health`, `OPTIONS`, evil `Origin`, traversal, `/api/keys`, `/api/validate`) | PID `152583` bound to `127.0.0.1:8135`; `/health` returns `v2.4.0`; `OPTIONS` returns `204`; evil origin returns `403`; `/etc/passwd` & `/etc/nonexistent_xyz` both return `400`; `/api/keys` returns `22`; `/api/validate` scores flawed spec `7/100` with `key9_tests: False` | `PASS` |
 | 5 | CLI binary diff & live execution (`adytum --version`, `list`, `key 7`, `invariants`, `validate`, `harden`, `bogus-unknown-cmd`) | `diff -q` 0 bytes across `/usr/local/bin`, `~/.local/bin`, `zoth-os` chroot; all 6 real subcommands pass (`harden` -> `100/100`, `has_no_tests: False`); unknown command exits `2` | `PASS` |
-| 6 | `cd ~/NullAITech/zoth-studio-v2 && npm run build && rsync -a --delete dist/ /opt/zoth-studio/dist/ && npm test` | `exit 0`; `registry-check.py`, `test-arsenal`, `test-ground-truth`, `test-serve`, and **`37/37` hydrated routes (`0` console errors)** passed; `/adytum` `<title>` verified as `Adytum Planner // 22-Key Hermetic AI Workbench & Spec Gatekeeper` | `PASS` |
-| 7 | `cd ~/NullAITech/zoth-os && pytest -q` | **`12 passed in 3.47s`** (`exit 0`) | `PASS` |
+| 6 | `cd /opt/zoth-studio-v2 && npm run build && rsync -a --delete dist/ /opt/zoth-studio/dist/ && npm test` | `exit 0`; `registry-check.py`, `test-arsenal`, `test-ground-truth`, `test-serve`, and **`37/37` hydrated routes (`0` console errors)** passed; `/adytum` `<title>` verified as `Adytum Planner // 22-Key Hermetic AI Workbench & Spec Gatekeeper` | `PASS` |
+| 7 | `cd /opt/zoth-os && pytest -q` | **`12 passed in 3.47s`** (`exit 0`) | `PASS` |
 | 8 | Fresh CDP interactive & triple-viewport captures (`/tmp/whiteboard-audit-001-after/`) | `:8135` mobile `<44px`: **`0/33`**; `fool.jpg`: `480×720`; `confirmVisible: true`; `hasOfflineLesson: true`; `boundLabels: 3`; `medControls`: all 3 `true`; Studio God-Mode Deck: `Flawed Spec` → `7/100` (`key9Failed: true`), `Auto-Harden` → `100/100` (`stillSaysNoTests: false`), `literalBackticks: false`, `overflowPx: 0`, `errors: []`, `imgsMissingAlt: 0` across all viewports & both themes | `PASS` |
 
 ### Fresh Post-Remediation Screenshots (All Visually Inspected via `read_file`)

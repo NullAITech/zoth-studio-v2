@@ -2,7 +2,7 @@
 
 - **Roster:** `#126` · OS App · `desktop` · on-demand ·
   `chroot /opt/zoth-hub` (source:
-  `~/NullAITech/zoth-os/config/includes.chroot/opt/zoth-hub/`)
+  `/opt/zoth-os/config/includes.chroot/opt/zoth-hub/`)
 - **Stack:** stdlib-only Python server (`hub_server.py`), static UI
   (`public/index.html`, `app.js`, `styles.css`), generated `catalog.json`
   (97 items / 6 categories), CLI wrapper `~/.local/bin/zoth-hub` (+ chroot seed)

@@ -19,7 +19,7 @@ SURFACES = [
     ("S1 /usr/local/bin", "/usr/local/bin"),
     ("S2 ~/.local/bin", os.path.expanduser("~/.local/bin")),
     ("S3 zoth-os chroot",
-     os.path.expanduser("~/NullAITech/zoth-os/config/includes.chroot/usr/local/bin")),
+     os.path.expanduser("/opt/zoth-os/config/includes.chroot/usr/local/bin")),
 ]
 REPO_BIN = ["bin/{id}", "{id}", "dist/{id}", "scripts/{id}"]
 

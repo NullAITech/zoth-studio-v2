@@ -104,7 +104,7 @@ export const SAMPLE_BROWSER_TRANSCRIPT_JSONL = [
     role: 'assistant',
     source: 'agy',
     topic: 'chronicle',
-    content: 'Batched discovery across ~/NullAITech/zoth-studio-v2/server/studio-api.mjs and src/components/tools/ChronicleVaultGodModeTool.jsx.',
+    content: 'Batched discovery across /opt/zoth-studio-v2/server/studio-api.mjs and src/components/tools/ChronicleVaultGodModeTool.jsx.',
   }),
   JSON.stringify({
     timestamp: '2026-11-26T09:13:02-05:00',

@@ -209,7 +209,7 @@ test('JSON, CSV (with formula-injection neutralization), and Markdown exporters 
     timestamp: '2026-11-26T15:00:00Z',
     nodes: [
       { id: 'zoth-studio', code: 'STD', name: '=HYPERLINK("evil")', port: 3000, protocol: 'HTTP', category: 'Hub', ok: true, httpStatus: 200, rttMs: 1.8, status: 'ONLINE' },
-      { id: 'swarm-coordinator', code: 'SWM', name: 'Swarm Coordinator', port: 8989, protocol: 'HTTP', category: 'Swarm', ok: false, httpStatus: null, rttMs: null, status: 'OFFLINE' },
+      { id: 'swarm-coordinator', code: 'SWM', name: 'Legacy swarm bus', port: 8989, protocol: 'HTTP', category: 'Swarm', ok: false, httpStatus: null, rttMs: null, status: 'OFFLINE' },
     ],
     unixSockets: [],
   };

@@ -1,6 +1,6 @@
 # #125 `zoth-gpu-foundry` — Zoth GPU Foundry Observatory + A100 Orchestrator
 
-- **Roster:** `#125` · Ecosystem Repo · `cli` · repo `~/NullAITech/zoth-gpu-foundry`
+- **Roster:** `#125` · Ecosystem Repo · `cli` · repo `/opt/zoth-gpu-foundry`
   (**no git repo / no remote** — plain directory like `zoth-fast`; work lives in
   the working tree only; owner must create/attach a repo to preserve history)
 - **Source:** `server.py` (observatory `:8155`), `gpu_orchestrator.py` (CLI),

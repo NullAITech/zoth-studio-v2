@@ -49,7 +49,7 @@ test('sanitizeCockpitText & sanitizeCockpitPayload redact /home/, /Users/, file:
   assert.ok(!clean.includes('/Users/alice/'), 'Must redact /Users/<user>/');
   assert.ok(!clean.includes('\x00'), 'Must strip NUL bytes');
   assert.ok(!clean.includes(synthKey), 'Must scrub API keys');
-  assert.ok(clean.includes('~/NullAITech/zoth-studio-v2'));
+  assert.ok(clean.includes('/opt/zoth-studio-v2'));
   assert.ok(clean.includes('[REDACTED_SECRET]'));
 
   const nested = sanitizeCockpitPayload({

@@ -398,7 +398,7 @@ function getPresetsForTool(tool) {
             cipher: 'AES-256-CTR-HMAC-SHA256',
             pbkdf2_iterations: 100000,
             egress_policy: 'default-deny-wan',
-            loopback_ports: [8092, 8094, 8095, 9393],
+            loopback_ports: [8136, 8094, 8095, 9393],
           },
           null,
           2

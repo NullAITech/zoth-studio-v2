@@ -4,7 +4,7 @@
   `zoth-live-logger.service` (standing unit — never touched, only read)
 - **Surface audited:** `/etc/systemd/system/zoth-live-logger.service`
   (in-sync with repo source
-  `~/NullAITech/zoth-os/config/includes.chroot/etc/systemd/system/zoth-live-logger.service`),
+  `/opt/zoth-os/config/includes.chroot/etc/systemd/system/zoth-live-logger.service`),
   live unit state, `/var/log/zoth/startup-journal.log`
 - **Baseline:** `8.80 / 10` (`NEEDS FIX`) → **Final:** `9.60 / 10`
   (`9.7 / 9.6 / 9.7 / 9.5 / 9.6`) — **`PASS`**
