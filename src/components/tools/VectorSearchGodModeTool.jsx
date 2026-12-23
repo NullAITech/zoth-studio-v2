@@ -273,7 +273,7 @@ export default function VectorSearchGodModeTool() {
             size="small"
             variant="outlined"
             component="a"
-            href="https://github.com/1nc0gn30/vector-search-engine"
+            href="https://github.com/NullAITech/vector-search-engine"
             target="_blank"
             rel="noopener noreferrer"
             endIcon={<OpenInNewIcon sx={{ fontSize: 13 }} />}

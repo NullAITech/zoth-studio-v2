@@ -38,10 +38,10 @@ const mono = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace';
 const display = '"Celtic Garamond", Georgia, "Times New Roman", serif';
 
 const ECOSYSTEM_PILLS = [
-  { label: 'ZothOS v3.4.0 (23 Daemons)', href: 'https://zothos.nullai.tech' },
-  { label: 'ZothOS-Lite v1.3 (56 Models · toram)', href: 'https://zothos-lite.nullai.tech' },
+  { label: 'ZothOS v3.4.0 (23 Daemons)', href: 'https://zoth.tech/os' },
+  { label: 'ZothOS-Lite v1.3 (56 Models · toram)', href: 'https://zoth.tech/lite' },
   { label: 'Civilization v3.0 (23 Pantheon)', href: 'https://zoth-civilization.netlify.app' },
-  { label: 'ZothNet Mesh', href: 'https://zothnet.nullai.tech' },
+  { label: 'ZothNet Mesh', href: 'https://zoth.tech/net' },
   { label: 'NullAI', href: 'https://nullai.tech' },
   { label: 'FieldKit', href: 'https://nullai.tech/fieldkit' },
   { label: '1nc0gn30', href: 'https://1nc0gn30.si' },

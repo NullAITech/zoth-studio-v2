@@ -806,7 +806,7 @@ ${zipLinesMd}
     {
       label: 'digital-asset-forge on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/digital-asset-forge',
+      href: 'https://github.com/NullAITech/digital-asset-forge',
     },
   ];
 

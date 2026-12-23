@@ -358,7 +358,7 @@ function handleOpen(targetId, { json = false } = {}) {
     kind: ws ? 'workstation' : 'tool',
     route,
     localUrl: `http://127.0.0.1:3000${route}`,
-    productionUrl: `https://zoth.nullai.tech${route}`,
+    productionUrl: `https://zoth.tech${route}`,
   };
 
   if (json) {

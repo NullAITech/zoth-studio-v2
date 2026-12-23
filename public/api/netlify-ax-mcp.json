@@ -5,7 +5,7 @@
   "command": "zoth",
   "args": ["open", "netlify-ax", "--json"],
   "localApi": "http://127.0.0.1:3000/api/studio/netlify-ax",
-  "workstation": "https://zoth.nullai.tech/workstations/netlify-ax",
+  "workstation": "https://zoth.tech/workstations/netlify-ax",
   "description": "Read-only Netlify AX & Serverless Edge inspector, 14-point pre-deployment guardrail auditor, and Edge/Serverless request router simulator over 127.0.0.1:3000.",
   "securityBoundary": {
     "readOnly": true,

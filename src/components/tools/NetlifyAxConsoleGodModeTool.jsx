@@ -148,7 +148,7 @@ export default function NetlifyAxConsoleGodModeTool() {
   const [cliSiteName, setCliSiteName] = useState('zoth-studio-v2');
   const [cliEnvKey, setCliEnvKey] = useState('NODE_VERSION');
   const [cliEnvValue, setCliEnvValue] = useState('20');
-  const [templateDomain, setTemplateDomain] = useState('zoth.nullai.tech');
+  const [templateDomain, setTemplateDomain] = useState('zoth.tech');
   const [templatePublishDir, setTemplatePublishDir] = useState('dist');
 
   const fetchLiveInspector = useCallback(async (forceRefresh = false) => {

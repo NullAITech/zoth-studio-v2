@@ -349,7 +349,7 @@ export function ${componentName}() {
 function RegexDroidWorkstation({ isDark, gold }) {
   const [pattern, setPattern] = useState('(?:https?:\\/\\/)?([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})([/\\S]*)?');
   const [flags, setFlags] = useState('gi');
-  const [testText, setTestText] = useState('Check endpoints at https://zoth.nullai.tech/arsenal or http://127.0.0.1:8094/sse');
+  const [testText, setTestText] = useState('Check endpoints at https://zoth.tech/arsenal or http://127.0.0.1:8094/sse');
   const [matches, setMatches] = useState([]);
   const [regexError, setRegexError] = useState(null);
 
@@ -2481,7 +2481,7 @@ function OsintScoutWorkstation({ isDark, gold }) {
       spf: 'v=spf1 include:_spf.google.com ~all',
       dmarc: 'v=DMARC1; p=quarantine; sp=reject;',
       score: 95,
-      subs: ['zoth.nullai.tech', 'studio.nullai.tech', 'api.nullai.tech', 'cdn.nullai.tech']
+      subs: ['zoth.tech', 'studio.nullai.tech', 'api.nullai.tech', 'cdn.nullai.tech']
     },
     '1nc0gn30.si': {
       a: ['75.2.60.5'],

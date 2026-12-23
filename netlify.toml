@@ -17,7 +17,7 @@
   node_bundler = "esbuild"
 
 [images]
-  remote_images = ["https://zoth.nullai.tech/.*", "https://*.nullai.tech/.*"]
+  remote_images = ["https://zoth.tech/.*", "https://*.nullai.tech/.*"]
 
 # ── Netlify Edge Functions (Ultra-Low Latency Edge Telemetry) ──
 [[edge_functions]]
@@ -72,7 +72,7 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "frame-ancestors 'self' https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*"
+    Content-Security-Policy = "frame-ancestors 'self' https://zoth.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(self), microphone=(self), geolocation=()"

@@ -969,7 +969,7 @@ export function AgentCapsuleJailGodModeTool() {
           Engineered by Neal Frazier Tech (@1nc0gn30) •{' '}
           <Link href="https://nullai.tech" target="_blank" rel="noopener noreferrer" sx={{ color: t.sub, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>NullAI Platform</Link>
           {' · '}
-          <Link href="https://github.com/1nc0gn30/agent-capsule-jail" target="_blank" rel="noopener noreferrer" sx={{ color: t.sub, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>source</Link>
+          <Link href="https://github.com/NullAITech/agent-capsule-jail" target="_blank" rel="noopener noreferrer" sx={{ color: t.sub, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>source</Link>
         </Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
           <Button href={STRIPE_COFFEE_URL} target="_blank" rel="noopener noreferrer" variant="outlined" sx={{ ...btnSx, borderColor: t.border, color: t.gold }}>

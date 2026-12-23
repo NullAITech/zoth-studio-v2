@@ -196,7 +196,7 @@ Each card is the whole episode: hook, the three beats to show, the reason it is 
 
 ### 1. Chronicle Vault — `Zoth Pill-001`
 
-*Memory & Brain · local_cli · https://zoth.nullai.tech/tools/zoth-memory-vault/*
+*Memory & Brain · local_cli · https://zoth.tech/tools/zoth-memory-vault/*
 
 **Hook:** Every Hermes and AGY session, mined for continuity.
 
@@ -213,14 +213,14 @@ Every Hermes and AGY session, mined for continuity.
 
 Turns scattered agent transcripts into searchable local memory that stops repeat mistakes.
 
-https://zoth.nullai.tech/tools/zoth-memory-vault/
+https://zoth.tech/tools/zoth-memory-vault/
 100% local, zero telemetry, free.
 #AgentMemory #ZothStudio #ZothPills
 ```
 
 ### 2. Neuro-Memory Daemon — `Zoth Pill-002`
 
-*Memory & Brain · local_cli · https://zoth.nullai.tech/tools/neuro-memory-daemon/*
+*Memory & Brain · local_cli · https://zoth.tech/tools/neuro-memory-daemon/*
 
 **Hook:** Memory with a biology, not a table.
 
@@ -237,14 +237,14 @@ Memory with a biology, not a table.
 
 Persistent agent memory you can actually inspect and reason about.
 
-https://zoth.nullai.tech/tools/neuro-memory-daemon/
+https://zoth.tech/tools/neuro-memory-daemon/
 100% local, zero telemetry, free.
 #AgentMemory #ZothStudio #ZothPills
 ```
 
 ### 3. 21-Agent Swarm Multiplexer — `Zoth Pill-003`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-swarm-multiplexer/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-swarm-multiplexer/*
 
 **Hook:** Twenty-one agents, twenty-one terminals, one daemon.
 
@@ -261,14 +261,14 @@ Twenty-one agents, twenty-one terminals, one daemon.
 
 Run a whole swarm of agents with per-terminal control instead of babysitting tabs.
 
-https://zoth.nullai.tech/tools/zoth-swarm-multiplexer/
+https://zoth.tech/tools/zoth-swarm-multiplexer/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 4. AZOTH Local Archon Agent — `Zoth Pill-004`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/azoth-local-agent/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/azoth-local-agent/*
 
 **Hook:** Dispatch an agent swarm with zero telemetry.
 
@@ -285,14 +285,14 @@ Dispatch an agent swarm with zero telemetry.
 
 The local orchestration core other Zoth agents dispatch through.
 
-https://zoth.nullai.tech/tools/azoth-local-agent/
+https://zoth.tech/tools/azoth-local-agent/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 5. Sovereign Agent Signal Bridge — `Zoth Pill-005`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/sovereign-agent-bridge/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/sovereign-agent-bridge/*
 
 **Hook:** Agents talking to each other, end-to-end encrypted.
 
@@ -309,14 +309,14 @@ Agents talking to each other, end-to-end encrypted.
 
 Swarm IPC that never puts plaintext on the wire.
 
-https://zoth.nullai.tech/tools/sovereign-agent-bridge/
+https://zoth.tech/tools/sovereign-agent-bridge/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 6. Vector Search Engine & Studio — `Zoth Pill-006`
 
-*Swarm & Core · browser · https://zoth.nullai.tech/tools/vector-search-engine/*
+*Swarm & Core · browser · https://zoth.tech/tools/vector-search-engine/*
 
 **Hook:** A vector database that runs in the browser.
 
@@ -333,14 +333,14 @@ A vector database that runs in the browser.
 
 Understand and prototype retrieval locally before you rent a cluster.
 
-https://zoth.nullai.tech/tools/vector-search-engine/
+https://zoth.tech/tools/vector-search-engine/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 7. Zela Glasses Guide — `Zoth Pill-007`
 
-*Swarm & Core · browser · https://zoth.nullai.tech/tools/zela-glasses-guide/*
+*Swarm & Core · browser · https://zoth.tech/tools/zela-glasses-guide/*
 
 **Hook:** Mission coaching through smart glasses.
 
@@ -357,14 +357,14 @@ Mission coaching through smart glasses.
 
 A hands-free assistant that stays on your own mesh the whole time.
 
-https://zoth.nullai.tech/tools/zela-glasses-guide/
+https://zoth.tech/tools/zela-glasses-guide/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 8. Zoth AutoBot — `Zoth Pill-008`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-autobot/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-autobot/*
 
 **Hook:** Context-window Autonomous Bot Governor v4.3.0 (:8192) monitoring Antigravity (AGY).
 
@@ -381,14 +381,14 @@ Context-window Autonomous Bot Governor v4.3.0 (:8192) monitoring Antigravity (AG
 
 Context-window Autonomous Bot Governor v4.3.0 (:8192) monitoring Antigravity (AGY), multi-profile Hermes & Meta Muse Code sessions with OpenAPI 3.1 (/api/openapi.json · 56 routes), 18 Annotated MCP Tools, 10/10 Doctor, 134× incremental tail parsing, <8ms warm scans, 5-axis Shannon focus, Bot Fleet Studio (76 synced bots, 100/100 fleet health, Workspace Auto-Harvest, single-bot export/import/clone), native 3-runtime Auto-Router, Full-History Corpus Backfill, 1-click sanitized Context Handoff Briefs, trajectory replay, 5-clip /autobot showcase, Chronicle Vault continuity, and 9/9 deterministic proofs.
 
-https://zoth.nullai.tech/tools/zoth-autobot/
+https://zoth.tech/tools/zoth-autobot/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 9. Zoth Bot Desktop Companion — `Zoth Pill-009`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-bot/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-bot/*
 
 **Hook:** Ctrl+Shift+Space and the bot is on your desk.
 
@@ -405,14 +405,14 @@ Ctrl+Shift+Space and the bot is on your desk.
 
 An always-on local assistant, kept on a leash you control.
 
-https://zoth.nullai.tech/tools/zoth-bot/
+https://zoth.tech/tools/zoth-bot/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 10. Zoth Bot OS — `Zoth Pill-010`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-bot-os/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-bot-os/*
 
 **Hook:** Your entire agent fleet, controlled from your phone over Tailscale.
 
@@ -429,14 +429,14 @@ Your entire agent fleet, controlled from your phone over Tailscale.
 
 Unifies Hermes, AGY, Chronicle Vault, Social Playbooks, and Netlify Cove into one private command deck.
 
-https://zoth.nullai.tech/tools/zoth-bot-os/
+https://zoth.tech/tools/zoth-bot-os/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 11. Zoth Civilization v3.0 — `Zoth Pill-011`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-civilization/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-civilization/*
 
 **Hook:** Twenty-three agents running an actual society.
 
@@ -453,14 +453,14 @@ Twenty-three agents running an actual society.
 
 Multi-agent dynamics you can observe and reason about, not just prompt.
 
-https://zoth.nullai.tech/tools/zoth-civilization/
+https://zoth.tech/tools/zoth-civilization/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 12. Zoth Egregore — `Zoth Pill-012`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-egregore/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-egregore/*
 
 **Hook:** One model, 3,456 co-prime cognitive lenses.
 
@@ -477,14 +477,14 @@ One model, 3,456 co-prime cognitive lenses.
 
 Collective-intelligence inference with zero external dependencies, drop-in for any OpenAI client.
 
-https://zoth.nullai.tech/tools/zoth-egregore/
+https://zoth.tech/tools/zoth-egregore/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 13. Zoth Obsidian Tracker — `Zoth Pill-013`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-obsidian-tracker/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-obsidian-tracker/*
 
 **Hook:** A 78-tool verification matrix, live.
 
@@ -501,14 +501,14 @@ A 78-tool verification matrix, live.
 
 Ecosystem status without maintaining a spreadsheet by hand.
 
-https://zoth.nullai.tech/tools/zoth-obsidian-tracker/
+https://zoth.tech/tools/zoth-obsidian-tracker/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 14. Zoth OS v3.4.0 — `Zoth Pill-014`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-os/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-os/*
 
 **Hook:** A sovereign AI distro that actually boots.
 
@@ -525,14 +525,14 @@ A sovereign AI distro that actually boots.
 
 Kali and Parrot parity without the cloud dependency.
 
-https://zoth.nullai.tech/tools/zoth-os/
+https://zoth.tech/tools/zoth-os/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 15. Zoth Relay (MCP Agent Bridge) — `Zoth Pill-015`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-relay/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-relay/*
 
 **Hook:** Many agents, one machine, per-agent tokens.
 
@@ -549,14 +549,14 @@ Many agents, one machine, per-agent tokens.
 
 Lets a swarm share one ZothOS box without any agent inheriting the others' authority.
 
-https://zoth.nullai.tech/tools/zoth-relay/
+https://zoth.tech/tools/zoth-relay/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 16. Zoth X Connector — `Zoth Pill-016`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zoth-x-connector/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zoth-x-connector/*
 
 **Hook:** Run X automation from your own machine.
 
@@ -573,14 +573,14 @@ Run X automation from your own machine.
 
 Own your X automation instead of renting a SaaS scheduler.
 
-https://zoth.nullai.tech/tools/zoth-x-connector/
+https://zoth.tech/tools/zoth-x-connector/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 17. ZothNet (Sovereign Darknet Mesh) — `Zoth Pill-017`
 
-*Swarm & Core · local_cli · https://zoth.nullai.tech/tools/zothnet/*
+*Swarm & Core · local_cli · https://zoth.tech/tools/zothnet/*
 
 **Hook:** A darknet mesh with no DNS at all.
 
@@ -597,14 +597,14 @@ A darknet mesh with no DNS at all.
 
 Transport built on the assumption that the network is hostile.
 
-https://zoth.nullai.tech/tools/zothnet/
+https://zoth.tech/tools/zothnet/
 100% local, zero telemetry, free.
 #ZothSwarm #ZothStudio #ZothPills
 ```
 
 ### 18. Aether Observatory — `Zoth Pill-018`
 
-*System & Telemetry · local_cli · https://zoth.nullai.tech/tools/aether-observatory/*
+*System & Telemetry · local_cli · https://zoth.tech/tools/aether-observatory/*
 
 **Hook:** Every port, daemon and thermal zone as a 60fps orbit.
 
@@ -621,14 +621,14 @@ Every port, daemon and thermal zone as a 60fps orbit.
 
 You can read a whole machine's state at a glance and rewind to the minute it changed.
 
-https://zoth.nullai.tech/tools/aether-observatory/
+https://zoth.tech/tools/aether-observatory/
 100% local, zero telemetry, free.
 #Observability #ZothStudio #ZothPills
 ```
 
 ### 19. Agent Flight Recorder — `Zoth Pill-019`
 
-*Forensics & Telemetry · local-daemon · https://zoth.nullai.tech/tools/agent-flight-recorder/*
+*Forensics & Telemetry · local-daemon · https://zoth.tech/tools/agent-flight-recorder/*
 
 **Hook:** A black box for agents: rewind the whole incident.
 
@@ -645,14 +645,14 @@ A black box for agents: rewind the whole incident.
 
 Post-incident forensics for when an agent does something inexplicable.
 
-https://zoth.nullai.tech/tools/agent-flight-recorder/
+https://zoth.tech/tools/agent-flight-recorder/
 100% local, zero telemetry, free.
 #DFIR #ZothStudio #ZothPills
 ```
 
 ### 20. Agent Capsule Jail — `Zoth Pill-020`
 
-*Security & Enclave · local-daemon · https://zoth.nullai.tech/tools/agent-capsule-jail/*
+*Security & Enclave · local-daemon · https://zoth.tech/tools/agent-capsule-jail/*
 
 **Hook:** An untrusted agent, sealed inside a kernel enclave.
 
@@ -669,14 +669,14 @@ An untrusted agent, sealed inside a kernel enclave.
 
 Run third-party agents behind a hard boundary that also refuses to leak secrets.
 
-https://zoth.nullai.tech/tools/agent-capsule-jail/
+https://zoth.tech/tools/agent-capsule-jail/
 100% local, zero telemetry, free.
 #AppSec #ZothStudio #ZothPills
 ```
 
 ### 21. Agent Policy Auditor — `Zoth Pill-021`
 
-*Security & Enclave · local-daemon · https://zoth.nullai.tech/tools/agent-policy-auditor/*
+*Security & Enclave · local-daemon · https://zoth.tech/tools/agent-policy-auditor/*
 
 **Hook:** What can your agent actually do? Prove it.
 
@@ -693,14 +693,14 @@ What can your agent actually do? Prove it.
 
 Capability governance for agents that are already in production.
 
-https://zoth.nullai.tech/tools/agent-policy-auditor/
+https://zoth.tech/tools/agent-policy-auditor/
 100% local, zero telemetry, free.
 #AppSec #ZothStudio #ZothPills
 ```
 
 ### 22. GhidraMCP Binary Reverse Engineering Bridge — `Zoth Pill-022`
 
-*Security & Enclave · local_cli · https://zoth.nullai.tech/tools/ghidra-mcp-bridge/*
+*Security & Enclave · local_cli · https://zoth.tech/tools/ghidra-mcp-bridge/*
 
 **Hook:** Let an agent read the decompiler.
 
@@ -717,14 +717,14 @@ Let an agent read the decompiler.
 
 Binary reverse engineering with agent leverage instead of manual clicking.
 
-https://zoth.nullai.tech/tools/ghidra-mcp-bridge/
+https://zoth.tech/tools/ghidra-mcp-bridge/
 100% local, zero telemetry, free.
 #AppSec #ZothStudio #ZothPills
 ```
 
 ### 23. Shodan Attack Surface Sentinel — `Zoth Pill-023`
 
-*Security & Enclave · local_cli · https://zoth.nullai.tech/tools/shodan-surface-sentinel/*
+*Security & Enclave · local_cli · https://zoth.tech/tools/shodan-surface-sentinel/*
 
 **Hook:** Your own exposures, audited defensively.
 
@@ -741,14 +741,14 @@ Your own exposures, audited defensively.
 
 You cannot patch what you cannot see, and you cannot see it from inside.
 
-https://zoth.nullai.tech/tools/shodan-surface-sentinel/
+https://zoth.tech/tools/shodan-surface-sentinel/
 100% local, zero telemetry, free.
 #AppSec #ZothStudio #ZothPills
 ```
 
 ### 24. Zoth Bounty Research Hub — `Zoth Pill-024`
 
-*Security & Enclave · local_cli · https://zoth.nullai.tech/tools/zoth-bounty/*
+*Security & Enclave · local_cli · https://zoth.tech/tools/zoth-bounty/*
 
 **Hook:** Disclosure tracking with zero false positives.
 
@@ -765,14 +765,14 @@ Disclosure tracking with zero false positives.
 
 Responsible disclosure needs a pipeline, not a spreadsheet.
 
-https://zoth.nullai.tech/tools/zoth-bounty/
+https://zoth.tech/tools/zoth-bounty/
 100% local, zero telemetry, free.
 #AppSec #ZothStudio #ZothPills
 ```
 
 ### 25. Zoth Math Pillar HUD — `Zoth Pill-025`
 
-*Security & Enclave · local_cli · https://zoth.nullai.tech/tools/zoth-math-pillar/*
+*Security & Enclave · local_cli · https://zoth.tech/tools/zoth-math-pillar/*
 
 **Hook:** Four pillars of live security telemetry.
 
@@ -789,14 +789,14 @@ Four pillars of live security telemetry.
 
 Machine truth in a single always-visible HUD.
 
-https://zoth.nullai.tech/tools/zoth-math-pillar/
+https://zoth.tech/tools/zoth-math-pillar/
 100% local, zero telemetry, free.
 #AppSec #ZothStudio #ZothPills
 ```
 
 ### 26. Agent Budget Sentinel — `Zoth Pill-026`
 
-*Security & Network · hybrid · https://zoth.nullai.tech/tools/agent-budget-sentinel/*
+*Security & Network · hybrid · https://zoth.tech/tools/agent-budget-sentinel/*
 
 **Hook:** Kill the runaway agent at the dollar, not the invoice.
 
@@ -813,14 +813,14 @@ Kill the runaway agent at the dollar, not the invoice.
 
 Stops agents from burning money silently between deploys.
 
-https://zoth.nullai.tech/tools/agent-budget-sentinel/
+https://zoth.tech/tools/agent-budget-sentinel/
 100% local, zero telemetry, free.
 #Egress #ZothStudio #ZothPills
 ```
 
 ### 27. Agent Egress Sentinel — `Zoth Pill-027`
 
-*Security & Network · local-daemon · https://zoth.nullai.tech/tools/agent-egress-sentinel/*
+*Security & Network · local-daemon · https://zoth.tech/tools/agent-egress-sentinel/*
 
 **Hook:** Catch the phone-home before it leaves the box.
 
@@ -837,14 +837,14 @@ Catch the phone-home before it leaves the box.
 
 Egress is the last honest signal that an agent went rogue.
 
-https://zoth.nullai.tech/tools/agent-egress-sentinel/
+https://zoth.tech/tools/agent-egress-sentinel/
 100% local, zero telemetry, free.
 #Egress #ZothStudio #ZothPills
 ```
 
 ### 28. Agent Prompt Firewall — `Zoth Pill-028`
 
-*Security & Network · local-daemon · https://zoth.nullai.tech/tools/agent-prompt-firewall/*
+*Security & Network · local-daemon · https://zoth.tech/tools/agent-prompt-firewall/*
 
 **Hook:** Prompt injection dies at the edge.
 
@@ -861,14 +861,14 @@ Prompt injection dies at the edge.
 
 Inline defense for LLM apps with zero token leak.
 
-https://zoth.nullai.tech/tools/agent-prompt-firewall/
+https://zoth.tech/tools/agent-prompt-firewall/
 100% local, zero telemetry, free.
 #Egress #ZothStudio #ZothPills
 ```
 
 ### 29. Zoth Red/Blue Arena — `Zoth Pill-029`
 
-*Security & Network · local_cli · https://zoth.nullai.tech/tools/zoth-redblue-arena/*
+*Security & Network · local_cli · https://zoth.tech/tools/zoth-redblue-arena/*
 
 **Hook:** Zoth Red/Blue Team Wing (:8162) uniting a zero-upload browser-local PE32/PE32+ & ELF32/ELF64 Binary Dissector (Shannon entropy.
 
@@ -885,14 +885,14 @@ Zoth Red/Blue Team Wing (:8162) uniting a zero-upload browser-local PE32/PE32+ &
 
 Zoth Red/Blue Team Wing (:8162) uniting a zero-upload browser-local PE32/PE32+ & ELF32/ELF64 Binary Dissector (Shannon entropy, mitigations, strings, CAPA-style ATT&CK capabilities), live Sigma YAML & YARA Detection Forge (Splunk SPL, Elastic KQL, Wazuh XML, SQL transpiler + byte-offset scanner), PCAP/PCAPNG & Zeek Flow/Beacon Analyzer (RITA beacon scoring, DNS tunneling entropy, TLS ClientHello MD5 JA3, Sigma/Suricata rule synthesis), interactive 10x30 MITRE ATT&CK Coverage Matrix with Navigator v4.5 JSON export, loopback ZothOS sensor telemetry, and 7-tool stdio MCP server.
 
-https://zoth.nullai.tech/tools/zoth-redblue-arena/
+https://zoth.tech/tools/zoth-redblue-arena/
 100% local, zero telemetry, free.
 #Egress #ZothStudio #ZothPills
 ```
 
 ### 30. Anderson Security Sentinel — `Zoth Pill-030`
 
-*Security & OpSec · local-daemon · https://zoth.nullai.tech/tools/anderson-security-sentinel/*
+*Security & OpSec · local-daemon · https://zoth.tech/tools/anderson-security-sentinel/*
 
 **Hook:** Your laptop grows a perimeter.
 
@@ -909,14 +909,14 @@ Your laptop grows a perimeter.
 
 Physical-layer awareness for a machine that travels between networks.
 
-https://zoth.nullai.tech/tools/anderson-security-sentinel/
+https://zoth.tech/tools/anderson-security-sentinel/
 100% local, zero telemetry, free.
 #OpSec #ZothStudio #ZothPills
 ```
 
 ### 31. AudioCipher Stego Studio — `Zoth Pill-031`
 
-*Security & OpSec · hybrid · https://zoth.nullai.tech/tools/audiocipher-stego-engine/*
+*Security & OpSec · hybrid · https://zoth.tech/tools/audiocipher-stego-engine/*
 
 **Hook:** Air-gap comms, carried by sound.
 
@@ -933,14 +933,14 @@ Air-gap comms, carried by sound.
 
 Move data across an air gap with no network path at all.
 
-https://zoth.nullai.tech/tools/audiocipher-stego-engine/
+https://zoth.tech/tools/audiocipher-stego-engine/
 100% local, zero telemetry, free.
 #OpSec #ZothStudio #ZothPills
 ```
 
 ### 32. Agent God's Eye — `Zoth Pill-032`
 
-*Security & Recon · local-daemon · https://zoth.nullai.tech/tools/agent-gods-eye/*
+*Security & Recon · local-daemon · https://zoth.tech/tools/agent-gods-eye/*
 
 **Hook:** Planet-scale attack surface, in 3D, fully offline.
 
@@ -957,14 +957,14 @@ Planet-scale attack surface, in 3D, fully offline.
 
 Scope an engagement's public surface in minutes instead of tabs.
 
-https://zoth.nullai.tech/tools/agent-gods-eye/
+https://zoth.tech/tools/agent-gods-eye/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 33. Domain Intel OSINT Scout — `Zoth Pill-033`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/osint-scout-skill/*
+*Security & Recon · browser · https://zoth.tech/tools/osint-scout-skill/*
 
 **Hook:** A domain's whole history, from Certificate Transparency.
 
@@ -981,14 +981,14 @@ A domain's whole history, from Certificate Transparency.
 
 Passive reconnaissance before you touch a single packet at the target.
 
-https://zoth.nullai.tech/tools/osint-scout-skill/
+https://zoth.tech/tools/osint-scout-skill/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 34. EnvGuard Secrets Vault — `Zoth Pill-034`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/envguard-secrets-vault/*
+*Security & Recon · browser · https://zoth.tech/tools/envguard-secrets-vault/*
 
 **Hook:** Secrets that never touch a cloud.
 
@@ -1005,14 +1005,14 @@ Secrets that never touch a cloud.
 
 Hardware vault plus quorum release, so no single machine holds the key.
 
-https://zoth.nullai.tech/tools/envguard-secrets-vault/
+https://zoth.tech/tools/envguard-secrets-vault/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 35. HexStrike Security Arsenal — `Zoth Pill-035`
 
-*Security & Recon · local_cli · https://zoth.nullai.tech/tools/hexstrike-arsenal/*
+*Security & Recon · local_cli · https://zoth.tech/tools/hexstrike-arsenal/*
 
 **Hook:** The audit suite that lives on your own box.
 
@@ -1029,14 +1029,14 @@ The audit suite that lives on your own box.
 
 Scoped offensive tooling that never leaves the machine.
 
-https://zoth.nullai.tech/tools/hexstrike-arsenal/
+https://zoth.tech/tools/hexstrike-arsenal/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 36. JWT Inspector Guard — `Zoth Pill-036`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/jwt-inspector-guard/*
+*Security & Recon · browser · https://zoth.tech/tools/jwt-inspector-guard/*
 
 **Hook:** Decode, verify, then try to break your own JWT.
 
@@ -1053,14 +1053,14 @@ Decode, verify, then try to break your own JWT.
 
 Auth bugs found on your desk instead of in production.
 
-https://zoth.nullai.tech/tools/jwt-inspector-guard/
+https://zoth.tech/tools/jwt-inspector-guard/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 37. Payload Entropy Studio — `Zoth Pill-037`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/payload-entropy-studio/*
+*Security & Recon · browser · https://zoth.tech/tools/payload-entropy-studio/*
 
 **Hook:** Entropy reveals the payload.
 
@@ -1077,14 +1077,14 @@ Entropy reveals the payload.
 
 Deobfuscation and defensive rules derived from one sample, client-side.
 
-https://zoth.nullai.tech/tools/payload-entropy-studio/
+https://zoth.tech/tools/payload-entropy-studio/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 38. SubSweep Lead Scanner — `Zoth Pill-038`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/subsweep-lead-scanner/*
+*Security & Recon · browser · https://zoth.tech/tools/subsweep-lead-scanner/*
 
 **Hook:** Find the companies worth pitching, before you pitch.
 
@@ -1101,14 +1101,14 @@ Find the companies worth pitching, before you pitch.
 
 Lead intelligence built only from public data, with zero cloud egress.
 
-https://zoth.nullai.tech/tools/subsweep-lead-scanner/
+https://zoth.tech/tools/subsweep-lead-scanner/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 39. Web Security Guard — `Zoth Pill-039`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/web-security-guard/*
+*Security & Recon · browser · https://zoth.tech/tools/web-security-guard/*
 
 **Hook:** Headers, TLS and CSP in one audit.
 
@@ -1125,14 +1125,14 @@ Headers, TLS and CSP in one audit.
 
 The cheapest wins against entire classes of web vulnerabilities.
 
-https://zoth.nullai.tech/tools/web-security-guard/
+https://zoth.tech/tools/web-security-guard/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 40. YARA-X & Sigma Threat Rule Forge — `Zoth Pill-040`
 
-*Security & Recon · browser · https://zoth.nullai.tech/tools/yara-sigma-forge/*
+*Security & Recon · browser · https://zoth.tech/tools/yara-sigma-forge/*
 
 **Hook:** Detection rules from a sample, client-side.
 
@@ -1149,14 +1149,14 @@ Detection rules from a sample, client-side.
 
 Detection engineering without uploading a single sample anywhere.
 
-https://zoth.nullai.tech/tools/yara-sigma-forge/
+https://zoth.tech/tools/yara-sigma-forge/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 41. Zoth OSINT Workstation & Masterclass — `Zoth Pill-041`
 
-*Security & Recon · hybrid · https://zoth.nullai.tech/tools/zoth-osint/*
+*Security & Recon · hybrid · https://zoth.tech/tools/zoth-osint/*
 
 **Hook:** Ten OSINT modules inside one investigation.
 
@@ -1173,14 +1173,14 @@ Ten OSINT modules inside one investigation.
 
 Covers the whole arc from collection to finished intelligence product.
 
-https://zoth.nullai.tech/tools/zoth-osint/
+https://zoth.tech/tools/zoth-osint/
 100% local, zero telemetry, free.
 #Recon #ZothStudio #ZothPills
 ```
 
 ### 42. CertPath Roadmap Studio — `Zoth Pill-042`
 
-*Automation · browser · https://zoth.nullai.tech/tools/certpath-roadmap-studio/*
+*Automation · browser · https://zoth.tech/tools/certpath-roadmap-studio/*
 
 **Hook:** 137 certifications, solved as one dependency graph.
 
@@ -1197,14 +1197,14 @@ https://zoth.nullai.tech/tools/zoth-osint/
 
 Career pathing as a graph instead of guesswork and forum threads.
 
-https://zoth.nullai.tech/tools/certpath-roadmap-studio/
+https://zoth.tech/tools/certpath-roadmap-studio/
 100% local, zero telemetry, free.
 #DevOps #ZothStudio #ZothPills
 ```
 
 ### 43. CronRhythm Studio — `Zoth Pill-043`
 
-*Automation · browser · https://zoth.nullai.tech/tools/cron-rhythm-studio/*
+*Automation · browser · https://zoth.tech/tools/cron-rhythm-studio/*
 
 **Hook:** Cron you can finally see.
 
@@ -1221,14 +1221,14 @@ Cron you can finally see.
 
 Schedule bugs stay invisible until they fire in production.
 
-https://zoth.nullai.tech/tools/cron-rhythm-studio/
+https://zoth.tech/tools/cron-rhythm-studio/
 100% local, zero telemetry, free.
 #DevOps #ZothStudio #ZothPills
 ```
 
 ### 44. OmniPost Social Engine — `Zoth Pill-044`
 
-*Automation · browser · https://zoth.nullai.tech/tools/omnipost-social-engine/*
+*Automation · browser · https://zoth.tech/tools/omnipost-social-engine/*
 
 **Hook:** One draft, every platform's native format.
 
@@ -1245,14 +1245,14 @@ One draft, every platform's native format.
 
 Writing is only a fifth of the real cost of posting everywhere.
 
-https://zoth.nullai.tech/tools/omnipost-social-engine/
+https://zoth.tech/tools/omnipost-social-engine/
 100% local, zero telemetry, free.
 #DevOps #ZothStudio #ZothPills
 ```
 
 ### 45. Regex Droid Studio — `Zoth Pill-045`
 
-*Automation · browser · https://zoth.nullai.tech/tools/regex-droid-builder/*
+*Automation · browser · https://zoth.tech/tools/regex-droid-builder/*
 
 **Hook:** Regex you can see — and that will not ReDoS.
 
@@ -1269,14 +1269,14 @@ Regex you can see — and that will not ReDoS.
 
 Regex is where production outages hide in plain sight.
 
-https://zoth.nullai.tech/tools/regex-droid-builder/
+https://zoth.tech/tools/regex-droid-builder/
 100% local, zero telemetry, free.
 #DevOps #ZothStudio #ZothPills
 ```
 
 ### 46. Digital Asset Forge — `Zoth Pill-046`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/digital-asset-forge/*
+*Commerce & MCP · browser · https://zoth.tech/tools/digital-asset-forge/*
 
 **Hook:** A 300 DPI wall art pack in a single pass.
 
@@ -1293,14 +1293,14 @@ A 300 DPI wall art pack in a single pass.
 
 Digital downloads are the highest-margin product a seller can ship.
 
-https://zoth.nullai.tech/tools/digital-asset-forge/
+https://zoth.tech/tools/digital-asset-forge/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 47. Etsy Connector — `Zoth Pill-047`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/etsy-connector/*
+*Commerce & MCP · browser · https://zoth.tech/tools/etsy-connector/*
 
 **Hook:** Etsy Open API v3, straight from the studio.
 
@@ -1317,14 +1317,14 @@ Etsy Open API v3, straight from the studio.
 
 Removes the spreadsheet glue from day-to-day Etsy operations.
 
-https://zoth.nullai.tech/tools/etsy-connector/
+https://zoth.tech/tools/etsy-connector/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 48. Gelato Connector — `Zoth Pill-048`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/gelato-connector/*
+*Commerce & MCP · browser · https://zoth.tech/tools/gelato-connector/*
 
 **Hook:** 32 countries, cheapest print route wins.
 
@@ -1341,14 +1341,14 @@ https://zoth.nullai.tech/tools/etsy-connector/
 
 Print routing is a margin problem before it is a logistics problem.
 
-https://zoth.nullai.tech/tools/gelato-connector/
+https://zoth.tech/tools/gelato-connector/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 49. POD Margin Sentinel — `Zoth Pill-049`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/pod-margin-sentinel/*
+*Commerce & MCP · browser · https://zoth.tech/tools/pod-margin-sentinel/*
 
 **Hook:** Real profit per SKU, with 2026 fees included.
 
@@ -1365,14 +1365,14 @@ Real profit per SKU, with 2026 fees included.
 
 Prices set by guessing are the fastest way to lose money on volume.
 
-https://zoth.nullai.tech/tools/pod-margin-sentinel/
+https://zoth.tech/tools/pod-margin-sentinel/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 50. POD Mockup Forge — `Zoth Pill-050`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/pod-mockup-forge/*
+*Commerce & MCP · browser · https://zoth.tech/tools/pod-mockup-forge/*
 
 **Hook:** Photorealistic mockups at 60fps.
 
@@ -1389,14 +1389,14 @@ Photorealistic mockups at 60fps.
 
 The listing photo decides the click, and the click decides everything.
 
-https://zoth.nullai.tech/tools/pod-mockup-forge/
+https://zoth.tech/tools/pod-mockup-forge/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 51. POD Smart Router — `Zoth Pill-051`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/pod-smart-router/*
+*Commerce & MCP · browser · https://zoth.tech/tools/pod-smart-router/*
 
 **Hook:** Printify or Gelato? Let landed cost decide.
 
@@ -1413,14 +1413,14 @@ Printify or Gelato? Let landed cost decide.
 
 Every routing decision is pure margin, made thousands of times.
 
-https://zoth.nullai.tech/tools/pod-smart-router/
+https://zoth.tech/tools/pod-smart-router/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 52. Printify Connector — `Zoth Pill-052`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/printify-connector/*
+*Commerce & MCP · browser · https://zoth.tech/tools/printify-connector/*
 
 **Hook:** Printify operations without the spreadsheet.
 
@@ -1437,14 +1437,14 @@ Printify operations without the spreadsheet.
 
 Fewer rejected prints and better margins from the same catalog.
 
-https://zoth.nullai.tech/tools/printify-connector/
+https://zoth.tech/tools/printify-connector/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 53. Shopify Connector — `Zoth Pill-053`
 
-*Commerce & MCP · browser · https://zoth.nullai.tech/tools/shopify-connector/*
+*Commerce & MCP · browser · https://zoth.tech/tools/shopify-connector/*
 
 **Hook:** Etsy listing to Shopify in one click.
 
@@ -1461,14 +1461,14 @@ Etsy listing to Shopify in one click.
 
 Multi-channel selling without re-entering every product by hand.
 
-https://zoth.nullai.tech/tools/shopify-connector/
+https://zoth.tech/tools/shopify-connector/
 100% local, zero telemetry, free.
 #POD #ZothStudio #ZothPills
 ```
 
 ### 54. Etsy POD Forge — `Zoth Pill-054`
 
-*Commerce & POD · browser · https://zoth.nullai.tech/tools/etsy-pod-forge/*
+*Commerce & POD · browser · https://zoth.tech/tools/etsy-pod-forge/*
 
 **Hook:** From idea to live listing in one pass.
 
@@ -1485,14 +1485,14 @@ From idea to live listing in one pass.
 
 POD listings without hiring a designer or a copywriter.
 
-https://zoth.nullai.tech/tools/etsy-pod-forge/
+https://zoth.tech/tools/etsy-pod-forge/
 100% local, zero telemetry, free.
 #PrintOnDemand #ZothStudio #ZothPills
 ```
 
 ### 55. Product Hunt Connector (zoth-ph) — `Zoth Pill-055`
 
-*Commerce & POD · local_cli · https://zoth.nullai.tech/tools/producthunt-connector/*
+*Commerce & POD · local_cli · https://zoth.tech/tools/producthunt-connector/*
 
 **Hook:** Launch day, tracked from your own machine.
 
@@ -1509,14 +1509,14 @@ Launch day, tracked from your own machine.
 
 Launch telemetry without handing an API token to a third-party dashboard.
 
-https://zoth.nullai.tech/tools/producthunt-connector/
+https://zoth.tech/tools/producthunt-connector/
 100% local, zero telemetry, free.
 #PrintOnDemand #ZothStudio #ZothPills
 ```
 
 ### 56. YourDigitalSpace POD Showcase — `Zoth Pill-056`
 
-*Commerce & POD · local_cli · https://zoth.nullai.tech/tools/storefront-catalog/*
+*Commerce & POD · local_cli · https://zoth.tech/tools/storefront-catalog/*
 
 **Hook:** Ten products, 62.6% blended margin.
 
@@ -1533,14 +1533,14 @@ Ten products, 62.6% blended margin.
 
 A POD catalog you can actually start, not a theory about one.
 
-https://zoth.nullai.tech/tools/storefront-catalog/
+https://zoth.tech/tools/storefront-catalog/
 100% local, zero telemetry, free.
 #PrintOnDemand #ZothStudio #ZothPills
 ```
 
 ### 57. CreatorPlaybooks — `Zoth Pill-057`
 
-*Education & Growth · browser · https://zoth.nullai.tech/tools/creatorplaybooks/*
+*Education & Growth · browser · https://zoth.tech/tools/creatorplaybooks/*
 
 **Hook:** The playbooks top operators actually run.
 
@@ -1557,14 +1557,14 @@ The playbooks top operators actually run.
 
 Curated operator knowledge that keeps working offline.
 
-https://zoth.nullai.tech/tools/creatorplaybooks/
+https://zoth.tech/tools/creatorplaybooks/
 100% local, zero telemetry, free.
 #Learning #ZothStudio #ZothPills
 ```
 
 ### 58. City Desk — `Zoth Pill-058`
 
-*Growth & SEO · browser · https://zoth.nullai.tech/tools/city-desk/*
+*Growth & SEO · browser · https://zoth.tech/tools/city-desk/*
 
 **Hook:** One thousand local pages from one studio.
 
@@ -1581,14 +1581,14 @@ One thousand local pages from one studio.
 
 Local SEO at scale, for trades that live on 'near me' searches.
 
-https://zoth.nullai.tech/tools/city-desk/
+https://zoth.tech/tools/city-desk/
 100% local, zero telemetry, free.
 #LocalSEO #ZothStudio #ZothPills
 ```
 
 ### 59. Robots.txt & AEO Auditor — `Zoth Pill-059`
 
-*Growth & SEO · browser · https://zoth.nullai.tech/tools/robots-txt-auditor/*
+*Growth & SEO · browser · https://zoth.tech/tools/robots-txt-auditor/*
 
 **Hook:** What can GPTBot actually read from your site?
 
@@ -1605,14 +1605,14 @@ What can GPTBot actually read from your site?
 
 AI crawler policy became a business decision, not a footnote.
 
-https://zoth.nullai.tech/tools/robots-txt-auditor/
+https://zoth.tech/tools/robots-txt-auditor/
 100% local, zero telemetry, free.
 #LocalSEO #ZothStudio #ZothPills
 ```
 
 ### 60. Adytum Planner — `Zoth Pill-060`
 
-*Planning · local_cli · https://zoth.nullai.tech/tools/adytum-alchemist-ai-workflow/*
+*Planning · local_cli · https://zoth.tech/tools/adytum-alchemist-ai-workflow/*
 
 **Hook:** 22 keys, five minutes, one local model gate.
 
@@ -1629,14 +1629,14 @@ https://zoth.nullai.tech/tools/robots-txt-auditor/
 
 Turns a fuzzy intention into a gated, testable plan without a cloud round-trip.
 
-https://zoth.nullai.tech/tools/adytum-alchemist-ai-workflow/
+https://zoth.tech/tools/adytum-alchemist-ai-workflow/
 100% local, zero telemetry, free.
 #DeepWork #ZothStudio #ZothPills
 ```
 
 ### 61. DeepSearch Research Agent & Studio — `Zoth Pill-061`
 
-*AI & Knowledge · browser · https://zoth.nullai.tech/tools/deepsearch-research-agent/*
+*AI & Knowledge · browser · https://zoth.tech/tools/deepsearch-research-agent/*
 
 **Hook:** Deep research with citations you can click.
 
@@ -1653,14 +1653,14 @@ Deep research with citations you can click.
 
 Research you can defend line by line, not a summary you have to trust.
 
-https://zoth.nullai.tech/tools/deepsearch-research-agent/
+https://zoth.tech/tools/deepsearch-research-agent/
 100% local, zero telemetry, free.
 #AI #ZothStudio #ZothPills
 ```
 
 ### 62. PromptMaster Studio — `Zoth Pill-062`
 
-*AI & Knowledge · browser · https://zoth.nullai.tech/tools/promptmaster-studio/*
+*AI & Knowledge · browser · https://zoth.tech/tools/promptmaster-studio/*
 
 **Hook:** Prompts with unit tests.
 
@@ -1677,14 +1677,14 @@ Prompts with unit tests.
 
 Prompt quality is engineering, and it should be measurable.
 
-https://zoth.nullai.tech/tools/promptmaster-studio/
+https://zoth.tech/tools/promptmaster-studio/
 100% local, zero telemetry, free.
 #AI #ZothStudio #ZothPills
 ```
 
 ### 63. WebMCP Protocol Suite — `Zoth Pill-063`
 
-*AI & Knowledge · webgpu · https://zoth.nullai.tech/tools/webmcp-protocol-inspector/*
+*AI & Knowledge · webgpu · https://zoth.tech/tools/webmcp-protocol-inspector/*
 
 **Hook:** MCP JSON-RPC, inspected live.
 
@@ -1701,14 +1701,14 @@ MCP JSON-RPC, inspected live.
 
 See the protocol instead of guessing at it from a client library.
 
-https://zoth.nullai.tech/tools/webmcp-protocol-inspector/
+https://zoth.tech/tools/webmcp-protocol-inspector/
 100% local, zero telemetry, free.
 #AI #ZothStudio #ZothPills
 ```
 
 ### 64. WCAG & APCA Contrast Guard Studio — `Zoth Pill-064`
 
-*Accessibility & UI · browser · https://zoth.nullai.tech/tools/wcag-contrast-guard/*
+*Accessibility & UI · browser · https://zoth.tech/tools/wcag-contrast-guard/*
 
 **Hook:** Ship contrast that passes both AA and APCA.
 
@@ -1725,14 +1725,14 @@ Ship contrast that passes both AA and APCA.
 
 Accessibility is legal exposure and, more often, plain quality.
 
-https://zoth.nullai.tech/tools/wcag-contrast-guard/
+https://zoth.tech/tools/wcag-contrast-guard/
 100% local, zero telemetry, free.
 #A11y #ZothStudio #ZothPills
 ```
 
 ### 65. AEO Graph Engine & Studio — `Zoth Pill-065`
 
-*Autonomous Web · browser · https://zoth.nullai.tech/tools/aeo-graph-engine/*
+*Autonomous Web · browser · https://zoth.tech/tools/aeo-graph-engine/*
 
 **Hook:** Your site ranks in ChatGPT only if the @graph is right.
 
@@ -1749,14 +1749,14 @@ Your site ranks in ChatGPT only if the @graph is right.
 
 Answer-engine visibility is replacing blue links; this writes the graph the LLM crawlers actually read.
 
-https://zoth.nullai.tech/tools/aeo-graph-engine/
+https://zoth.tech/tools/aeo-graph-engine/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 66. CWV Speed Engine — `Zoth Pill-066`
 
-*Autonomous Web · browser · https://zoth.nullai.tech/tools/cwv-speed-engine/*
+*Autonomous Web · browser · https://zoth.tech/tools/cwv-speed-engine/*
 
 **Hook:** Core Web Vitals, diagnosed and fixed in the browser.
 
@@ -1773,14 +1773,14 @@ Core Web Vitals, diagnosed and fixed in the browser.
 
 Speed is ranking and revenue, and it is fixable without a build pipeline.
 
-https://zoth.nullai.tech/tools/cwv-speed-engine/
+https://zoth.tech/tools/cwv-speed-engine/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 67. Polyglot Framework Exporter — `Zoth Pill-067`
 
-*Autonomous Web · browser · https://zoth.nullai.tech/tools/polyglot-framework-exporter/*
+*Autonomous Web · browser · https://zoth.tech/tools/polyglot-framework-exporter/*
 
 **Hook:** One project, thirteen frameworks.
 
@@ -1797,14 +1797,14 @@ One project, thirteen frameworks.
 
 Migration and prototyping without rewriting anything by hand.
 
-https://zoth.nullai.tech/tools/polyglot-framework-exporter/
+https://zoth.tech/tools/polyglot-framework-exporter/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 68. PWA Manifest Studio — `Zoth Pill-068`
 
-*Autonomous Web · browser · https://zoth.nullai.tech/tools/pwa-manifest-builder/*
+*Autonomous Web · browser · https://zoth.tech/tools/pwa-manifest-builder/*
 
 **Hook:** An installable app in one session.
 
@@ -1821,14 +1821,14 @@ An installable app in one session.
 
 PWA fundamentals are still done wrong on most sites.
 
-https://zoth.nullai.tech/tools/pwa-manifest-builder/
+https://zoth.tech/tools/pwa-manifest-builder/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 69. Schema Illustrator Studio — `Zoth Pill-069`
 
-*Autonomous Web · browser · https://zoth.nullai.tech/tools/schema-illustrator-studio/*
+*Autonomous Web · browser · https://zoth.tech/tools/schema-illustrator-studio/*
 
 **Hook:** Draw the database, get the code.
 
@@ -1845,14 +1845,14 @@ Draw the database, get the code.
 
 Schema drift starts at the whiteboard, so fix it there.
 
-https://zoth.nullai.tech/tools/schema-illustrator-studio/
+https://zoth.tech/tools/schema-illustrator-studio/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 70. Zoth Bolt — `Zoth Pill-070`
 
-*Autonomous Web · local_cli · https://zoth.nullai.tech/tools/zoth-bolt/*
+*Autonomous Web · local_cli · https://zoth.tech/tools/zoth-bolt/*
 
 **Hook:** Full-stack AI builder with 19 providers and local models.
 
@@ -1869,14 +1869,14 @@ Full-stack AI builder with 19 providers and local models.
 
 Build without vendor lock and without handing over cloud keys.
 
-https://zoth.nullai.tech/tools/zoth-bolt/
+https://zoth.tech/tools/zoth-bolt/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 71. Zoth Bolt (bolt.diy fork) — `Zoth Pill-071`
 
-*Autonomous Web · local_cli · https://zoth.nullai.tech/tools/zoth-webgen/*
+*Autonomous Web · local_cli · https://zoth.tech/tools/zoth-webgen/*
 
 **Hook:** Three steps to a live site.
 
@@ -1893,14 +1893,14 @@ Three steps to a live site.
 
 Ship a real site in about a minute. zoth-webgen is the bolt.diy alias on 127.0.0.1:5173.
 
-https://zoth.nullai.tech/tools/zoth-webgen/
+https://zoth.tech/tools/zoth-webgen/
 100% local, zero telemetry, free.
 #WebDev #ZothStudio #ZothPills
 ```
 
 ### 72. Vaelor Network — `Zoth Pill-072`
 
-*Crypto & Ledger · local_cli · https://zoth.nullai.tech/tools/vaelor-network/*
+*Crypto & Ledger · local_cli · https://zoth.tech/tools/vaelor-network/*
 
 **Hook:** Sovereign Layer-1 account-lattice DAG node: zero-fee Ed25519 micro-blocks.
 
@@ -1917,14 +1917,14 @@ Sovereign Layer-1 account-lattice DAG node: zero-fee Ed25519 micro-blocks.
 
 Sovereign Layer-1 account-lattice DAG node: zero-fee Ed25519 micro-blocks, proof-of-useful-work minting, protected escrows, and merchant invoicing.
 
-https://zoth.nullai.tech/tools/vaelor-network/
+https://zoth.tech/tools/vaelor-network/
 100% local, zero telemetry, free.
 #ZothStudio #ZothStudio #ZothPills
 ```
 
 ### 73. PixelCast — `Zoth Pill-073`
 
-*Hardware & OS · local_cli · https://zoth.nullai.tech/tools/pixel-cast/*
+*Hardware & OS · local_cli · https://zoth.tech/tools/pixel-cast/*
 
 **Hook:** Your Pixel as a second screen, without cables.
 
@@ -1941,14 +1941,14 @@ Your Pixel as a second screen, without cables.
 
 Wireless device control for people who test on real hardware.
 
-https://zoth.nullai.tech/tools/pixel-cast/
+https://zoth.tech/tools/pixel-cast/
 100% local, zero telemetry, free.
 #Linux #ZothStudio #ZothPills
 ```
 
 ### 74. ZothOS-Lite v1.3 (Amnesic Monotone OS) — `Zoth Pill-074`
 
-*Hardware & OS · local_cli · https://zoth.nullai.tech/tools/zothos-lite/*
+*Hardware & OS · local_cli · https://zoth.tech/tools/zothos-lite/*
 
 **Hook:** An amnesic OS where nothing survives the reboot.
 
@@ -1965,14 +1965,14 @@ An amnesic OS where nothing survives the reboot.
 
 Tails-style deniability and AI capability in the same live image.
 
-https://zoth.nullai.tech/tools/zothos-lite/
+https://zoth.tech/tools/zothos-lite/
 100% local, zero telemetry, free.
 #Linux #ZothStudio #ZothPills
 ```
 
 ### 75. Badge3D Coin Generator — `Zoth Pill-075`
 
-*Media & 3D · hybrid · https://zoth.nullai.tech/tools/badge3d-coin-generator/*
+*Media & 3D · hybrid · https://zoth.tech/tools/badge3d-coin-generator/*
 
 **Hook:** Mint a printable coin in the browser tab.
 
@@ -1989,14 +1989,14 @@ Mint a printable coin in the browser tab.
 
 3D medals and merch with no CAD seat and no upload.
 
-https://zoth.nullai.tech/tools/badge3d-coin-generator/
+https://zoth.tech/tools/badge3d-coin-generator/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 76. Cyber Turtle Studio — `Zoth Pill-076`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/cyber-turtle-studio/*
+*Media & 3D · browser · https://zoth.tech/tools/cyber-turtle-studio/*
 
 **Hook:** Fractals that leave the screen.
 
@@ -2013,14 +2013,14 @@ Fractals that leave the screen.
 
 Generative art that becomes a physical object, not just a PNG.
 
-https://zoth.nullai.tech/tools/cyber-turtle-studio/
+https://zoth.tech/tools/cyber-turtle-studio/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 77. Datamosh Glitch Studio — `Zoth Pill-077`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/datamosh-glitch-studio/*
+*Media & 3D · browser · https://zoth.tech/tools/datamosh-glitch-studio/*
 
 **Hook:** Datamosh real video, inside the tab.
 
@@ -2037,14 +2037,14 @@ Datamosh real video, inside the tab.
 
 Publishing-grade glitch effects without opening an NLE.
 
-https://zoth.nullai.tech/tools/datamosh-glitch-studio/
+https://zoth.tech/tools/datamosh-glitch-studio/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 78. Nexus 3D Scene Studio — `Zoth Pill-078`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/nexus-3d-scene-studio/*
+*Media & 3D · browser · https://zoth.tech/tools/nexus-3d-scene-studio/*
 
 **Hook:** Math you can export as STL.
 
@@ -2061,14 +2061,14 @@ Math you can export as STL.
 
 A geometry engine with real mesh export, in a browser tab.
 
-https://zoth.nullai.tech/tools/nexus-3d-scene-studio/
+https://zoth.tech/tools/nexus-3d-scene-studio/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 79. UFO Sacred Geometry Studio — `Zoth Pill-079`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/ufo-sacred-geometry/*
+*Media & 3D · browser · https://zoth.tech/tools/ufo-sacred-geometry/*
 
 **Hook:** Sacred geometry straight to DXF.
 
@@ -2085,14 +2085,14 @@ Sacred geometry straight to DXF.
 
 Design to CAD and vector output with no toolchain in between.
 
-https://zoth.nullai.tech/tools/ufo-sacred-geometry/
+https://zoth.tech/tools/ufo-sacred-geometry/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 80. Vision Gesture Control — `Zoth Pill-080`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/vision-gesture-control/*
+*Media & 3D · browser · https://zoth.tech/tools/vision-gesture-control/*
 
 **Hook:** Control the machine with your hands.
 
@@ -2109,14 +2109,14 @@ Control the machine with your hands.
 
 Touchless control plus an agent hook, useful far beyond novelty.
 
-https://zoth.nullai.tech/tools/vision-gesture-control/
+https://zoth.tech/tools/vision-gesture-control/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 81. Zoth ASCII Magic Studio — `Zoth Pill-081`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/zoth-ascii-magic/*
+*Media & 3D · browser · https://zoth.tech/tools/zoth-ascii-magic/*
 
 **Hook:** Any image, video or mesh, rendered as ASCII.
 
@@ -2133,14 +2133,14 @@ Any image, video or mesh, rendered as ASCII.
 
 Retro text art generated from any asset, with sub-pixel braille detail.
 
-https://zoth.nullai.tech/tools/zoth-ascii-magic/
+https://zoth.tech/tools/zoth-ascii-magic/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 82. Zoth Comfy Cloud Foundry — `Zoth Pill-082`
 
-*Media & 3D · local_cli · https://zoth.nullai.tech/tools/zoth-comfy-foundry/*
+*Media & 3D · local_cli · https://zoth.tech/tools/zoth-comfy-foundry/*
 
 **Hook:** Studio-grade FLUX.2 hero art and packshots from one CLI — zero local GPU.
 
@@ -2157,14 +2157,14 @@ Studio-grade FLUX.2 hero art and packshots from one CLI — zero local GPU.
 
 Reproducible, seed-locked Comfy Cloud asset pipelines straight from the terminal without renting a GPU box.
 
-https://zoth.nullai.tech/tools/zoth-comfy-foundry/
+https://zoth.tech/tools/zoth-comfy-foundry/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 83. Zoth Reality Shader & Theme Forge — `Zoth Pill-083`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/reality-shader-forge/*
+*Media & 3D · browser · https://zoth.tech/tools/reality-shader-forge/*
 
 **Hook:** Theme your entire desktop from one shader.
 
@@ -2181,14 +2181,14 @@ Theme your entire desktop from one shader.
 
 One visual identity carried across every surface you actually look at.
 
-https://zoth.nullai.tech/tools/reality-shader-forge/
+https://zoth.tech/tools/reality-shader-forge/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 84. Zoth Scene Foundry — `Zoth Pill-084`
 
-*Media & 3D · browser · https://zoth.nullai.tech/tools/zoth-scene-foundry/*
+*Media & 3D · browser · https://zoth.tech/tools/zoth-scene-foundry/*
 
 **Hook:** One thousand deterministic ASCII scenes.
 
@@ -2205,14 +2205,14 @@ One thousand deterministic ASCII scenes.
 
 Procedural retro scenes that are reproducible seed-for-seed, not random noise.
 
-https://zoth.nullai.tech/tools/zoth-scene-foundry/
+https://zoth.tech/tools/zoth-scene-foundry/
 100% local, zero telemetry, free.
 #CreativeCoding #ZothStudio #ZothPills
 ```
 
 ### 85. Agent Mock Twin — `Zoth Pill-085`
 
-*Simulation & Testing · local-daemon · https://zoth.nullai.tech/tools/agent-mock-twin/*
+*Simulation & Testing · local-daemon · https://zoth.tech/tools/agent-mock-twin/*
 
 **Hook:** Your agent's API, replayed for zero tokens.
 
@@ -2229,14 +2229,14 @@ Your agent's API, replayed for zero tokens.
 
 CI stops costing tokens and stops flaking on third-party APIs.
 
-https://zoth.nullai.tech/tools/agent-mock-twin/
+https://zoth.tech/tools/agent-mock-twin/
 100% local, zero telemetry, free.
 #Testing #ZothStudio #ZothPills
 ```
 
 ### 86. MCP Lens — `Zoth Pill-086`
 
-*Simulation & Testing · browser · https://zoth.nullai.tech/tools/mcp-lens/*
+*Simulation & Testing · browser · https://zoth.tech/tools/mcp-lens/*
 
 **Hook:** See what your MCP server actually says.
 
@@ -2253,14 +2253,14 @@ See what your MCP server actually says.
 
 MCP debugging is otherwise blind — this is the wiretap.
 
-https://zoth.nullai.tech/tools/mcp-lens/
+https://zoth.tech/tools/mcp-lens/
 100% local, zero telemetry, free.
 #Testing #ZothStudio #ZothPills
 ```
 
 ### 87. Agent Voice Call — `Zoth Pill-087`
 
-*Voice & Real-Time · local-daemon · https://zoth.nullai.tech/tools/agent-voice-call/*
+*Voice & Real-Time · local-daemon · https://zoth.tech/tools/agent-voice-call/*
 
 **Hook:** A voice agent that keeps zero telemetry.
 
@@ -2277,14 +2277,14 @@ A voice agent that keeps zero telemetry.
 
 Real-time voice agents without handing raw audio to a cloud vendor.
 
-https://zoth.nullai.tech/tools/agent-voice-call/
+https://zoth.tech/tools/agent-voice-call/
 100% local, zero telemetry, free.
 #VoiceAI #ZothStudio #ZothPills
 ```
 
 ### 88. Likeness Desk (AI Video Double) — `Zoth Pill-088`
 
-*Voice & Real-Time · local_cli · https://zoth.nullai.tech/tools/likeness-desk/*
+*Voice & Real-Time · local_cli · https://zoth.tech/tools/likeness-desk/*
 
 **Hook:** Your face and voice, generated locally.
 
@@ -2301,7 +2301,7 @@ Your face and voice, generated locally.
 
 Video doubles without uploading your likeness to anyone.
 
-https://zoth.nullai.tech/tools/likeness-desk/
+https://zoth.tech/tools/likeness-desk/
 100% local, zero telemetry, free.
 #VoiceAI #ZothStudio #ZothPills
 ```

@@ -275,7 +275,7 @@ ${text}
             size="small"
             variant="outlined"
             component="a"
-            href="https://github.com/1nc0gn30/promptmaster-studio"
+            href="https://github.com/NullAITech/promptmaster-studio"
             target="_blank"
             rel="noopener noreferrer"
             endIcon={<OpenInNewIcon sx={{ fontSize: 13 }} />}

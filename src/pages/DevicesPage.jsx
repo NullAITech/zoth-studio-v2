@@ -35,7 +35,7 @@ const DEVICE_SURFACES = [
         mode: 'Local install / APK',
         desc: 'Encrypted peer-to-peer mesh networking and private transport. Never shares files or state unless you explicitly enable it.',
         route: '/tools/zothnet',
-        external: 'https://zothnet.nullai.tech',
+        external: 'https://zoth.tech/net',
       },
       {
         name: 'Zoth Relay',
@@ -57,7 +57,7 @@ const DEVICE_SURFACES = [
         mode: 'Bootable Linux OS',
         desc: 'Persistent Debian workstation pre-configured with Zoth, local inference, and system automation.',
         route: '/zoth-os',
-        external: 'https://zothos.nullai.tech',
+        external: 'https://zoth.tech/os',
       },
       {
         name: 'Temporary USB Mode',
@@ -65,7 +65,7 @@ const DEVICE_SURFACES = [
         mode: 'RAM-only Live USB',
         desc: 'Portable session with zero automatic history, account linking, or background sync. Export bundles explicitly.',
         route: '/tools/zothos-lite',
-        external: 'https://zothos-lite.nullai.tech',
+        external: 'https://zoth.tech/lite',
       },
     ],
   },
@@ -79,7 +79,7 @@ const DEVICE_SURFACES = [
         legacy: 'Zoth VR Desk',
         mode: 'Meta Quest 3 / 3S',
         desc: 'Stream your desktop into a spatial workspace with hand tracking and low-latency decoding.',
-        external: 'https://github.com/1nc0gn30/zoth-vr-desk',
+        external: 'https://github.com/NullAITech/zoth-vr-desk',
       },
       {
         name: 'Pixel Cast & Companion',

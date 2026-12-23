@@ -375,7 +375,7 @@ export function PolyglotStudioGodModeTool() {
                 <Button
                   variant="contained"
                   component="a"
-                  href="https://github.com/1nc0gn30/zoth-studio-v2"
+                  href="https://github.com/NullAITech/zoth-studio-v2"
                   target="_blank"
                   rel="noopener"
                   startIcon={<BoltIcon />}

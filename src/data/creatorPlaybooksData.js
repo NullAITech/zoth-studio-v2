@@ -729,7 +729,7 @@ export const CREATOR_PLAYBOOKS_DATASET = {
         },
         {
           "name": "Zoth Studio",
-          "url": "https://zoth.nullai.tech",
+          "url": "https://zoth.tech",
           "description": "Local-first agent studio described on the product site"
         },
         {
@@ -810,7 +810,7 @@ export const CREATOR_PLAYBOOKS_DATASET = {
         },
         {
           "label": "Zoth Studio",
-          "url": "https://zoth.nullai.tech",
+          "url": "https://zoth.tech",
           "checked": "2026-11-11",
           "note": "Local-first agent studio."
         }

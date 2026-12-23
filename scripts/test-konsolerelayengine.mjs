@@ -579,13 +579,13 @@ describe('parseKonsoleDeepLink & buildKonsoleDeepLink', () => {
   });
 
   it('builds deep links with and without runbook option and round-trips cleanly', () => {
-    const plain = buildKonsoleDeepLink('https://zoth.nullai.tech', '/tools/konsole-relay');
-    assert.equal(plain, 'https://zoth.nullai.tech/tools/konsole-relay');
+    const plain = buildKonsoleDeepLink('https://zoth.tech', '/tools/konsole-relay');
+    assert.equal(plain, 'https://zoth.tech/tools/konsole-relay');
 
-    const withRunbook = buildKonsoleDeepLink('https://zoth.nullai.tech', '/tools/konsole-relay', {
+    const withRunbook = buildKonsoleDeepLink('https://zoth.tech', '/tools/konsole-relay', {
       runbook: true,
     });
-    assert.equal(withRunbook, 'https://zoth.nullai.tech/tools/konsole-relay?runbook=1');
+    assert.equal(withRunbook, 'https://zoth.tech/tools/konsole-relay?runbook=1');
 
     const parsed = parseKonsoleDeepLink(new URL(withRunbook).search);
     assert.deepEqual(parsed, { runbook: true });

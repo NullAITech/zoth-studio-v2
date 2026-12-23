@@ -40,8 +40,8 @@ const PRESET_AUDITS = [
     }
   },
   {
-    name: 'Zoth Studio Deck (zoth.nullai.tech)',
-    url: 'https://zoth.nullai.tech',
+    name: 'Zoth Studio Deck (zoth.tech)',
+    url: 'https://zoth.tech',
     grade: 'A+',
     score: 96,
     headers: {
@@ -299,7 +299,7 @@ ${enableHsts ? '        Strict-Transport-Security "max-age=31536000; includeSubD
             <TextField
               size="small"
               fullWidth
-              placeholder="Enter URL to audit (e.g. https://nullai.tech, https://zoth.nullai.tech)..."
+              placeholder="Enter URL to audit (e.g. https://nullai.tech, https://zoth.tech)..."
               value={targetUrl}
               onChange={(e) => setTargetUrl(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && runHeaderAudit()}

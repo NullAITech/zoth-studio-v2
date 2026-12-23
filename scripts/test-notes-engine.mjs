@@ -59,10 +59,10 @@ test('extractTasks honors [ ] / [x] / [X]', () => {
 });
 
 test('extractLinks collects markdown links only', () => {
-  const md = '[Home](https://zoth.nullai.tech) and [local](/workstations/notes-reviewer) and [bad]() here';
+  const md = '[Home](https://zoth.tech) and [local](/workstations/notes-reviewer) and [bad]() here';
   const out = extractLinks(md);
   assert.equal(out.length, 2);
-  assert.equal(out[0].url, 'https://zoth.nullai.tech');
+  assert.equal(out[0].url, 'https://zoth.tech');
   assert.equal(out[1].url, '/workstations/notes-reviewer');
 });
 

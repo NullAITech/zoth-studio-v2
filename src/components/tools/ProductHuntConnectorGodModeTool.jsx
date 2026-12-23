@@ -188,8 +188,8 @@ export default function ProductHuntConnectorGodModeTool() {
   const [description, setDescription] = useState(
     'ZothOS packages local AI harnesses, CLI automation connectors, security triage tools, and a browser-accessible studio into one open-access workspace. Zero paywalls, local credential storage, and deterministic builds.',
   );
-  const [websiteUrl, setWebsiteUrl] = useState('https://zoth.nullai.tech');
-  const [githubUrl, setGithubUrl] = useState('https://github.com/1nc0gn30/zoth-studio-v2');
+  const [websiteUrl, setWebsiteUrl] = useState('https://zoth.tech');
+  const [githubUrl, setGithubUrl] = useState('https://github.com/NullAITech/zoth-studio-v2');
   const [topics, setTopics] = useState(['Developer Tools', 'Open Source', 'Linux']);
   const [makerComment, setMakerComment] = useState(
     `Hey Product Hunt — I built ZothOS Studio after getting tired of juggling fragmented browser tabs, paywalled dev utilities, and cloud-only agent wrappers.

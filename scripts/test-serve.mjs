@@ -280,7 +280,7 @@ try {
   check('AX audit API 200 JSON (driftCount 0)', r.status === 200 && /application\/json/.test(String(r.headers['content-type'] || '')) && /"driftCount":0/.test(r.body), `${r.status} ${r.body.slice(0, 180)}`);
   r = await req('/api/studio/ax/validate', { method: 'POST', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: '{"spec":"robots.txt","content":"User-agent: *\\nAllow: /"}' });
   check('AX validate cross-origin blocked (403)', r.status === 403, r.status);
-  r = await req('/api/studio/ax/validate', { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: '{"spec":"robots.txt","content":"User-agent: *\\nAllow: /\\nCrawl-delay: 0\\nUser-agent: Googlebot\\nAllow: /\\nUser-agent: GPTBot\\nAllow: /\\nUser-agent: ClaudeBot\\nAllow: /\\nUser-agent: PerplexityBot\\nAllow: /\\nSitemap: https://zoth.nullai.tech/sitemap.xml"}' });
+  r = await req('/api/studio/ax/validate', { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: '{"spec":"robots.txt","content":"User-agent: *\\nAllow: /\\nCrawl-delay: 0\\nUser-agent: Googlebot\\nAllow: /\\nUser-agent: GPTBot\\nAllow: /\\nUser-agent: ClaudeBot\\nAllow: /\\nUser-agent: PerplexityBot\\nAllow: /\\nSitemap: https://zoth.tech/sitemap.xml"}' });
   check('AX validate local request (200 valid)', r.status === 200 && /"valid":true/.test(r.body) && /"score":100/.test(r.body), `${r.status} ${r.body.slice(0, 120)}`);
   r = await req('/api/unknown-composer-check');
   check('Unknown /api/* returns JSON 404', r.status === 404 && /application\/json/.test(String(r.headers['content-type'] || '')), r.status);

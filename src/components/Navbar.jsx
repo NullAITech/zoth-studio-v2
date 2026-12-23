@@ -69,9 +69,9 @@ const docsMenuItems = [
 
 const ecosystemExternalItems = [
   { label: 'NullAI (Company & Lab)', href: 'https://nullai.tech' },
-  { label: 'ZothOS Workstation', href: 'https://zothos.nullai.tech' },
-  { label: 'ZothOS Lite (USB)', href: 'https://zothos-lite.nullai.tech' },
-  { label: 'ZothNet Networking', href: 'https://zothnet.nullai.tech' },
+  { label: 'ZothOS Workstation', href: 'https://zoth.tech/os' },
+  { label: 'ZothOS Lite (USB)', href: 'https://zoth.tech/lite' },
+  { label: 'ZothNet Networking', href: 'https://zoth.tech/net' },
   { label: 'Zoth Civilization (Labs)', href: 'https://zoth-civilization.netlify.app' },
   { label: 'FieldKit Standard', href: 'https://nullai.tech/fieldkit' },
 ];

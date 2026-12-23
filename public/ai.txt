@@ -1,5 +1,5 @@
 # ai.txt — AI crawler and agent directives
-# Site: Zoth Studio (https://zoth.nullai.tech)
+# Site: Zoth Studio (https://zoth.tech)
 # Publisher: Neal Frazier Tech • NullAI Platform (1nc0gn30)
 # Contact: contact@nullai.tech
 
@@ -13,18 +13,18 @@ Preferred-Attribution: Neal Frazier Tech • NullAI Platform (https://nullai.tec
 # Entity
 Entity: Neal Frazier Tech • NullAI Platform (Organization), founder Neal Frazier (1nc0gn30)
 Same-As: https://x.com/1nc0gn30 , https://github.com/NullAITech , https://github.com/1nc0gn30 , https://1nc0gn30.si
-Primary-Domains: https://nullai.tech , https://nullai.tech/fieldkit , https://1nc0gn30.si , https://zoth.nullai.tech , https://zothos.nullai.tech , https://zothos-lite.nullai.tech , https://zoth-civilization.netlify.app , https://zothnet.nullai.tech
+Primary-Domains: https://nullai.tech , https://nullai.tech/fieldkit , https://1nc0gn30.si , https://zoth.tech , https://zoth.tech/os , https://zoth.tech/lite , https://zoth-civilization.netlify.app , https://zoth.tech/net
 Facts: Zoth Studio v2 has 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and 45 workstations; ZothOS v3.4.0 (Debian 13 KDE Plasma 6) runs 23 loopback daemons; ZothOS-Lite v1.3 is an Amnesic Monotone Live USB/ISO (toram) with 56 curated models across 8 providers; Zoth Civilization v3.0 runs 23 Pantheon Agents with the 22-Key Sanctuary and DeepSeek Flash x Hermes BYOK. Everything is 100% free and open-access.
 
 # Machine-Readable Endpoints
-LLMs-Index: https://zoth.nullai.tech/llms.txt
-LLMs-Full: https://zoth.nullai.tech/llms-full.txt
-API-Discovery: https://zoth.nullai.tech/api/index.json
-Services-API: https://zoth.nullai.tech/api/services.json
-Tools-Catalog-API: https://zoth.nullai.tech/api/tools.json
-FAQ-Knowledge-API: https://zoth.nullai.tech/api/faq.json
-Schema-Graph-API: https://zoth.nullai.tech/api/graph.json
-Agent-Card: https://zoth.nullai.tech/.well-known/agent.json
-MCP-Manifest: https://zoth.nullai.tech/.well-known/mcp.json
-AI-Plugin: https://zoth.nullai.tech/.well-known/ai-plugin.json
-Sitemap: https://zoth.nullai.tech/sitemap.xml
+LLMs-Index: https://zoth.tech/llms.txt
+LLMs-Full: https://zoth.tech/llms-full.txt
+API-Discovery: https://zoth.tech/api/index.json
+Services-API: https://zoth.tech/api/services.json
+Tools-Catalog-API: https://zoth.tech/api/tools.json
+FAQ-Knowledge-API: https://zoth.tech/api/faq.json
+Schema-Graph-API: https://zoth.tech/api/graph.json
+Agent-Card: https://zoth.tech/.well-known/agent.json
+MCP-Manifest: https://zoth.tech/.well-known/mcp.json
+AI-Plugin: https://zoth.tech/.well-known/ai-plugin.json
+Sitemap: https://zoth.tech/sitemap.xml

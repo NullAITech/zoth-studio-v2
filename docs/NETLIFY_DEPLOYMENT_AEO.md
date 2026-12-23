@@ -71,7 +71,7 @@ The prerendering engine writes one static HTML file per route. The current build
 ### Security & Caching Headers
 - **Security**:
   - `X-Frame-Options: SAMEORIGIN`
-  - `Content-Security-Policy: frame-ancestors 'self' https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*`
+  - `Content-Security-Policy: frame-ancestors 'self' https://zoth.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*`
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=()`

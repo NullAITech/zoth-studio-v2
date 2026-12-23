@@ -252,7 +252,7 @@ export default function DeepSearchGodModeTool() {
             size="small"
             variant="outlined"
             component="a"
-            href="https://github.com/1nc0gn30/deepsearch-research-agent"
+            href="https://github.com/NullAITech/deepsearch-research-agent"
             target="_blank"
             rel="noopener noreferrer"
             endIcon={<OpenInNewIcon sx={{ fontSize: 13 }} />}

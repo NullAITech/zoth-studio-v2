@@ -1,7 +1,7 @@
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "url": "https://zoth.nullai.tech/api/faq.json",
+  "url": "https://zoth.tech/api/faq.json",
   "publisher": {
     "@id": "https://nullai.tech/#org"
   },
@@ -18,7 +18,7 @@
       "@type": "Question",
       "name": "What is Zoth Studio v2?",
       "acceptedAnswer": {
-        "text": "Zoth Studio v2 (https://zoth.nullai.tech) is a local-first AI studio unifying 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and 45 Studio workstations.",
+        "text": "Zoth Studio v2 (https://zoth.tech) is a local-first AI studio unifying 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and 45 Studio workstations.",
         "@type": "Answer"
       }
     },
@@ -26,7 +26,7 @@
       "@type": "Question",
       "name": "What are ZothOS v3.4.0 and ZothOS-Lite v1.3?",
       "acceptedAnswer": {
-        "text": "ZothOS v3.4.0 (https://zothos.nullai.tech) is a Debian 13 + KDE Plasma 6 Linux distribution shipping all 88 Zoth tools and 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech) is a Tails-style Amnesic Monotone Live USB/ISO (toram) featuring 58 curated models across 9 providers.",
+        "text": "ZothOS v3.4.0 (https://zoth.tech/os) is a Debian 13 + KDE Plasma 6 Linux distribution shipping all 88 Zoth tools and 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.3 (https://zoth.tech/lite) is a Tails-style Amnesic Monotone Live USB/ISO (toram) featuring 58 curated models across 9 providers.",
         "@type": "Answer"
       }
     },
@@ -42,7 +42,7 @@
       "@type": "Question",
       "name": "Is everything 100% free and open-access?",
       "acceptedAnswer": {
-        "text": "Yes. Zoth Studio, ZothOS, ZothOS-Lite, Zoth Civilization, ZothNet (https://zothnet.nullai.tech), FieldKit (https://nullai.tech/fieldkit), and all 88 tools are 100% free and unlocked with zero paywalls. Community tips are completely optional.",
+        "text": "Yes. Zoth Studio, ZothOS, ZothOS-Lite, Zoth Civilization, ZothNet (https://zoth.tech/net), FieldKit (https://nullai.tech/fieldkit), and all 88 tools are 100% free and unlocked with zero paywalls. Community tips are completely optional.",
         "@type": "Answer"
       }
     },

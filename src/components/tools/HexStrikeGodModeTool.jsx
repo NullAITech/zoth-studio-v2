@@ -828,7 +828,7 @@ export function HexStrikeGodModeTool() {
                 size="small"
                 variant="outlined"
                 component="a"
-                href="https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal"
+                href="https://github.com/NullAITech/NullAI-HexStrike-AI-Terminal"
                 target="_blank"
                 rel="noopener noreferrer"
                 endIcon={<OpenInNewIcon sx={{ fontSize: 14 }} />}

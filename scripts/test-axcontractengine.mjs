@@ -527,7 +527,7 @@ test('parseAxDeepLink and buildAxDeepLink validate bounds, allowlist, cap, and r
   // Every spec ID and every valid tab index round-trips through build -> parse
   for (let tab = 0; tab < AX_TAB_COUNT; tab++) {
     for (const spec of AX_SPEC_IDS) {
-      const url = buildAxDeepLink('https://zoth.nullai.tech', '/ax', tab, spec);
+      const url = buildAxDeepLink('https://zoth.tech', '/ax', tab, spec);
       const query = url.slice(url.indexOf('?'));
       assert.deepEqual(parseAxDeepLink(query), { tab, spec });
     }

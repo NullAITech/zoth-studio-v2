@@ -43,7 +43,7 @@ const PRESETS = [
     category: "Web & Identifiers",
     pattern: "https?:\\/\\/(?:www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b(?:[-a-zA-Z0-9()@:%_\\+.~#?&//=]*)",
     flags: "g",
-    testText: "Check out https://nullai.tech and https://zoth.nullai.tech/tools or ftp://invalid.protocol"
+    testText: "Check out https://nullai.tech and https://zoth.tech/tools or ftp://invalid.protocol"
   },
   {
     id: "ipv4",
@@ -403,7 +403,7 @@ export function RegexDroidGodModeTool() {
                 <Button
                   variant="contained"
                   component="a"
-                  href="https://github.com/1nc0gn30/zoth-studio-v2"
+                  href="https://github.com/NullAITech/zoth-studio-v2"
                   target="_blank"
                   rel="noopener"
                   startIcon={<BoltIcon />}

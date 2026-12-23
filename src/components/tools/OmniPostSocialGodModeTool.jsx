@@ -41,7 +41,7 @@ We built Zoth Studio v2 and ZothOS v3.4.0 to run 85 sovereign developer tools 10
 
 2. Tri-Agent Sovereign Conductor: Dispatch tasks across Hermes Agent, Grok CLI, and local Ollama 1.5B with automatic <60°C laptop thermal throttling.
 
-3. Try all 45 workstations live: https://zoth.nullai.tech`;
+3. Try all 45 workstations live: https://zoth.tech`;
 
 export default function OmniPostSocialGodModeTool() {
   const theme = useTheme();

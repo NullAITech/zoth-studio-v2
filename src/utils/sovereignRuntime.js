@@ -43,7 +43,7 @@ let loopbackGuardInstalled = false;
 /**
  * Prevents HTTPS Mixed-Content / Private Network Access console errors and dead
  * 127.0.0.1 anchor tabs when Zoth Studio v2 is served on public HTTPS domains
- * (e.g. https://zoth.nullai.tech), allowing every God-Mode workstation to switch
+ * (e.g. https://zoth.tech), allowing every God-Mode workstation to switch
  * instantaneously (0ms timeout wait) to its 100% client-side in-browser engine.
  */
 export function installSovereignLoopbackGuard() {

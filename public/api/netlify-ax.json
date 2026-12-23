@@ -1,10 +1,10 @@
 {
-  "$schema": "https://zoth.nullai.tech/schemas/netlify-ax.v2.4.json",
+  "$schema": "https://zoth.tech/schemas/netlify-ax.v2.4.json",
   "schema_version": "2.4.0",
   "generator": "Zoth Netlify AX & Serverless Edge Engine (v2.4.0)",
   "site": {
     "name": "Zoth Studio v2",
-    "canonical_url": "https://zoth.nullai.tech",
+    "canonical_url": "https://zoth.tech",
     "publish_directory": "dist",
     "build_command": "npm run build",
     "functions_directory": "netlify/functions",
@@ -56,7 +56,7 @@
     ],
     "security_headers": {
       "X-Frame-Options": "SAMEORIGIN",
-      "Content-Security-Policy": "frame-ancestors 'self' https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*",
+      "Content-Security-Policy": "frame-ancestors 'self' https://zoth.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
       "Permissions-Policy": "camera=(self), microphone=(self), geolocation=()",
@@ -72,15 +72,15 @@
     ]
   },
   "endpoints": {
-    "workstation": "https://zoth.nullai.tech/workstations/netlify-ax",
-    "tool_alias": "https://zoth.nullai.tech/tools/netlify-ax",
+    "workstation": "https://zoth.tech/workstations/netlify-ax",
+    "tool_alias": "https://zoth.tech/tools/netlify-ax",
     "loopback_inspector": "http://127.0.0.1:3000/api/studio/netlify-ax",
     "loopback_audit_api": "http://127.0.0.1:3000/api/studio/netlify-ax/audit",
     "loopback_spec_api": "http://127.0.0.1:3000/api/studio/netlify-spec",
-    "static_manifest": "https://zoth.nullai.tech/api/netlify-ax.json",
-    "expert_prompt": "https://zoth.nullai.tech/api/netlify-expert-prompt.md",
-    "mcp_manifest": "https://zoth.nullai.tech/api/netlify-ax-mcp.json",
-    "ontology": "https://zoth.nullai.tech/api/netlify-rules-ontology.json",
+    "static_manifest": "https://zoth.tech/api/netlify-ax.json",
+    "expert_prompt": "https://zoth.tech/api/netlify-expert-prompt.md",
+    "mcp_manifest": "https://zoth.tech/api/netlify-ax-mcp.json",
+    "ontology": "https://zoth.tech/api/netlify-rules-ontology.json",
     "github_repo": "https://github.com/NullAITech/zoth-studio-v2"
   },
   "cli": {

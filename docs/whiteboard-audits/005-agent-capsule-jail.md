@@ -78,7 +78,7 @@
 | `http://localhost:9999` | `204`, reflected | **reflected on `GET /` (token page)** | `200` |
 | `null` | `204` | `http://127.0.0.1` | `403` ✅ |
 
-No `Vary: Origin` on any response. `OPTIONS` never returns `403`. Every response sends `frame-ancestors 'self' http://127.0.0.1:* http://localhost:* https://zoth.nullai.tech`.
+No `Vary: Origin` on any response. `OPTIONS` never returns `403`. Every response sends `frame-ancestors 'self' http://127.0.0.1:* http://localhost:* https://zoth.tech`.
 
 ### 2.4 Level 1 — Static path containment (`curl --path-as-is`)
 

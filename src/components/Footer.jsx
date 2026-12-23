@@ -34,9 +34,9 @@ export default function Footer() {
 
   const runModes = [
     { label: 'Use on your computer', to: '/get' },
-    { label: 'ZothOS Workstation', href: 'https://zothos.nullai.tech' },
-    { label: 'ZothOS Lite (USB)', href: 'https://zothos-lite.nullai.tech' },
-    { label: 'ZothNet Networking', href: 'https://zothnet.nullai.tech' },
+    { label: 'ZothOS Workstation', href: 'https://zoth.tech/os' },
+    { label: 'ZothOS Lite (USB)', href: 'https://zoth.tech/lite' },
+    { label: 'ZothNet Networking', href: 'https://zoth.tech/net' },
     { label: 'Zoth Civilization (Labs)', href: 'https://zoth-civilization.netlify.app' },
     { label: 'FieldKit Open Standard', href: 'https://nullai.tech/fieldkit' },
   ];
@@ -206,7 +206,7 @@ export default function Footer() {
             <span>
               Engineered by Neal Frazier Tech (
               <Link
-                href="https://github.com/1nc0gn30/zoth-studio-v2"
+                href="https://github.com/NullAITech/zoth-studio-v2"
                 target="_blank"
                 rel="noopener noreferrer"
                 sx={{ color: primaryText, fontWeight: 700, textDecoration: 'none', '&:hover': { color: gold } }}

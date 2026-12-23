@@ -18,7 +18,7 @@
   ephemeral `:18099` static proof served 200s (PID-verified, killed by
   PID, port free).
 - **P1 fixed:** Netlify headers lacked any CSP → added
-  `frame-ancestors 'self' https://zothnet.nullai.tech` (XFO SAMEORIGIN
+  `frame-ancestors 'self' https://zoth.tech/net` (XFO SAMEORIGIN
   kept — standalone top-level page; `Permissions-Policy` mic/camera/geo
   deny + `Link` llms alternates untouched).
 

@@ -135,7 +135,7 @@ Section: devel
 Priority: optional
 Architecture: amd64
 Maintainer: NullAI <team@nullai.tech>
-Homepage: https://zoth.nullai.tech
+Homepage: https://zoth.tech
 Recommends: nodejs, python3
 Description: Zoth Studio v2 — Sovereign Air-Gapped AI Development Studio & Operator Cockpit
  Includes 26 schema-validated micro-tools, 24 specialized workstations,

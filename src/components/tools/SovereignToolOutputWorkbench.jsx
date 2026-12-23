@@ -472,7 +472,7 @@ function getPresetsForTool(tool) {
       },
       {
         label: 'Frontier AI Crawler robots.txt',
-        input: `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://zoth.nullai.tech/sitemap.xml`,
+        input: `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://zoth.tech/sitemap.xml`,
       },
       {
         label: 'Core Web Vitals Telemetry',

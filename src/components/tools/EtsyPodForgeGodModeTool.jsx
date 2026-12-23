@@ -286,7 +286,7 @@ ${description.trim()}
     {
       label: 'etsy-pod-forge on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/etsy-pod-forge',
+      href: 'https://github.com/NullAITech/etsy-pod-forge',
     },
   ];
 

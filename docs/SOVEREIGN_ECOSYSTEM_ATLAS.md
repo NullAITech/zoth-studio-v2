@@ -467,7 +467,7 @@ Recommended triage (owner's call):
 | `[B]` | no God-Mode component resolving in the router |  |
 | `[D]` | no `README.md` |  |
 | `[A]` | no standalone web entry document |  |
-| `[A]` | runtime-served web surface (explained, not a defect) | `zothnet` -> `pkg/web/dashboard.html` — Go-served dashboard (`zothnet serve`, port 9900); the static hub is deployed out-of-tree at zothnet.nullai.tech and zothnet-mesh.netlify.app |
+| `[A]` | runtime-served web surface (explained, not a defect) | `zothnet` -> `pkg/web/dashboard.html` — Go-served dashboard (`zothnet serve`, port 9900); the static hub is deployed out-of-tree at zoth.tech/net and zothnet-mesh.netlify.app |
 | `[A]` | incomplete SEO/AEO metadata in entry document | 0 entries:  |
 | `[A]` | canonical Stripe support link absent from entry document | 1 entries |
 | `[A]` | interactive-quality evidence present (doc + CDP instruments) | 1/81: `pixel-cast` -> `docs/LAYER_A_FINDINGS.md` |

@@ -154,7 +154,7 @@ export default function NetlifyShowcaseDialog({ open, onClose }) {
               ⚡ Powered by Netlify Architecture Enclave
             </Typography>
             <Typography variant="caption" sx={{ color: theme.palette.text.secondary, fontFamily: mono, fontSize: '0.72rem' }}>
-              zoth.nullai.tech · Netlify Community Stream Showcase
+              zoth.tech · Netlify Community Stream Showcase
             </Typography>
           </Box>
         </Box>

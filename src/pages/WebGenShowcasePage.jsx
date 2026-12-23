@@ -13,7 +13,7 @@ export default function WebGenShowcasePage() {
       cloneCommand="git clone https://github.com/1nc0gn30/bolt.diy.git && cd bolt.diy"
       toolRoute="/tools/zoth-bolt"
       toolLabel="Launch Zoth Bolt in Studio"
-      repoUrl="https://github.com/1nc0gn30/bolt.diy"
+      repoUrl="https://github.com/NullAITech/zoth-webgen"
       repoLabel="Get Zoth Bolt Repo (bolt.diy)"
       docsRoute="/webgen/docs"
       docsLabel="Compiler & CLI Documentation"

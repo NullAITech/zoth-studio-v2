@@ -38,4 +38,4 @@ Sovereign air-gapped AI development studio, 21-Agent Swarm Pantheon, STDP Neurom
 sha256sum -c SHA256SUMS.txt
 ```
 
-Engineered by **1nc0gn30 (@1nc0gn30) • NullAI Platform** (`https://zoth.nullai.tech` · `https://nullai.tech`).
+Engineered by **1nc0gn30 (@1nc0gn30) • NullAI Platform** (`https://zoth.tech` · `https://nullai.tech`).

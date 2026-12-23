@@ -17,7 +17,7 @@
       "name": "Zoth Studio v2 — 88 Open-Access Tools & 45 Workstations",
       "priceUsd": 0,
       "billingModel": "100% Free & Open Access (Optional Voluntary Support)",
-      "landingUrl": "https://zoth.nullai.tech/arsenal",
+      "landingUrl": "https://zoth.tech/arsenal",
       "repositoryUrl": "https://github.com/NullAITech/zoth-studio-v2",
       "description": "Complete browser-native and local loopback suite covering developer utilities, AEO/AX contract engineering, security auditing, and multi-agent orchestration."
     },
@@ -26,7 +26,7 @@
       "name": "Zoth AX Powerhouse & Contract Studio",
       "priceUsd": 0,
       "billingModel": "100% Free & Open Access",
-      "landingUrl": "https://zoth.nullai.tech/workstations/ax-powerhouse",
+      "landingUrl": "https://zoth.tech/workstations/ax-powerhouse",
       "repositoryUrl": "https://github.com/NullAITech/zoth-studio-v2",
       "description": "Live AX endpoint auditor, 6-spec contract validator (llms.txt, ai.txt, robots.txt, mcp.json, agent.json, Schema.org JSON-LD), and downloadable bundle compiler."
     },
@@ -35,8 +35,8 @@
       "name": "ZothOS v3.4.0 & ZothOS-Lite v1.3",
       "priceUsd": 0,
       "billingModel": "100% Free & Open Access",
-      "landingUrl": "https://zothos.nullai.tech",
-      "repositoryUrl": "https://github.com/1nc0gn30/zoth-os",
+      "landingUrl": "https://zoth.tech/os",
+      "repositoryUrl": "https://github.com/NullAITech/zoth-os",
       "description": "Debian 13 + KDE Plasma 6 local AI workstation distribution with 23 resident loopback daemons and Tails-style amnesic Live USB edition."
     }
   ]

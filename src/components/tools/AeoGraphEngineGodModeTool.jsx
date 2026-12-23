@@ -46,7 +46,7 @@ const PRESET_PROFILES = {
     price: '0.00',
     email: 'architect@nullai.tech',
     creator: 'Neal Frazier Tech (@1nc0gn30)',
-    sameAs: 'https://github.com/1nc0gn30/aeo-graph-engine, https://nullai.tech',
+    sameAs: 'https://github.com/NullAITech/aeo-graph-engine, https://nullai.tech',
     description:
       'Zero-dependency Python and browser compiler for linked Schema.org JSON-LD @graph ontologies, llms.txt manifests, ai.txt policies, and 12 MCP tools.',
     faqs: [
@@ -68,12 +68,12 @@ const PRESET_PROFILES = {
     label: 'ZothOS Local AI Workstation',
     entityType: 'SoftwareApplication',
     name: 'ZothOS Sovereign Linux Workstation',
-    url: 'https://zoth.nullai.tech',
+    url: 'https://zoth.tech',
     category: 'OperatingSystem',
     price: '0.00',
     email: 'architect@nullai.tech',
     creator: 'Neal Frazier Tech (@1nc0gn30)',
-    sameAs: 'https://github.com/1nc0gn30/zoth-os, https://zoth.nullai.tech, https://nullai.tech',
+    sameAs: 'https://github.com/NullAITech/zoth-os, https://zoth.tech, https://nullai.tech',
     description:
       'Debian-based local workstation wired with loopback AI daemons, offline cryptographic tooling, and deterministic CLI/MCP utilities.',
     faqs: [

@@ -310,8 +310,8 @@ const WORKSTATION_TOOL_ALIASES = {
 };
 
 const DEDICATED_SITES = {
-  'zoth-os': { label: 'ZothOS Portal', url: 'https://zothos.nullai.tech' },
-  'zothos-lite': { label: 'ZothOS-Lite Portal', url: 'https://zothos-lite.nullai.tech' },
+  'zoth-os': { label: 'ZothOS Portal', url: 'https://zoth.tech/os' },
+  'zothos-lite': { label: 'ZothOS-Lite Portal', url: 'https://zoth.tech/lite' },
   'zoth-civilization': { label: 'Zoth Civilization Site', url: 'https://zoth-civilization.netlify.app' },
   'zoth-egregore': { label: 'Zoth Egregore Model Site', url: 'https://zoth-egregore.netlify.app' },
   'zoth-swarm-multiplexer': { label: 'Zoth Egregore Model Site', url: 'https://zoth-egregore.netlify.app' },
@@ -362,7 +362,7 @@ export default function RealToolWorkspacePage() {
           category: wsEntry.band || 'Architecture',
           executionType: wsEntry.executionType || (wsEntry.id === 'agent-composer' ? 'hybrid' : 'browser'),
           github: 'https://github.com/NullAITech/zoth-studio-v2',
-          liveUrl: `https://zoth.nullai.tech/workstations/${wsEntry.id}`,
+          liveUrl: `https://zoth.tech/workstations/${wsEntry.id}`,
           description:
             wsEntry.description ||
             'Local-first architecture module integrated inside the Zoth Studio v2 repository.',
@@ -1104,7 +1104,7 @@ export default function RealToolWorkspacePage() {
               <Button
                 size="small"
                 variant="outlined"
-                href="https://github.com/1nc0gn30/zoth-egregore"
+                href="https://github.com/NullAITech/zoth-egregore"
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<GitHubIcon />}

@@ -554,28 +554,28 @@ describe('brandAssetEngine — deep-link parsing & building', () => {
 
   it('buildBrandDeepLink constructs clean URLs, drops invalid options, and round-trips with parseBrandDeepLink', () => {
     assert.equal(
-      buildBrandDeepLink('https://zoth.nullai.tech', '/tools/brand', {}),
-      'https://zoth.nullai.tech/tools/brand'
+      buildBrandDeepLink('https://zoth.tech', '/tools/brand', {}),
+      'https://zoth.tech/tools/brand'
     );
     assert.equal(
-      buildBrandDeepLink('https://zoth.nullai.tech', '/tools/brand', {
+      buildBrandDeepLink('https://zoth.tech', '/tools/brand', {
         tab: 99,
         seal: 'invalid-seal',
         fg: '#123',
         bg: 'javascript:alert(1)',
       }),
-      'https://zoth.nullai.tech/tools/brand'
+      'https://zoth.tech/tools/brand'
     );
     assert.equal(buildBrandDeepLink(null, undefined, { tab: 0 }), '?tab=0');
 
-    const built = buildBrandDeepLink('https://zoth.nullai.tech', '/tools/brand', {
+    const built = buildBrandDeepLink('https://zoth.tech', '/tools/brand', {
       tab: 2,
       seal: 'azoth-archon',
       fg: ' #f5e6ab ',
       bg: '#0b0b12',
     });
     const parsedUrl = new URL(built);
-    assert.equal(parsedUrl.origin, 'https://zoth.nullai.tech');
+    assert.equal(parsedUrl.origin, 'https://zoth.tech');
     assert.equal(parsedUrl.pathname, '/tools/brand');
     assert.deepEqual(parseBrandDeepLink(parsedUrl.search), {
       tab: 2,

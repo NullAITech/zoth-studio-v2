@@ -45,8 +45,8 @@
 | `GET /.well-known/agent.json` | `200 OK` | `application/json; charset=utf-8` | `1,212 B` | Valid JSON, **stale**: `"80 Studio Tools"` (`56 in-browser + 24 CLI`), `"instantCheckout": true` (`:16`), and 5 of 7 API links point to `/api/*.json` (404 on `:3000`). |
 | `GET /.well-known/ai-plugin.json` | `200 OK` | `application/json; charset=utf-8` | `1,008 B` | Valid JSON, **internally inconsistent**: `"name_for_human": "Zoth Studio v2 & 80 Studio Tools"` vs `"name_for_model": "zoth_studio_v2___44_tool_sovereign_pro_workstation"`. |
 | `GET /.well-known/llms.txt` / `llms-full.txt` / `ai.txt` | `200 OK` | `text/plain; charset=utf-8` | `7,605 B` / `16,222 B` / `1,270 B` | **Divergent stale duplicates** out of sync with root `/llms.txt` (`9,625 B`), `/llms-full.txt` (`18,327 B`), and `/ai.txt` (`1,821 B`). |
-| `GET /robots.txt` | `200 OK` | `text/plain; charset=utf-8` | `1,177 B` | Clean: `Allow: /`, `Crawl-delay: 0`, explicitly allows `Googlebot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Applebot`, etc., plus `Sitemap: https://zoth.nullai.tech/sitemap.xml`. |
-| `GET /sitemap.xml` | `200 OK` | `application/xml; charset=utf-8` | `28,340 B` | Valid XML (`lastmod` `2026-11-26`), includes `https://zoth.nullai.tech/workstations/ax-powerhouse` (`:670`). |
+| `GET /robots.txt` | `200 OK` | `text/plain; charset=utf-8` | `1,177 B` | Clean: `Allow: /`, `Crawl-delay: 0`, explicitly allows `Googlebot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, `Applebot`, etc., plus `Sitemap: https://zoth.tech/sitemap.xml`. |
+| `GET /sitemap.xml` | `200 OK` | `application/xml; charset=utf-8` | `28,340 B` | Valid XML (`lastmod` `2026-11-26`), includes `https://zoth.tech/workstations/ax-powerhouse` (`:670`). |
 | `GET /api/tools.json` | **`404 Not Found`** | `application/json; charset=utf-8` | `30 B` | **`{"error":"Unknown API route."}`** — `public/api/tools.json` (`73,293 B`, `tool_count: 85`) & `dist/api/tools.json` exist on disk, but `server/serve.mjs:44-48` rejects `/api/*` before static file resolution! |
 | `GET /api/index.json`, `/api/faq.json`, `/api/graph.json`, `/api/services.json`, `/api/netlify-ax.json`, `/api/netlify-ax-mcp.json`, `/api/showcase.json` | **`404 Not Found`** | `application/json; charset=utf-8` | `30 B` each | **All 7 other static AX/API JSON manifests in `dist/api/` are blocked by `server/serve.mjs:44-48` with `404`!** |
 | `GET /api/ax` / `/api/studio/ax/*` | **`404 Not Found`** | `application/json; charset=utf-8` | `30 B` | Zero backend AX probe, live validator, or manifest synthesizer endpoints exist in `server/studio-api.mjs`. |
@@ -55,7 +55,7 @@
 
 | Command / Check | Observed Result |
 | :--- | :--- |
-| `zoth open ax-powerhouse --json` | `exit 0` ✅ — outputs canonical JSON (`kind: "workstation"`, `route: "/workstations/ax-powerhouse"`, `localUrl: "http://127.0.0.1:3000/workstations/ax-powerhouse"`, `productionUrl: "https://zoth.nullai.tech/workstations/ax-powerhouse"`). |
+| `zoth open ax-powerhouse --json` | `exit 0` ✅ — outputs canonical JSON (`kind: "workstation"`, `route: "/workstations/ax-powerhouse"`, `localUrl: "http://127.0.0.1:3000/workstations/ax-powerhouse"`, `productionUrl: "https://zoth.tech/workstations/ax-powerhouse"`). |
 | `which -a ax-powerhouse zoth-ax` | Not found (`exit 1`) — Studio-native workstation (no standalone CLI binary). |
 | `zoth run ax-powerhouse --input ./params.json` | Advertised by `toolsDocumentation.js:3630` fallback, **does not exist** in `bin/zoth.js:389-413` (silently prints help and exits `0`). |
 | `/opt/zoth-os` references | Present in Obsidian Vault skeleton notes (`Workstation ax-powerhouse.md`, `Legacy ax-powerhouse.md`, `MOC Workstations.md`). |
@@ -149,7 +149,7 @@ Command: `cd /opt/zoth-studio-v2 && npm test` (`exit 0`):
 2. **Phantom MCP tool & CLI in fallback docs (P1).** `src/data/toolsDocumentation.js` has no `'ax-powerhouse'` entry; `getToolDocumentation()` (`:3617-3657`) fabricates `mcpTool: "ax_powerhouse_execute"`, `cliExample: "zoth run ax-powerhouse --input ./params.json"`, and false *"Standalone modular repository architecture"*.
 3. **Conflicting duplicate `git clone` bars in hero (P1).** `RealToolWorkspacePage.jsx:333,339` renders `git clone https://github.com/NullAITech/zoth-studio-v2.git` (`Copy CLI`) directly above `git clone https://github.com/1nc0gn30/zoth-studio-v2.git` (`Copy Git Clone`), both visually clipping on `390px` mobile (`workstations_ax-powerhouse_mobile.jpg`).
 4. **Stale commercial artifacts & raw markdown syntax (P2).**
-   - `public/api/services.json` advertises `$99–$997` services and `FOUNDER25` promo codes with `stripeCheckoutUrl` pointing to `https://github.com/1nc0gn30/zoth-studio-v2`, while `public/api/index.json` declares `100% Free & Open-Access Tools` and `public/.well-known/agent.json:16` still sets `"instantCheckout": true`.
+   - `public/api/services.json` advertises `$99–$997` services and `FOUNDER25` promo codes with `stripeCheckoutUrl` pointing to `https://github.com/NullAITech/zoth-studio-v2`, while `public/api/index.json` declares `100% Free & Open-Access Tools` and `public/.well-known/agent.json:16` still sets `"instantCheckout": true`.
    - `src/pages/AXShowcasePage.jsx:62` renders raw unparsed markdown backticks `` (`npm run registry:check`) `` in plain text (visible in `ax_tablet.jpg`).
    - `src/components/tools/ToolMotionShowcase.jsx` has no `'ax-powerhouse'` override in `TOOL_MOTION_OVERRIDES`, falling back to generic `"Deterministic Sovereign Chronometer"`.
 

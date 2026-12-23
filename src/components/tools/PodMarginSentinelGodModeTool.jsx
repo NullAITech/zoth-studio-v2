@@ -518,7 +518,7 @@ export default function PodMarginSentinelGodModeTool() {
     {
       label: 'pod-margin-sentinel on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/pod-margin-sentinel',
+      href: 'https://github.com/NullAITech/pod-margin-sentinel',
     },
   ];
 

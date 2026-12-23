@@ -389,7 +389,7 @@ export default function EtsyConnectorGodModeTool() {
     {
       label: 'etsy-connector on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/etsy-connector',
+      href: 'https://github.com/NullAITech/etsy-connector',
     },
   ];
 

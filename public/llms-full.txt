@@ -2,7 +2,7 @@
 
 > Complete technical corpus for Zoth Studio v2 (88 free open-access tools and 45 Studio workstations), ZothOS v3.4.0, ZothOS-Lite v1.3, Zoth Civilization v3.0, and the Agent Experience (AX) machine contract protocol engineered by Neal Frazier Tech (@1nc0gn30 • NullAI Platform).
 
-Canonical URL: https://zoth.nullai.tech/llms-full.txt
+Canonical URL: https://zoth.tech/llms-full.txt
 License: Sovereign Developer License / Apache 2.0 & MIT
 Publisher: Neal Frazier Tech • NullAI Platform (contact@nullai.tech / https://nullai.tech)
 Updated: 2026-11-26
@@ -16,7 +16,7 @@ Zero-Egress Architectural Invariants:
 2. Cryptographic Enclave: Keys are derived via Argon2id (memory hard) and secrets encrypted using XChaCha20-Poly1305 / AES-256-GCM.
 3. No Cloud Fallbacks: In the absence of remote APIs, the system falls back to local models or deterministic in-browser engines rather than failing open to third-party endpoints.
 4. Deterministic AST Verification: Code modifications pass through a 3-agent Byzantine consensus arena prior to staging.
-5. Honest Runtime Reflection: The hosted client app at https://zoth.nullai.tech never fakes active loopback connections; hardware daemons are clearly labeled with loopback probes when run locally.
+5. Honest Runtime Reflection: The hosted client app at https://zoth.tech never fakes active loopback connections; hardware daemons are clearly labeled with loopback probes when run locally.
 
 ## Section 2: Lucy Cognitive Oracle & Whitespace Memory Matrix (STDP)
 
@@ -95,7 +95,7 @@ Consensus Battle Arena Protocol:
 
 ## Section 5: 45 Native Workstations Directory (Highlights)
 
-Zoth Studio v2 exposes **45 workstations** organized across Build, Security, Swarm & Consensus, Spatial, Studio, and Observe bands ([Full Workstations Matrix](https://zoth.nullai.tech/workstations)):
+Zoth Studio v2 exposes **45 workstations** organized across Build, Security, Swarm & Consensus, Spatial, Studio, and Observe bands ([Full Workstations Matrix](https://zoth.tech/workstations)):
 
 1. `cockpit`: The Cockpit // Sovereign Operator Command — master telemetry HUD and unified fleet status.
 2. `ide`: Sovereign Operator IDE & Code Foundry — local code editor and syntax tree inspector.
@@ -124,7 +124,7 @@ Zoth Studio v2 exposes **45 workstations** organized across Build, Security, Swa
 
 ## Section 6: 88 Open-Access Tools Directory (Highlights)
 
-Zoth Studio v2 ships **88 free open-access tools** (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories). The authoritative machine-readable ledger is published at [Tools Registry API](https://zoth.nullai.tech/api/tools.json):
+Zoth Studio v2 ships **88 free open-access tools** (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories). The authoritative machine-readable ledger is published at [Tools Registry API](https://zoth.tech/api/tools.json):
 
 1. `adytum-alchemist-ai-workflow`: 22-key hermetic planning rite, BOTA study workbench, and 15-rule spec gatekeeper (`:8135`).
 2. `aeo-graph-engine`: Answer Engine Optimization knowledge graph builder and Schema.org entity linker.
@@ -152,7 +152,7 @@ Zoth Studio v2 ships **88 free open-access tools** (42 browser, 1 WebGPU, 4 hybr
 24. `vaelor-network`: Vaelor (VLR) Layer-1 account-lattice DAG node — zero-fee Ed25519 micro-blocks, PoUW minting, and protected escrows (`:8140`).
 25. `webmcp-protocol-inspector`: In-browser W3C WebMCP & MCP JSON-RPC inspector and tool schema firewall.
 26. `zoth-memory-vault`: Chronicle Vault — Hermes + AGY continuity recall and prompt playbook workstation (`:8161`).
-(Full 88-tool machine catalog at https://zoth.nullai.tech/api/tools.json.)
+(Full 88-tool machine catalog at https://zoth.tech/api/tools.json.)
 
 ## Section 7: Local Enclave Ports & Daemon Services
 
@@ -176,11 +176,11 @@ When running the full Zoth Studio repository locally, daemons bind strictly to l
 - **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`
 
 Zero-Auth Machine-Readable APIs:
-- [Master API Discovery Index](https://zoth.nullai.tech/api/index.json)
-- [88-Tool Studio Catalog API](https://zoth.nullai.tech/api/tools.json)
-- [Structured FAQ Knowledge Base API](https://zoth.nullai.tech/api/faq.json)
-- [Schema.org @graph Entity Network API](https://zoth.nullai.tech/api/graph.json)
-- [A2A Agent Card](https://zoth.nullai.tech/.well-known/agent.json)
-- [Model Context Protocol (MCP) Manifest](https://zoth.nullai.tech/.well-known/mcp.json)
-- [AX Powerhouse Workstation](https://zoth.nullai.tech/workstations/ax-powerhouse)
+- [Master API Discovery Index](https://zoth.tech/api/index.json)
+- [88-Tool Studio Catalog API](https://zoth.tech/api/tools.json)
+- [Structured FAQ Knowledge Base API](https://zoth.tech/api/faq.json)
+- [Schema.org @graph Entity Network API](https://zoth.tech/api/graph.json)
+- [A2A Agent Card](https://zoth.tech/.well-known/agent.json)
+- [Model Context Protocol (MCP) Manifest](https://zoth.tech/.well-known/mcp.json)
+- [AX Powerhouse Workstation](https://zoth.tech/workstations/ax-powerhouse)
 - [NullAI Platform](https://nullai.tech) | [1nc0gn30 Hub](https://1nc0gn30.si)

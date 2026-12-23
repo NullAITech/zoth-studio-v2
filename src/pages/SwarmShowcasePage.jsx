@@ -186,7 +186,7 @@ export default function SwarmShowcasePage() {
               </Button>
               <Button
                 component="a"
-                href="https://github.com/1nc0gn30/zoth-egregore"
+                href="https://github.com/NullAITech/zoth-egregore"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="outlined"

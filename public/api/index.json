@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.3.0",
   "site": "Zoth Studio v2 • 88 Free Open-Access Sovereign Tools & 45 Workstations",
-  "baseUrl": "https://zoth.nullai.tech",
+  "baseUrl": "https://zoth.tech",
   "openAccess": true,
   "counts": {
     "tools": 88,
@@ -11,31 +11,31 @@
     "publicRepositories": 87
   },
   "endpoints": {
-    "llmsTxt": "https://zoth.nullai.tech/llms.txt",
-    "llmsFullTxt": "https://zoth.nullai.tech/llms-full.txt",
-    "aiTxt": "https://zoth.nullai.tech/ai.txt",
-    "servicesApi": "https://zoth.nullai.tech/api/services.json",
-    "toolsApi": "https://zoth.nullai.tech/api/tools.json",
-    "faqApi": "https://zoth.nullai.tech/api/faq.json",
-    "graphApi": "https://zoth.nullai.tech/api/graph.json",
-    "agentCard": "https://zoth.nullai.tech/.well-known/agent.json",
-    "mcpManifest": "https://zoth.nullai.tech/.well-known/mcp.json",
-    "aiPlugin": "https://zoth.nullai.tech/.well-known/ai-plugin.json"
+    "llmsTxt": "https://zoth.tech/llms.txt",
+    "llmsFullTxt": "https://zoth.tech/llms-full.txt",
+    "aiTxt": "https://zoth.tech/ai.txt",
+    "servicesApi": "https://zoth.tech/api/services.json",
+    "toolsApi": "https://zoth.tech/api/tools.json",
+    "faqApi": "https://zoth.tech/api/faq.json",
+    "graphApi": "https://zoth.tech/api/graph.json",
+    "agentCard": "https://zoth.tech/.well-known/agent.json",
+    "mcpManifest": "https://zoth.tech/.well-known/mcp.json",
+    "aiPlugin": "https://zoth.tech/.well-known/ai-plugin.json"
   },
   "ecosystem": [
     {
       "name": "Zoth Studio v2",
-      "url": "https://zoth.nullai.tech",
+      "url": "https://zoth.tech",
       "role": "Local-first AI studio: 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon, 87 public GitHub repos) & 45 workstations"
     },
     {
       "name": "ZothOS v3.4.0",
-      "url": "https://zothos.nullai.tech",
+      "url": "https://zoth.tech/os",
       "role": "Debian 13 + KDE Plasma 6 AI workstation OS running 23 resident loopback daemons"
     },
     {
       "name": "ZothOS-Lite v1.3",
-      "url": "https://zothos-lite.nullai.tech",
+      "url": "https://zoth.tech/lite",
       "role": "Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers"
     },
     {
@@ -45,7 +45,7 @@
     },
     {
       "name": "ZothNet",
-      "url": "https://zothnet.nullai.tech",
+      "url": "https://zoth.tech/net",
       "role": "Zero-cloud end-to-end encrypted sovereign peer mesh network"
     },
     {

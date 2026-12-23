@@ -56,11 +56,11 @@ export default function ZothOSPage() {
         },
         {
           heading: `All ${microTools.length} Arsenal Tools Pre-Installed`,
-          body: 'Every CLI binary and loopback daemon cataloged on zoth.nullai.tech is pre-wired in /usr/local/bin on ZothOS.',
+          body: 'Every CLI binary and loopback daemon cataloged on zoth.tech is pre-wired in /usr/local/bin on ZothOS.',
         },
         {
           heading: 'Dedicated OS Portals',
-          body: 'Visit https://zothos.nullai.tech for full workstation ISO documentation and https://zothos-lite.nullai.tech for the amnesic monotone edition.',
+          body: 'Visit https://zoth.tech/os for full workstation ISO documentation and https://zoth.tech/lite for the amnesic monotone edition.',
         },
       ]}
     />

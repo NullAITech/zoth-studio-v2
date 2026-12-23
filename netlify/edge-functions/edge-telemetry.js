@@ -34,7 +34,7 @@ export default async (request, context) => {
     },
     showcase: {
       eventName: 'Netlify Community Stream',
-      host: 'zoth.nullai.tech',
+      host: 'zoth.tech',
       framework: 'React 19 + Vite + Three.js + WebGPU',
       routesPrerendered: 140,
       edgeEngine: 'Deno v1.x at Netlify Anycast Edge',

@@ -10,7 +10,7 @@ export default function HexStrikePage() {
       kicker="HEXSTRIKE SPECIFICATION // v3.2.0 // :8138"
       title="HexStrike Security Arsenal Reference"
       summary="Local installation, CLI subcommands, 8 JSON-RPC 2.0 MCP tools, and defensive audit contracts for NullAI-HexStrike-AI-Terminal on Linux and ZothOS."
-      repoUrl="https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal"
+      repoUrl="https://github.com/NullAITech/NullAI-HexStrike-AI-Terminal"
       repoLabel="Clone HexStrike Arsenal"
       cloneCommand="git clone https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal.git && cd NullAI-HexStrike-AI-Terminal"
       installSteps={[

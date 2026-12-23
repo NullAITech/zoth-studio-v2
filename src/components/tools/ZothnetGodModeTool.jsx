@@ -1675,7 +1675,7 @@ zothnet mcp`}
                   variant="outlined"
                   size="small"
                   startIcon={<AndroidIcon />}
-                  href="https://zothnet.nullai.tech/downloads/zothnet-arm64.apk"
+                  href="https://zoth.tech/net/downloads/zothnet-arm64.apk"
                   sx={{ borderColor: emerald, color: emerald, fontFamily: mono, fontSize: '0.72rem' }}
                 >
                   Android APK (2.9 MB)
@@ -1684,12 +1684,12 @@ zothnet mcp`}
                   variant="outlined"
                   size="small"
                   startIcon={<CodeIcon />}
-                  href="https://zothnet.nullai.tech"
+                  href="https://zoth.tech/net"
                   target="_blank"
                   rel="noopener noreferrer"
                   sx={{ borderColor: borderHairline, color: 'text.primary', fontFamily: mono, fontSize: '0.72rem' }}
                 >
-                  zothnet.nullai.tech ↗
+                  zoth.tech/net ↗
                 </Button>
               </Box>
             </Stack>

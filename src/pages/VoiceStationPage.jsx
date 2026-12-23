@@ -13,7 +13,7 @@ export default function VoiceStationPage() {
       toolRoute="/tools/agent-voice-call"
       toolLabel="Open Agent Voice Call (:8114)"
       cloneCommand="git clone https://github.com/1nc0gn30/agent-voice-call.git && cd agent-voice-call"
-      repoUrl="https://github.com/1nc0gn30/agent-voice-call"
+      repoUrl="https://github.com/NullAITech/agent-voice-call"
       repoLabel="Get Agent Voice Call Repo"
       docsRoute="/docs"
       docsLabel="Studio Architecture Docs"

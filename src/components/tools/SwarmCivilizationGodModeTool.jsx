@@ -1212,7 +1212,7 @@ ${paneLines}`;
                       <Button
                         size="small"
                         variant="outlined"
-                        href="https://github.com/1nc0gn30/zoth-egregore"
+                        href="https://github.com/NullAITech/zoth-egregore"
                         target="_blank"
                         rel="noopener noreferrer"
                         endIcon={<OpenInNewIcon sx={{ fontSize: 14 }} />}

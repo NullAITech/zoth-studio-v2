@@ -22,7 +22,7 @@ const getServiceLabel = (service) => {
   return `${shortName}${portStr}${modelStr}${adytumStr}`;
 };
 
-/** Live loopback status. Differentiates public web mirror (zoth.nullai.tech) vs local sovereign node. */
+/** Live loopback status. Differentiates public web mirror (zoth.tech) vs local sovereign node. */
 export default function DaemonStatusStrip() {
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
@@ -51,14 +51,14 @@ export default function DaemonStatusStrip() {
     }
   };
 
-  // When viewed on public website (zoth.nullai.tech), daemons run offline-capable on the operator's bare-metal node
+  // When viewed on public website (zoth.tech), daemons run offline-capable on the operator's bare-metal node
   if (!isLocal) {
     return (
       <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mb: 3 }}>
         <Chip
           icon={<PublicIcon sx={{ fontSize: '0.85rem !important', color: dark ? '#38BDF8' : '#0369A1' }} />}
           size="small"
-          label="PUBLIC WEB SHOWCASE (zoth.nullai.tech) · CLIENT WASM & WEBGPU ACTIVE"
+          label="PUBLIC WEB SHOWCASE (zoth.tech) · CLIENT WASM & WEBGPU ACTIVE"
           sx={{
             fontWeight: 800,
             fontFamily: mono,
@@ -69,7 +69,7 @@ export default function DaemonStatusStrip() {
             borderColor: dark ? 'rgba(56,189,248,0.35)' : '#BAE6FD',
           }}
         />
-        <Tooltip title="On zoth.nullai.tech, in-browser WebGPU & WASM tools run directly in your browser. Heavy local engines (Zoth Civilization :9393, Zoth Bolt :5173, Swarm Mux :8141, Azoth :8136, Neuro Memory :8094, Ollama :11434) execute on your local machine when you clone the repos or boot ZothOS.">
+        <Tooltip title="On zoth.tech, in-browser WebGPU & WASM tools run directly in your browser. Heavy local engines (Zoth Civilization :9393, Zoth Bolt :5173, Swarm Mux :8141, Azoth :8136, Neuro Memory :8094, Ollama :11434) execute on your local machine when you clone the repos or boot ZothOS.">
           <Chip
             icon={<SecurityIcon sx={{ fontSize: '0.82rem !important', color: dark ? '#34D399' : '#047857' }} />}
             size="small"

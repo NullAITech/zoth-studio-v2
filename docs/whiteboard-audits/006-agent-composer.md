@@ -34,12 +34,12 @@
 
 | Probe | Observed Result |
 | :--- | :--- |
-| `GET /workstations/agent-composer` | `HTTP 200 OK`, `text/html; charset=utf-8`, `19,182 B`. Prerendered `<title>Multi-Agent DAG Composer & Pipeline Foundry // Zoth Studio Workstation</title>`, canonical `https://zoth.nullai.tech/workstations/agent-composer`, JSON-LD `@graph` with `SoftwareApplication` (no `FAQPage`). **Redirected client-side on hydration to `/tools/agent-composer`.** |
+| `GET /workstations/agent-composer` | `HTTP 200 OK`, `text/html; charset=utf-8`, `19,182 B`. Prerendered `<title>Multi-Agent DAG Composer & Pipeline Foundry // Zoth Studio Workstation</title>`, canonical `https://zoth.tech/workstations/agent-composer`, JSON-LD `@graph` with `SoftwareApplication` (no `FAQPage`). **Redirected client-side on hydration to `/tools/agent-composer`.** |
 | `GET /workstations` | `HTTP 200 OK`, `text/html; charset=utf-8`, `32,668 B`. Catalog card renders `Multi-Agent DAG Composer & Pipeline Foundry` linking to `/workstations/agent-composer`. |
 | `GET /studio/agent-composer.html` | **`HTTP 404 Not Found`**, `text/plain`, `9 B` (`Not found`). `public/studio/` and `dist/studio/` do not exist; `serve.mjs:48-49` treats `.html` as a missing asset. |
 | `GET /tools/agent-composer` | `HTTP 200 OK`, `text/html; charset=utf-8`, `22,905 B` (SPA `dist/index.html` fallback — not prerendered under `/tools/agent-composer`). `<title>` is the generic Studio homepage title. |
 | `GET /robots.txt` | `HTTP 200 OK`, `1,177 B`. Allows `*`, `Googlebot`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, etc., `Crawl-delay: 0`. |
-| `GET /sitemap.xml` | `HTTP 200 OK`, `27,967 B`. Line `652` lists `<loc>https://zoth.nullai.tech/workstations/agent-composer</loc>`. |
+| `GET /sitemap.xml` | `HTTP 200 OK`, `27,967 B`. Line `652` lists `<loc>https://zoth.tech/workstations/agent-composer</loc>`. |
 | `GET /api/composer/status`, `/api/workflows`, `/api/providers`, `/api/ollama`, `/api/hermes` | All return **`HTTP 200 OK` with SPA `index.html`** (`serve.mjs:48-50` only routes `/api/studio/*` and `/api/swarm/*` to `studioMiddleware`, and non-dotted paths fall through to `index.html`). |
 | `GET /api/studio/composer`, `/api/studio/workflows` | **`HTTP 404`** `{"error":"Unknown studio API route."}` (`studio-api.mjs:1049`). |
 | `GET /api/studio/status` | `HTTP 200 OK` JSON: `memory (:8094) up:true`, `bridge (:8102) up:true`, `vault (:8787) up:true`, `ollama (:11434) up:true`. |
@@ -64,7 +64,7 @@ Executed via headless Chrome CDP (`/tmp/whiteboard-audit-006/cdp_probe.mjs`, res
 | Scenario | Observed DOM & Network Result |
 | :--- | :--- |
 | Navigate to `/workstations/agent-composer?theme=light` | `location.href` immediately redirects to `http://127.0.0.1:3000/tools/agent-composer?theme=light`. `hasDagTopology: false`, `hasAzothArchon: true`, `hasPort8136Online: true`, `hasStrictLoopback8094: false`. Network hits: `/workstations/agent-composer?theme=light (200)`, `/api/studio/reality (200)`, `http://127.0.0.1:8136/health (200)`. |
-| Document `<title>` & JSON-LD after hydration | `document.title` overwritten to `"Zoth Studio // 85 Sovereign Open-Access Tools, Pantheon Matrix & Local AI Studio"`. `canonical` updates to `https://zoth.nullai.tech/tools/agent-composer`. JSON-LD `@graph` contains `['Person','WebSite','Organization',['WebApplication','SoftwareApplication'],'WebPage','BreadcrumbList']` — **both workstation `SoftwareApplication` and `FAQPage` are missing**. |
+| Document `<title>` & JSON-LD after hydration | `document.title` overwritten to `"Zoth Studio // 85 Sovereign Open-Access Tools, Pantheon Matrix & Local AI Studio"`. `canonical` updates to `https://zoth.tech/tools/agent-composer`. JSON-LD `@graph` contains `['Person','WebSite','Organization',['WebApplication','SoftwareApplication'],'WebPage','BreadcrumbList']` — **both workstation `SoftwareApplication` and `FAQPage` are missing**. |
 | Runtime strip vs interactive deck | Strip reads `"✓ Runs 100% in your browser — no local install or backend required"`; deck immediately below reads `"AZOTH LOCAL ARCHON ORCHESTRATOR · PORT :8136 ONLINE"` with `"Open :8136 Cockpit"`. |
 | Click `Hermes` subagent chip + `Dispatch Directive` | Canvas active node switches to `Hermes Agent CLI (:8099)` (`deck-after-dispatch-desktop.jpg`). Clicking `Dispatch Directive` sets `executing=true`, **rendering the disabled button dark-on-dark invisible** against `#080A12` while `POST http://127.0.0.1:8136/api/chat` is pending (and falls back to a fake `setTimeout(..., 400)` mock response on any error/offline condition at `AzothArchonGodModeTool.jsx:218-234`). |
 | `/workstations` catalog card | Card found: `BUILD · STUDIO MODULE · Multi-Agent DAG Composer & Pipeline Foundry`, `href="/workstations/agent-composer"`, clone strip `git clone https://github.com/NullAITech/zoth-studio-v2.git`. |
@@ -201,7 +201,7 @@ Command: `cd /opt/zoth-studio-v2 && npm test` (exit `0`):
   - `POST /api/studio/composer/step` (`ollama` / `qwen2.5:0.5b`) → `HTTP 200` (`ok: true`, `output: "VERIFIED"`, `7180ms`).
   - `GET /api/studio/agent/triad` → `HTTP 200` (sanitized `~/` paths, zero `500` or `/home/` leaks).
   - `GET /api/nonexistent-check` → `HTTP 404` (`application/json`, `{"error":"Unknown API route."}`).
-- **CLI Parity**: `zoth open agent-composer --json` → `exit 0`, returns canonical `http://127.0.0.1:3000/workstations/agent-composer` and `https://zoth.nullai.tech/workstations/agent-composer`.
+- **CLI Parity**: `zoth open agent-composer --json` → `exit 0`, returns canonical `http://127.0.0.1:3000/workstations/agent-composer` and `https://zoth.tech/workstations/agent-composer`.
 - **Visual Captures Inspected via `read_file` (`/tmp/whiteboard-audit-006-v2/`)**:
   - Triple-viewport Light & Dark (`390×844`, `820×1180`, `1440×900`): `overflowPx: 0`, `errors: []`, `imgsMissingAlt: 0`, `buttons: 131–158`, `textLength: 11,249–13,213`, zero spinner/stall frames.
   - Interactive Post-Run Canvas & Outputs (`composer-canvas-light-desktop.jpg`, `composer-outputs-light-desktop.jpg`, `composer-postrun-dark-desktop.jpg`, `composer-outputs-dark-desktop.jpg`): crisp SVG Bézier graph, live emerald `COMPLETED` badges, warm Ivory parchment outputs, and runnable Python 3 / JSON / YAML exports.

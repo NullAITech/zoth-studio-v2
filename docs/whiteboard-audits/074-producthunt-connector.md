@@ -17,7 +17,7 @@
 
 | Level | Dimension | `v1` | `v2` | Status | Verified Closures & Evidence |
 | :---: | :---: | :---: | :---: | :---: | :--- |
-| **L1** | **System, Security & Binding** | `4.5` | **`9.6 / 10`** | **`PASS`** | Loopback `Host` guard → `403` (was accepted); trusted CORS echo + `Vary: Origin` (was wildcard `*`); `Server: ZothPH` banner (was `BaseHTTP/0.1 Python/3.12`); `XCTO` + `Referrer-Policy` + CSP `frame-ancestors` allowlist (Studio `:3000` + loopback wildcards + `zoth.nullai.tech` — inherited from the file's pre-existing anchor) on all responses; `1 MiB` cap via hardened `_read_json_body` (`413` — replaces the `ValueError`-crashing inline `int()`); existing per-endpoint origin checks + `limit`/`TELEMETRY` caps left intact. |
+| **L1** | **System, Security & Binding** | `4.5` | **`9.6 / 10`** | **`PASS`** | Loopback `Host` guard → `403` (was accepted); trusted CORS echo + `Vary: Origin` (was wildcard `*`); `Server: ZothPH` banner (was `BaseHTTP/0.1 Python/3.12`); `XCTO` + `Referrer-Policy` + CSP `frame-ancestors` allowlist (Studio `:3000` + loopback wildcards + `zoth.tech` — inherited from the file's pre-existing anchor) on all responses; `1 MiB` cap via hardened `_read_json_body` (`413` — replaces the `ValueError`-crashing inline `int()`); existing per-endpoint origin checks + `limit`/`TELEMETRY` caps left intact. |
 | **L2** | **User Workflow, CLI, MCP & Studio Integration** | `7.0` | **`9.8 / 10`** | **`PASS`** | Real `zoth-ph` CLI (token-gated GraphQL client), MCP server + configs, honest offline drift-audit mode; Studio renders the RIGHT tool (`200` + `zoth-ph` title — no #062-style stub); route coverage added (was zero) → 97/97. |
 | **L3** | **Engineer, Tests, Code Security & Repo Bloat** | `7.0` | **`9.7 / 10`** | **`PASS`** | Suite `5` → **`11 passed`** (6 guard tests: `Host` unit + live `403`s, headers+banner, `413`, traversal). Zero new deps; 2-file diff. |
 | **L4** | **Triple-Viewport Visual & WCAG** | `4.5` | **`9.6 / 10`** | **`PASS`** | 3 inspected captures (`/tmp/whiteboard-audit-074-v2/074-{desktop,tablet,mobile}.jpg`): drift-honesty statement, token hygiene, live listing table, correct support links on all sizes. `9.6` (not `9.7`) — no automated `overflowPx` numerics; verdict rests on inspected pixels. No dual theme ships (single dark cockpit by design). |
@@ -33,7 +33,7 @@
 | Health | `GET /api/health` + `/api/launches/upcoming` baseline | `200`, honest status copy | **PASS** |
 | DNS-rebinding `Host` guard | `GET /api/health` + `POST /api/login` (`Host: evil.example.invalid`) | `403` both | **PASS** |
 | Trusted CORS echo | `GET /api/launches/upcoming` | `ACAO: http://127.0.0.1` + `Vary: Origin` (no wildcard) | **PASS** |
-| Security headers + banner | `GET /health` | `XCTO`, `Referrer-Policy`, CSP `frame-ancestors` allowlist (+`zoth.nullai.tech`), `Server: ZothPH` (no Python) | **PASS** |
+| Security headers + banner | `GET /health` | `XCTO`, `Referrer-Policy`, CSP `frame-ancestors` allowlist (+`zoth.tech`), `Server: ZothPH` (no Python) | **PASS** |
 | Body cap + malformed length | `POST /api/login` (40 KB; `Content-Length: abc`) | `413`; `400` — no crash | **PASS** |
 | Traversal | raw `/../../../etc/hostname`, encoded `/%2e%2e/…` | Falls back to SPA `index.html`, zero leakage | **PASS** |
 | Console | headless logging run | INFO-level token-field heuristic only (benign browser note, not a defect) | **PASS** |

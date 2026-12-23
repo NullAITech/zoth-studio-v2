@@ -1,6 +1,6 @@
 # Zoth Studio v2 — Deterministic Motion Graphics & Launch Showreel Prompts
 
-> **Product**: Zoth Studio v2 (`https://zoth.nullai.tech`)
+> **Product**: Zoth Studio v2 (`https://zoth.tech`)
 > **Engineered by**: Neal Frazier Tech (`@1nc0gn30`) • NullAI Platform (`https://nullai.tech`)
 > **Hero Anchor Shape**: The **24K Gold Aperture Seam & Extruded 3D Z Sigil (`#D4AF37` on `#08080B` Obsidian / `#B8860B` on `#FAF8F3` Editorial Ivory)** — a precision 2px gold horizon line that ignites at center, splits like a machined camera aperture, and guides the viewer's eye across every workstation, daemon, and repository card with zero visual dead space.
 
@@ -9,7 +9,7 @@
 ## 1. Master 15-Second Showreel Prompt (Revid.ai / Claude Motion / Remotion)
 
 ```text
-Act as a world-class motion graphics director and lead interface architect. Create a deterministic, code-first 15-second motion graphics showreel (60fps, 1920x1080 widescreen + 1080x1920 vertical) for Zoth Studio v2 (https://zoth.nullai.tech).
+Act as a world-class motion graphics director and lead interface architect. Create a deterministic, code-first 15-second motion graphics showreel (60fps, 1920x1080 widescreen + 1080x1920 vertical) for Zoth Studio v2 (https://zoth.tech).
 
 Product: Zoth Studio v2 — Local-First Sovereign AI Engineering Suite & 80 Open-Access Developer Tools
 Hero Anchor: The 24K Gold Aperture Seam (#D4AF37) and Extruded 3D Z Sigil lead every frame. A razor-sharp 2px gold horizon line flares across obsidian (#08080B), splits vertically to reveal UI surfaces, and docks cleanly into the Zoth Studio emblem at resolve.
@@ -26,7 +26,7 @@ Scene Breakdown & Exact On-Screen Copy:
 - Scene 5 (0:11 - 0:13): Telemetry counters lock to 0 WAN Egress, 23 ZothOS Loopback Daemons, 56 Curated Models, and 23 Pantheon Agents.
   Text: "100% UNLOCKED. ZERO PAYWALLS. ZERO TELEMETRY."
 - Scene 6 (0:13 - 0:15): Gold horizon seam converges into the 3D Orbital Z Sigil lockup on warm ivory title card for clean route handoff.
-  Text: "ZOTH STUDIO v2 — zoth.nullai.tech"
+  Text: "ZOTH STUDIO v2 — zoth.tech"
 
 Style, Typography & Choreography Constraints:
 - Palette: Obsidian Void (#08080B), Elevated Slate (#0D0F16), Sovereign Gold (#D4AF37), Light Tint (#F5E6AB), and Editorial Ivory (#FAF8F3) with Burnished Bronze (#B8860B / #7A5808).
@@ -49,12 +49,12 @@ Narrative Arc:
    - The Gold Aperture Seam opens into Zoth Studio v2 running locally on 127.0.0.1:3000.
    - Showcase instant `npx @nullaitech/zoth studio` launch, searchable 88-tool Arsenal (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repos), and 45 interactive Studio workstations.
 3. The Connected Ecosystem (0:13 - 0:23):
-   - Card 1 (3.5s): ZothOS v3.4.0 (zothos.nullai.tech) — Debian 13 + KDE Plasma 6 live workstation OS with 23 resident loopback daemons.
-   - Card 2 (3.5s): ZothOS-Lite v1.3 (zothos-lite.nullai.tech) — Amnesic Monotone Live USB/ISO (`toram`) with 58 curated models across 9 providers.
-   - Card 3 (3.0s): Zoth Civilization v3.0 (zoth-civilization.netlify.app) — 23 Pantheon Agents, 22-Key Sanctuary, DeepSeek Flash × Hermes BYOK, plus ZothNet (zothnet.nullai.tech) & FieldKit (nullai.tech/fieldkit).
+   - Card 1 (3.5s): ZothOS v3.4.0 (zoth.tech/os) — Debian 13 + KDE Plasma 6 live workstation OS with 23 resident loopback daemons.
+   - Card 2 (3.5s): ZothOS-Lite v1.3 (zoth.tech/lite) — Amnesic Monotone Live USB/ISO (`toram`) with 58 curated models across 9 providers.
+   - Card 3 (3.0s): Zoth Civilization v3.0 (zoth-civilization.netlify.app) — 23 Pantheon Agents, 22-Key Sanctuary, DeepSeek Flash × Hermes BYOK, plus ZothNet (zoth.tech/net) & FieldKit (nullai.tech/fieldkit).
 4. Resolve & Open-Access Guarantee (0:23 - 0:30):
    - Floating dual-theme Studio showcase resolves into the 24K Gold Z Sigil.
-   - Closing Lockup: "Zoth Studio v2 • 100% Free & Open Access • Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform • https://zoth.nullai.tech"
+   - Closing Lockup: "Zoth Studio v2 • 100% Free & Open Access • Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform • https://zoth.tech"
 ```
 
 ---

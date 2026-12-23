@@ -10,7 +10,7 @@ export default function WebGenPage() {
       kicker="ZOTH WEBGEN SPECIFICATION // LOCAL COMPILER"
       title="Zoth WebGen CLI & Compiler Reference"
       summary="Documentation for cloning 1nc0gn30/zoth-webgen to synthesize React, Vue, Svelte, Solid, Astro, and static HTML codebases locally with Schema.org AEO and multi-viewport verification."
-      repoUrl="https://github.com/1nc0gn30/zoth-webgen"
+      repoUrl="https://github.com/NullAITech/zoth-webgen"
       repoLabel="Clone Zoth WebGen"
       cloneCommand="git clone https://github.com/1nc0gn30/zoth-webgen.git && cd zoth-webgen"
       installSteps={[

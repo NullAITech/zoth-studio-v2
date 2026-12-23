@@ -750,12 +750,12 @@ describe('parseNetrunnerDeepLink and buildNetrunnerDeepLink', () => {
 
   it('builds minimal canonical deep links omitting defaults and round-trips cleanly', () => {
     assert.equal(
-      buildNetrunnerDeepLink('https://zoth.nullai.tech', '/tools/netrunner-memory', { tab: 0, hops: 2 }),
-      'https://zoth.nullai.tech/tools/netrunner-memory',
+      buildNetrunnerDeepLink('https://zoth.tech', '/tools/netrunner-memory', { tab: 0, hops: 2 }),
+      'https://zoth.tech/tools/netrunner-memory',
     );
     assert.equal(
-      buildNetrunnerDeepLink('https://zoth.nullai.tech', '/tools/netrunner-memory', { tab: 2, hops: 3 }),
-      'https://zoth.nullai.tech/tools/netrunner-memory?tab=2&hops=3',
+      buildNetrunnerDeepLink('https://zoth.tech', '/tools/netrunner-memory', { tab: 2, hops: 3 }),
+      'https://zoth.tech/tools/netrunner-memory?tab=2&hops=3',
     );
     assert.equal(
       buildNetrunnerDeepLink('', '/tools/netrunner-memory', { tab: 9, hops: 1 }),
@@ -764,7 +764,7 @@ describe('parseNetrunnerDeepLink and buildNetrunnerDeepLink', () => {
 
     for (let tab = 0; tab < NETRUNNER_TAB_COUNT; tab += 1) {
       for (const hops of NETRUNNER_HOPS) {
-        const url = buildNetrunnerDeepLink('https://zoth.nullai.tech', '/tools/netrunner-memory', { tab, hops });
+        const url = buildNetrunnerDeepLink('https://zoth.tech', '/tools/netrunner-memory', { tab, hops });
         const qs = url.includes('?') ? url.slice(url.indexOf('?')) : '';
         assert.deepEqual(parseNetrunnerDeepLink(qs), { tab, hops });
       }

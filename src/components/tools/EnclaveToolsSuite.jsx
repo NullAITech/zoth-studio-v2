@@ -1116,7 +1116,7 @@ export function SubSweepTool() {
    ========================================================================== */
 export function OmniPostSocialTool() {
   const theme = useTheme();
-  const [content, setContent] = useState('Zoth Studio v2 is now live with zero-egress sovereign agent orchestration, biomorphic STDP memory, and 37 native workstations. https://zoth.nullai.tech');
+  const [content, setContent] = useState('Zoth Studio v2 is now live with zero-egress sovereign agent orchestration, biomorphic STDP memory, and 37 native workstations. https://zoth.tech');
 
   return (
     <Box sx={{ mt: 1 }}>
@@ -4736,7 +4736,7 @@ export function LikenessDeskTool() {
    TOOL 40: Zoth Bolt Full-Stack Engine (bolt.diy / zoth-web-gen)
    Features: WebContainer Client-Side Node Runtime HUD, Model Provider Selector,
              Interactive Prompt Engine, Real Dynamic Code Structure Synthesizer,
-             Dual Public Web (zoth.nullai.tech) & Local Supervisor Auto-Boot (:5173)
+             Dual Public Web (zoth.tech) & Local Supervisor Auto-Boot (:5173)
    ========================================================================== */
 export function BoltDiyTool() {
   const theme = useTheme();
@@ -4882,7 +4882,7 @@ export default function ${pascal}() {
             Zoth Bolt · Full-Stack AI & Motion Engine (Built on Open-Source bolt.diy)
           </Typography>
           <Chip
-            label={isLocalHost ? (localUp ? '🟢 LOCAL :5173 ONLINE' : '⚡ LOCAL NODE READY') : '🌐 PUBLIC WEB COMPILER (zoth.nullai.tech)'}
+            label={isLocalHost ? (localUp ? '🟢 LOCAL :5173 ONLINE' : '⚡ LOCAL NODE READY') : '🌐 PUBLIC WEB COMPILER (zoth.tech)'}
             size="small"
             sx={{
               fontFamily: mono,
@@ -4897,7 +4897,7 @@ export default function ${pascal}() {
         <Typography variant="caption" sx={{ fontFamily: mono, color: 'text.secondary', fontSize: '0.75rem', display: 'block' }}>
           {isLocalHost
             ? 'Local Sovereign Node detected: scaffold in-browser below or boot the full Zoth Bolt WebContainer workbench on 127.0.0.1:5173.'
-            : 'Viewing on public web (zoth.nullai.tech): the In-Browser Full-Stack Spec & TSX Synthesizer below works immediately in your browser. Full local container execution (:5173) runs when cloned locally or booted on ZothOS.'}
+            : 'Viewing on public web (zoth.tech): the In-Browser Full-Stack Spec & TSX Synthesizer below works immediately in your browser. Full local container execution (:5173) runs when cloned locally or booted on ZothOS.'}
         </Typography>
       </Box>
 
@@ -5024,7 +5024,7 @@ export default function ${pascal}() {
             ) : (
               <Button
                 component="a"
-                href="https://github.com/1nc0gn30/zoth-webgen"
+                href="https://github.com/NullAITech/zoth-webgen"
                 target="_blank"
                 rel="noopener"
                 variant="outlined"

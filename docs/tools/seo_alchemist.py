@@ -31,7 +31,7 @@ ROOT = "/opt"
 BACKUP = "~/.hermes/cache/scratch/backups-24h"
 STRIPE = "https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X"
 SOLANA = "GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK"
-OG_IMAGE = "https://zoth.nullai.tech/og-zoth.png"
+OG_IMAGE = "https://zoth.tech/og-zoth.png"
 MARKER = "<!-- SEO/AEO alchemist · Hermes 24h parity mission -->"
 
 
@@ -68,7 +68,7 @@ def build_block(t, readme_head=""):
         (f"How do I run {name} locally?",
          (f"Launch it with `{pull}` " if pull else "")
          + (f"It then serves on {local} (assigned local port {port})." if local else "")
-         + (" It also ships as a Zoth Studio route at https://zoth.nullai.tech/tools/"
+         + (" It also ships as a Zoth Studio route at https://zoth.tech/tools/"
             f"{t['id']}.")),
         (f"Is {name} free, or is there a paywall?",
          f"{pricing} — no paywall, no blur-lock, no trial gate. Optional support is "
@@ -82,7 +82,7 @@ def build_block(t, readme_head=""):
             {
                 "@type": ["WebApplication", "SoftwareApplication"],
                 "name": name,
-                "url": canonical or (f"https://zoth.nullai.tech/tools/{t['id']}"),
+                "url": canonical or (f"https://zoth.tech/tools/{t['id']}"),
                 "applicationCategory": cat,
                 "operatingSystem": "Linux, ZothOS, Web",
                 "softwareVersion": version,
@@ -110,7 +110,7 @@ def build_block(t, readme_head=""):
     lines.append('  <!-- OpenGraph & Twitter Cards -->')
     for prop, val in (("og:title", name), ("og:description", clip(desc, 200)),
                       ("og:type", "website"),
-                      ("og:url", canonical or f"https://zoth.nullai.tech/tools/{t['id']}"),
+                      ("og:url", canonical or f"https://zoth.tech/tools/{t['id']}"),
                       ("og:image", OG_IMAGE)):
         lines.append(f'  <meta property="{prop}" content="{esc(val)}" />')
     lines.append('  <meta name="twitter:card" content="summary_large_image" />')

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Audit #152: public-repo count copy consistency pin.
 // Ground truth: tools.json has 88 tools and 87 unique github URLs
-// (zoth-webgen and zoth-bolt share https://github.com/1nc0gn30/bolt.diy).
+// (zoth-webgen and zoth-bolt share https://github.com/NullAITech/zoth-webgen).
 // faqsData says "87 public tool repositories (${TOOL_COUNT} in the catalog)".
 // Every catalog surface must say 87 public. The stale pins are 79 and 82.
 import { describe, it } from 'node:test';

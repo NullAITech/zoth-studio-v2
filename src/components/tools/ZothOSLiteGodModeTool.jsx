@@ -566,7 +566,7 @@ zoth-sandbox status`,
           <Button
             size="small"
             variant="outlined"
-            href="https://zothos-lite.nullai.tech"
+            href="https://zoth.tech/lite"
             target="_blank"
             rel="noopener noreferrer"
             endIcon={<OpenInNewIcon sx={{ fontSize: 13 }} />}
@@ -580,7 +580,7 @@ zoth-sandbox status`,
               '&:hover': { bgcolor: '#F7F7F4', color: '#000000', borderColor: '#F7F7F4' },
             }}
           >
-            zothos-lite.nullai.tech
+            zoth.tech/lite
           </Button>
           <Button
             size="small"

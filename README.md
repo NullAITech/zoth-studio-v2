@@ -95,12 +95,12 @@ flowchart LR
 | `/memory` | **Neuro-Memory Daemon** | `:8094` | [`NullAITech/neuro-memory-daemon`](https://github.com/NullAITech/neuro-memory-daemon) | STDP synaptic plasticity store, vector recall & Obsidian sync |
 | `/hexstrike` | **HexStrike AI Terminal** | `:8138` | [`NullAITech/NullAI-HexStrike-AI-Terminal`](https://github.com/NullAITech/NullAI-HexStrike-AI-Terminal) | Defensive security auditing, CVE checks & MCP recon workflows |
 | `/adytum` | **Adytum Planner** | `:8135` | [`NullAITech/adytum-alchemist-ai-workflow`](https://github.com/NullAITech/adytum-alchemist-ai-workflow) | 22-stage architecture planning gate & specification compiler |
-| `/webgen` | **Zoth WebGen & Bolt** | `:5173` | [`1nc0gn30/bolt.diy`](https://github.com/NullAITech/zoth-webgen) | Alias of `zoth-bolt` on the shared bolt.diy checkout. Static site builder, AEO schema generator, and local full-stack scaffold |
+| `/webgen` | **Zoth WebGen & Bolt** | `:5173` | [`NullAITech/zoth-webgen`](https://github.com/NullAITech/zoth-webgen) | Alias of `zoth-bolt` on the shared bolt.diy checkout. Static site builder, AEO schema generator, and local full-stack scaffold |
 | `/zoth-os` | **ZothOS v3.4 & Lite v1.3** | `:8137` | [`NullAITech/zoth-os`](https://github.com/NullAITech/zoth-os) | Debian 13 KDE Plasma 6.3 workstation ISO & amnesic RAM-only OS |
 | `/bridges` | **Sovereign Signal Bridge** | `:8102` | [`NullAITech/sovereign-agent-bridge`](https://github.com/NullAITech/sovereign-agent-bridge) | Encrypted WebSocket IPC, SimpleX mesh & `zoth-relay` (`:8765`) |
-| `/voice` | **Voice Call & Likeness Desk** | `:8114` | [`1nc0gn30/agent-voice-call`](https://github.com/NullAITech/agent-voice-call) | Local Kokoro ONNX neural TTS, full-duplex audio & avatar sync |
+| `/voice` | **Voice Call & Likeness Desk** | `:8114` | [`NullAITech/agent-voice-call`](https://github.com/NullAITech/agent-voice-call) | Local Kokoro ONNX neural TTS, full-duplex audio & avatar sync |
 | `/vaelor` | **Vaelor L1 Lattice** | `:8140` | [`NullAITech/zoth-os`](https://github.com/NullAITech/zoth-os) | Feeless account-lattice DAG ledger, PoUW compute & 17 MCP tools |
-| `/consensus` | **Byzantine Quorum Guard** | `:8106` | [`1nc0gn30/agent-policy-auditor`](https://github.com/NullAITech/agent-policy-auditor) | Proposer/Skeptic/Auditor quorum & OWASP LLM policy verification |
+| `/consensus` | **Byzantine Quorum Guard** | `:8106` | [`NullAITech/agent-policy-auditor`](https://github.com/NullAITech/agent-policy-auditor) | Proposer/Skeptic/Auditor quorum & OWASP LLM policy verification |
 | `/agora` | **Zoth Civilization v3.0** | `:9393` | [`1nc0gn30/zoth-civilization`](https://github.com/1nc0gn30/zoth-civilization) | Multi-agent autonomous society simulation with Hermes/Flash support |
 | `/tools/zoth-bot-os` | **Zoth Bot OS v2.1.0** | `:8190` | [`1nc0gn30/zoth-bot-os`](https://github.com/1nc0gn30/zoth-bot-os) | Mobile-first PWA, Android APK & desktop multi-agent command deck |
 | `/tools/zoth-autobot` · `/autobot` | **Zoth AutoBot v4.2.0** | `:8192` | [`1nc0gn30/zoth-autobot`](https://github.com/1nc0gn30/zoth-autobot) | Context-window governor, native AGY/Hermes/Muse auto-router, Bot Fleet Studio, Workspace Auto-Harvest, corpus backfill, 60fps showreel & 18 stdio MCP tools |
@@ -154,4 +154,4 @@ zoth-studio-v2/
 Every repository, CLI tool, and workstation in the Zoth Studio ecosystem is **100% free and open-source** under MIT — zero paywalls, zero license gates, zero telemetry.  
 Optional patronage: [Buy Us a Coffee](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X).
 
-Engineered by **Neal Frazier Tech** ([@1nc0gn30](https://github.com/1nc0gn30)) &bull; **NullAI Platform** ([nullai.tech](https://nullai.tech)) &bull; Mirrors: [NullAITech/zoth-studio-v2](https://github.com/NullAITech/zoth-studio-v2) &middot; [1nc0gn30/zoth-studio-v2](https://github.com/NullAITech/zoth-studio-v2).
+Engineered by **Neal Frazier Tech** ([@1nc0gn30](https://github.com/1nc0gn30)) &bull; **NullAI Platform** ([nullai.tech](https://nullai.tech)) &bull; Canonical: [NullAITech/zoth-studio-v2](https://github.com/NullAITech/zoth-studio-v2).

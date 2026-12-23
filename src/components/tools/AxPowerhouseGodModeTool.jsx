@@ -431,7 +431,7 @@ export default function AxPowerhouseGodModeTool() {
       setCompilerConfig((prev) => ({
         ...prev,
         siteName: 'Zoth Studio v2',
-        canonicalUrl: indexRes?.baseUrl || 'https://zoth.nullai.tech',
+        canonicalUrl: indexRes?.baseUrl || 'https://zoth.tech',
         version: indexRes?.schemaVersion || '2.3.0',
         toolCount: liveToolCount,
         workstationCount: liveWsCount,

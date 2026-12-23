@@ -273,7 +273,7 @@ export const BRAND_TOKENS = Object.freeze({
       dimensions: '1200 × 624',
       themeVariant: 'dark',
       alt: 'Zoth Studio obsidian and gold geometric scepter OpenGraph social preview banner',
-      usage: 'Canonical og:image & twitter:image share card across zoth.nullai.tech routes.',
+      usage: 'Canonical og:image & twitter:image share card across zoth.tech routes.',
     },
   ]),
 });

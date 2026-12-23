@@ -44,7 +44,7 @@ const LOOPBACK_CSP = [
   "media-src 'self' data: blob:",
   "worker-src 'self' blob:",
   "frame-src 'self' http://127.0.0.1:* http://localhost:*",
-  "frame-ancestors 'self' https://zoth.tech https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*",
+  "frame-ancestors 'self' https://zoth.tech https://zoth.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*",
   "connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*",
   "object-src 'none'",
   "base-uri 'self'",

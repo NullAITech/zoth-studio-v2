@@ -22,7 +22,7 @@ export const FRONTIER_CRAWLERS = [
 
 export const DEFAULT_AX_COMPILER_CONFIG = {
   siteName: 'Zoth Studio v2',
-  canonicalUrl: 'https://zoth.nullai.tech',
+  canonicalUrl: 'https://zoth.tech',
   tagline: 'Local-first, zero-egress AI engineering studio unifying 88 free open-access tools and 45 Studio workstations.',
   creatorName: 'Neal Frazier Tech • NullAI Platform',
   creatorHandle: '@1nc0gn30',
@@ -641,7 +641,7 @@ export function buildAxDeepLink(origin, pathname, tab, spec) {
 
 export function compileAxBundle(inputConfig = {}) {
   const cfg = { ...DEFAULT_AX_COMPILER_CONFIG, ...inputConfig };
-  const baseUrl = String(cfg.canonicalUrl || 'https://zoth.nullai.tech').replace(/\/+$/, '');
+  const baseUrl = String(cfg.canonicalUrl || 'https://zoth.tech').replace(/\/+$/, '');
   const siteName = String(cfg.siteName || 'Zoth Studio v2').trim();
   const slug = siteName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'sovereign-site';
   const tagline = String(cfg.tagline || DEFAULT_AX_COMPILER_CONFIG.tagline).trim();

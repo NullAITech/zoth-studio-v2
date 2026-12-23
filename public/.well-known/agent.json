@@ -4,7 +4,7 @@
   "version": "2.3.0",
   "pricing": "free_open_access",
   "description": "Local-first, zero-egress development studio, multi-agent AI cockpit, and 88-tool open-access developer, security, AEO & AI suite with 45 Studio workstations. Engineered by Neal Frazier Tech (@1nc0gn30 • NullAI Platform). 100% free and unlocked by default with optional Buy Us a Coffee / Solana community support.",
-  "url": "https://zoth.nullai.tech",
+  "url": "https://zoth.tech",
   "provider": {
     "organization": "Neal Frazier Tech • NullAI Platform",
     "author": "1nc0gn30",
@@ -19,14 +19,14 @@
     "openAccess": true
   },
   "apis": {
-    "index": "https://zoth.nullai.tech/api/index.json",
-    "services": "https://zoth.nullai.tech/api/services.json",
-    "tools": "https://zoth.nullai.tech/api/tools.json",
-    "faq": "https://zoth.nullai.tech/api/faq.json",
-    "graph": "https://zoth.nullai.tech/api/graph.json",
-    "llms": "https://zoth.nullai.tech/llms.txt",
-    "llmsFull": "https://zoth.nullai.tech/llms-full.txt",
-    "mcp": "https://zoth.nullai.tech/.well-known/mcp.json"
+    "index": "https://zoth.tech/api/index.json",
+    "services": "https://zoth.tech/api/services.json",
+    "tools": "https://zoth.tech/api/tools.json",
+    "faq": "https://zoth.tech/api/faq.json",
+    "graph": "https://zoth.tech/api/graph.json",
+    "llms": "https://zoth.tech/llms.txt",
+    "llmsFull": "https://zoth.tech/llms-full.txt",
+    "mcp": "https://zoth.tech/.well-known/mcp.json"
   },
   "authentication": {
     "type": "none"

@@ -61,7 +61,7 @@ test('isLocalRuntime classifies loopback and local-development hostnames as LOCA
 });
 
 test('isLocalRuntime NEVER classifies public remote hostnames as LOCAL', () => {
-  for (const hostname of ['zoth.nullai.tech', 'app.netlify.app', 'user.github.io', 'studio.nullai.tech']) {
+  for (const hostname of ['zoth.tech', 'app.netlify.app', 'user.github.io', 'studio.nullai.tech']) {
     assert.equal(
       withWindow({ hostname }, () => isLocalRuntime()),
       false,
@@ -84,12 +84,12 @@ test('isLocalRuntime honors explicit mock_* / remote=1 override queries', () => 
   );
   // mock_local=true forces LOCAL even on a public hostname (e.g. staging the loopback path).
   assert.equal(
-    withWindow({ hostname: 'zoth.nullai.tech', search: '?mock_local=true' }, () => isLocalRuntime()),
+    withWindow({ hostname: 'zoth.tech', search: '?mock_local=true' }, () => isLocalRuntime()),
     true,
     'mock_local=true must force LOCAL on a public hostname',
   );
   assert.equal(
-    withWindow({ hostname: 'zoth.nullai.tech', search: '?local=1' }, () => isLocalRuntime()),
+    withWindow({ hostname: 'zoth.tech', search: '?local=1' }, () => isLocalRuntime()),
     true,
     'local=1 must force LOCAL on a public hostname',
   );
@@ -103,12 +103,12 @@ test('resolveLocalOrFallbackUrl routes to localUrl on LOCAL origins, fallback on
     localUrl,
   );
   assert.equal(
-    withWindow({ hostname: 'zoth.nullai.tech' }, () => resolveLocalOrFallbackUrl(localUrl, fallback)),
+    withWindow({ hostname: 'zoth.tech' }, () => resolveLocalOrFallbackUrl(localUrl, fallback)),
     fallback,
   );
   // Default fallback applies when none is supplied.
   assert.equal(
-    withWindow({ hostname: 'zoth.nullai.tech' }, () => resolveLocalOrFallbackUrl(localUrl)),
+    withWindow({ hostname: 'zoth.tech' }, () => resolveLocalOrFallbackUrl(localUrl)),
     'https://github.com/NullAITech/zoth-studio-v2',
   );
 });

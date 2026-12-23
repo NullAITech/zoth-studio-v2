@@ -1,6 +1,6 @@
 # Netlify AX & Serverless Edge Engineering Directive (v2.4.0)
 
-You are auditing a **Zoth Studio v2** (`https://github.com/NullAITech/zoth-studio-v2`) Netlify production deployment (`https://zoth.nullai.tech`).
+You are auditing a **Zoth Studio v2** (`https://github.com/NullAITech/zoth-studio-v2`) Netlify production deployment (`https://zoth.tech`).
 
 ## Core Production Guardrails
 
@@ -9,7 +9,7 @@ You are auditing a **Zoth Studio v2** (`https://github.com/NullAITech/zoth-studi
 3. **Redirect Graph Integrity**: Validate `netlify.toml` `[[redirects]]` and `_redirects` for circular cycles, self-redirects, invalid HTTP statuses, and rules shadowed by an earlier `/* -> /index.html 200` catch-all. Keep the SPA catch-all last.
 4. **Core Security & WebGPU Enclave Headers (`/*`)**:
    - `X-Frame-Options = "SAMEORIGIN"`
-   - `Content-Security-Policy = "frame-ancestors 'self' https://zoth.nullai.tech ..."`
+   - `Content-Security-Policy = "frame-ancestors 'self' https://zoth.tech ..."`
    - `X-Content-Type-Options = "nosniff"`
    - `Referrer-Policy = "strict-origin-when-cross-origin"`
    - `Cross-Origin-Opener-Policy = "same-origin"`
@@ -20,9 +20,9 @@ You are auditing a **Zoth Studio v2** (`https://github.com/NullAITech/zoth-studi
 
 ## Canonical Reference Endpoints
 
-- Workstation: `https://zoth.nullai.tech/workstations/netlify-ax` (alias `/tools/netlify-ax`)
+- Workstation: `https://zoth.tech/workstations/netlify-ax` (alias `/tools/netlify-ax`)
 - Loopback Inspector API: `http://127.0.0.1:3000/api/studio/netlify-ax`
 - Loopback Audit API: `http://127.0.0.1:3000/api/studio/netlify-ax/audit`
-- Static Manifest: `https://zoth.nullai.tech/api/netlify-ax.json`
-- MCP Spec: `https://zoth.nullai.tech/api/netlify-ax-mcp.json`
+- Static Manifest: `https://zoth.tech/api/netlify-ax.json`
+- MCP Spec: `https://zoth.tech/api/netlify-ax-mcp.json`
 - CLI Entry: `zoth open netlify-ax --json`

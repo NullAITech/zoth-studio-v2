@@ -89,8 +89,8 @@ export default function ZothOSShowcasePage() {
       docsRoute="/zoth-os/docs"
       docsLabel="OS Architecture & ISO Docs"
       externalLinks={[
-        { label: 'zothos.nullai.tech', href: 'https://zothos.nullai.tech' },
-        { label: 'zothos-lite.nullai.tech', href: 'https://zothos-lite.nullai.tech' },
+        { label: 'zoth.tech/os', href: 'https://zoth.tech/os' },
+        { label: 'zoth.tech/lite', href: 'https://zoth.tech/lite' },
       ]}
       overviewTitle="Two Purpose-Built Editions: Workstation & Amnesic Lite"
       overviewParagraphs={[

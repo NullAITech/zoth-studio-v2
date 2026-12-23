@@ -13,7 +13,7 @@ export default function HexStrikeShowcasePage() {
       toolRoute="/tools/hexstrike-arsenal"
       toolLabel="Open HexStrike Arsenal in Zoth Studio"
       cloneCommand="git clone https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal.git && cd NullAI-HexStrike-AI-Terminal"
-      repoUrl="https://github.com/1nc0gn30/NullAI-HexStrike-AI-Terminal"
+      repoUrl="https://github.com/NullAITech/NullAI-HexStrike-AI-Terminal"
       repoLabel="Get HexStrike Arsenal Repo"
       docsRoute="/hexstrike/docs"
       docsLabel="CLI & MCP Architecture Docs"

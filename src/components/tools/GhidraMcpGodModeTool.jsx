@@ -425,7 +425,7 @@ export function GhidraMcpGodModeTool() {
               <Button
                 variant="contained"
                 component="a"
-                href="https://github.com/1nc0gn30/ghidra-mcp-bridge"
+                href="https://github.com/NullAITech/ghidra-mcp-bridge"
                 target="_blank"
                 rel="noopener noreferrer"
                 startIcon={<BoltIcon />}

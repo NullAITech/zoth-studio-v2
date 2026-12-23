@@ -11,7 +11,7 @@ import { FAQS_DATA } from '../data/faqsData.js';
 export const siteConfig = {
   name: 'Zoth',
   legalName: 'Neal Frazier Tech • NullAI Platform',
-  url: 'https://zoth.nullai.tech',
+  url: 'https://zoth.tech',
   tagline: 'Build with AI on your own machine — by NullAI',
   description: `Zoth is NullAI's local-first AI workspace for building projects with tools, agents, memory, and devices on your own hardware. Start in a browser, continue on your computer, boot a dedicated workstation (ZothOS), or carry a temporary USB session (ZothOS Lite).`,
   author: 'Neal Frazier Tech (@1nc0gn30) • NullAI Platform',
@@ -19,8 +19,8 @@ export const siteConfig = {
   githubUrl: 'https://github.com/NullAITech/zoth-studio-v2',
   themeColor: '#08080B',
   accentColor: '#D4AF37',
-  ogImage: 'https://zoth.nullai.tech/brand/zoth-og.png',
-  logoImage: 'https://zoth.nullai.tech/brand/zoth-icon-512.png',
+  ogImage: 'https://zoth.tech/brand/zoth-og.png',
+  logoImage: 'https://zoth.tech/brand/zoth-icon-512.png',
   keywords: [
     'Zoth',
     'NullAI',
@@ -140,7 +140,7 @@ export const siteConfig = {
     },
     '/zoth-os': {
       title: 'Zoth OS v3.4.0 // Debian 13 + KDE Plasma 6 Sovereign AI Distro',
-      description: 'Bootable Debian 13 + KDE Plasma 6.3 OS. Kali + Parrot parity, Zoth Studio v2, Ollama on 127.0.0.1, 163 MCP servers all off. Product site zothos.nullai.tech.',
+      description: 'Bootable Debian 13 + KDE Plasma 6.3 OS. Kali + Parrot parity, Zoth Studio v2, Ollama on 127.0.0.1, 163 MCP servers all off. Product site zoth.tech/os.',
       keywords: 'Zoth OS, ZOTHOS, Debian 13, KDE Plasma 6, Kali, Parrot, sovereign AI OS',
       type: 'article',
     },
@@ -387,7 +387,7 @@ export function generateSchemaGraph(path = '/') {
       'name': `Are all ${microTools.length} Zoth Studio tools, ZothOS v3.4.0, and ZothOS-Lite v1.3 100% free and open-access?`,
       'acceptedAnswer': {
         '@type': 'Answer',
-        'text': `Yes. All ${microTools.length} Zoth Studio tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories), ${workstations.length} Studio workstations, ZothOS v3.4.0 (https://zothos.nullai.tech), ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech), Zoth Civilization v3.0 (https://zoth-civilization.netlify.app), ZothNet (https://zothnet.nullai.tech), and FieldKit (https://nullai.tech/fieldkit) are 100% free and unlocked by default with zero paywalls, zero license modals, and optional Buy Us a Coffee or Solana community tips.`
+        'text': `Yes. All ${microTools.length} Zoth Studio tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories), ${workstations.length} Studio workstations, ZothOS v3.4.0 (https://zoth.tech/os), ZothOS-Lite v1.3 (https://zoth.tech/lite), Zoth Civilization v3.0 (https://zoth-civilization.netlify.app), ZothNet (https://zoth.tech/net), and FieldKit (https://nullai.tech/fieldkit) are 100% free and unlocked by default with zero paywalls, zero license modals, and optional Buy Us a Coffee or Solana community tips.`
       }
     },
     {
@@ -395,7 +395,7 @@ export function generateSchemaGraph(path = '/') {
       'name': 'How do ZothOS v3.4.0, ZothOS-Lite v1.3, and Zoth Civilization v3.0 connect to Zoth Studio?',
       'acceptedAnswer': {
         '@type': 'Answer',
-        'text': 'ZothOS v3.4.0 (https://zothos.nullai.tech) is the persistent Debian 13 + KDE Plasma 6 AI workstation OS running 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech) is the Tails-style Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers. Zoth Civilization v3.0 (https://zoth-civilization.netlify.app) is the autonomous 23-agent Pantheon simulation featuring the 22-Key Sanctuary and DeepSeek Flash × Hermes BYOK reasoning.'
+        'text': 'ZothOS v3.4.0 (https://zoth.tech/os) is the persistent Debian 13 + KDE Plasma 6 AI workstation OS running 23 resident loopback daemons on 127.0.0.1. ZothOS-Lite v1.3 (https://zoth.tech/lite) is the Tails-style Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers. Zoth Civilization v3.0 (https://zoth-civilization.netlify.app) is the autonomous 23-agent Pantheon simulation featuring the 22-Key Sanctuary and DeepSeek Flash × Hermes BYOK reasoning.'
       }
     },
     {
@@ -419,11 +419,11 @@ export function generateSchemaGraph(path = '/') {
         'https://1nc0gn30.si',
         'https://nullai.tech',
         'https://nullai.tech/fieldkit',
-        'https://zoth.nullai.tech',
-        'https://zothos.nullai.tech',
-        'https://zothos-lite.nullai.tech',
+        'https://zoth.tech',
+        'https://zoth.tech/os',
+        'https://zoth.tech/lite',
         'https://zoth-civilization.netlify.app',
-        'https://zothnet.nullai.tech',
+        'https://zoth.tech/net',
         'https://github.com/1nc0gn30',
         'https://github.com/NullAITech',
         'https://x.com/1nc0gn30'
@@ -454,14 +454,14 @@ export function generateSchemaGraph(path = '/') {
       },
       'sameAs': [
         siteConfig.githubUrl,
-        'https://github.com/1nc0gn30/zoth-studio-v2',
+        'https://github.com/NullAITech/zoth-studio-v2',
         'https://nullai.tech',
         'https://nullai.tech/fieldkit',
         'https://1nc0gn30.si',
-        'https://zothos.nullai.tech',
-        'https://zothos-lite.nullai.tech',
+        'https://zoth.tech/os',
+        'https://zoth.tech/lite',
         'https://zoth-civilization.netlify.app',
-        'https://zothnet.nullai.tech',
+        'https://zoth.tech/net',
         'https://x.com/1nc0gn30'
       ]
     },

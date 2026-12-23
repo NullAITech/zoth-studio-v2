@@ -1859,13 +1859,13 @@ npx @nullaitech/zoth studio`}
                   <CodeSnippet
                     title="VERIFY PUBLIC AX & MCP DISCOVERY ENDPOINTS"
                     code={`# Inspect Model Context Protocol server & tool schemas
-curl -s https://zoth.nullai.tech/.well-known/mcp.json | jq .mcpServers
+curl -s https://zoth.tech/.well-known/mcp.json | jq .mcpServers
 
 # Inspect A2A / Agent Experience (AX) capability card
-curl -s https://zoth.nullai.tech/.well-known/agent.json | jq .capabilities
+curl -s https://zoth.tech/.well-known/agent.json | jq .capabilities
 
 # Companion Bare-Metal Operating System (ZothOS v3.4.0) MCP Manifest
-curl -s https://zothos.nullai.tech/.well-known/mcp.json | jq .mcpServers`}
+curl -s https://zoth.tech/os/.well-known/mcp.json | jq .mcpServers`}
                   />
                 </Paper>
               )}

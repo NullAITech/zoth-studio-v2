@@ -1,9 +1,9 @@
 {
-  "$schema": "https://zoth.nullai.tech/schemas/netlify-rules-ontology.v2.json",
+  "$schema": "https://zoth.tech/schemas/netlify-rules-ontology.v2.json",
   "schema_version": "2.4.0",
   "title": "Netlify Build, Edge & Routing Diagnostics Ontology",
   "description": "Deterministic lint rules, triggers, and remediation patches enforced by Zoth Netlify AX & Serverless Edge Console v2.4.0.",
-  "workstation": "https://zoth.nullai.tech/workstations/netlify-ax",
+  "workstation": "https://zoth.tech/workstations/netlify-ax",
   "rules": [
     {
       "id": "ERR_CIRCULAR_REDIRECT_LOOP",

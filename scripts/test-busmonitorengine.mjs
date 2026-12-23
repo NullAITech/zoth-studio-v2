@@ -584,20 +584,20 @@ test('parseBusDeepLink and buildBusDeepLink enforce filter allowlist, query cap,
   assert.equal(sanitized.q.length, BUS_LINK_QUERY_CAP);
   assert.equal(sanitized.port, null);
 
-  const builtClean = buildBusDeepLink('https://zoth.nullai.tech', '/tools/bus-monitor', {
+  const builtClean = buildBusDeepLink('https://zoth.tech', '/tools/bus-monitor', {
     filter: 'ALL',
     q: '',
     port: '80',
   });
-  assert.equal(builtClean, 'https://zoth.nullai.tech/tools/bus-monitor');
+  assert.equal(builtClean, 'https://zoth.tech/tools/bus-monitor');
 
-  const builtFull = buildBusDeepLink('https://zoth.nullai.tech', '/tools/bus-monitor', {
+  const builtFull = buildBusDeepLink('https://zoth.tech', '/tools/bus-monitor', {
     filter: 'offline',
     q: 'x'.repeat(250),
     port: 8094,
   });
   const url = new URL(builtFull);
-  assert.equal(url.origin, 'https://zoth.nullai.tech');
+  assert.equal(url.origin, 'https://zoth.tech');
   assert.equal(url.pathname, '/tools/bus-monitor');
 
   const roundTrip = parseBusDeepLink(url.search);

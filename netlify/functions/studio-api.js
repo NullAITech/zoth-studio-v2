@@ -290,7 +290,7 @@ export async function handler(event, context) {
       headers: CORS_HEADERS,
       body: JSON.stringify({
         platform: 'Netlify Production Platform',
-        domain: 'zoth.nullai.tech',
+        domain: 'zoth.tech',
         showcaseEvent: 'Netlify Community Stream',
         features: {
           prerenderedRoutes: {

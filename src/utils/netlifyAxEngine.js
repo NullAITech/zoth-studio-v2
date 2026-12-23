@@ -42,7 +42,7 @@ export const DEFAULT_REPO_NETLIFY_TOML = `# Zoth Studio v2 — Netlify Productio
   node_bundler = "esbuild"
 
 [images]
-  remote_images = ["https://zoth.nullai.tech/.*", "https://*.nullai.tech/.*"]
+  remote_images = ["https://zoth.tech/.*", "https://*.nullai.tech/.*"]
 
 [[edge_functions]]
   function = "edge-telemetry"
@@ -72,7 +72,7 @@ export const DEFAULT_REPO_NETLIFY_TOML = `# Zoth Studio v2 — Netlify Productio
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "frame-ancestors 'self' https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*"
+    Content-Security-Policy = "frame-ancestors 'self' https://zoth.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(self), microphone=(self), geolocation=()"
@@ -216,7 +216,7 @@ export const HARDENED_TEMPLATE_NETLIFY_TOML = `# Hardened AEO + COOP/COEP + Zero
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "default-src 'self'; frame-ancestors 'self' https://zoth.nullai.tech"
+    Content-Security-Policy = "default-src 'self'; frame-ancestors 'self' https://zoth.tech"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
@@ -1675,18 +1675,18 @@ export function synthesizeHardenedConfigs({
   publishDir = 'dist',
   buildCommand = 'npm run build',
   nodeVersion = '20',
-  domain = 'zoth.nullai.tech',
+  domain = 'zoth.tech',
 } = {}) {
   const safePub = sanitizeCliToken(publishDir, 'dist');
   const safeNode = sanitizeCliToken(nodeVersion, '20');
-  const safeDomain = sanitizeCliToken(domain, 'zoth.nullai.tech');
+  const safeDomain = sanitizeCliToken(domain, 'zoth.tech');
   const safeCmd = String(buildCommand || 'npm run build').replace(/[\r\n"]/g, '').trim() || 'npm run build';
 
   const toml = HARDENED_TEMPLATE_NETLIFY_TOML
     .replace('publish = "dist"', `publish = "${safePub}"`)
     .replace('command = "npm run build"', `command = "${safeCmd}"`)
     .replace('NODE_VERSION = "20.18.0"', `NODE_VERSION = "${safeNode}"`)
-    .replace(/zoth\.nullai\.tech/g, safeDomain);
+    .replace(/zoth\.tech/g, safeDomain);
 
   return redactNetlifyPayload({
     toml,

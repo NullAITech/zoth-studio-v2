@@ -569,7 +569,7 @@ pod-smart-router route --sku ${activeSku.id} --country ${activeCountry.code} --q
     {
       label: 'pod-smart-router on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/pod-smart-router',
+      href: 'https://github.com/NullAITech/pod-smart-router',
     },
   ];
 

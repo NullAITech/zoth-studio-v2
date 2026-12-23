@@ -183,7 +183,7 @@ def block(t, repo, desc, date):
         f"{tid} --json     # exit 0",
         "```",
         "",
-        f"**Zoth Studio route.** https://zoth.nullai.tech/tools/{tid}",
+        f"**Zoth Studio route.** https://zoth.tech/tools/{tid}",
         "",
         f"_Verified {date} across the three install surfaces "
         f"(`/usr/local/bin`, `~/.local/bin`, `zoth-os/config/includes.chroot/usr/local/bin`)._",
@@ -221,7 +221,7 @@ def readme_for_new(t, repo, desc, date):
         "",
         "## Zoth Studio route",
         "",
-        f"https://zoth.nullai.tech/tools/{tid}",
+        f"https://zoth.tech/tools/{tid}",
         "",
         f"_Generated {date} from the repository and the tool's own `--help` output._",
         "",

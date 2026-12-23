@@ -318,7 +318,7 @@ gelato-connector-tui --status --json`,
     {
       label: 'gelato-connector on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/gelato-connector',
+      href: 'https://github.com/NullAITech/gelato-connector',
     },
   ];
 

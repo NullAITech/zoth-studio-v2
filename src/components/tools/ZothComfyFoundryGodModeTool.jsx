@@ -293,7 +293,7 @@ zoth-comfy presets                       # List all 8 built-in workflow presets`
     {
       label: 'Get zoth-comfy on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/zoth-comfy-foundry',
+      href: 'https://github.com/NullAITech/zoth-comfy-foundry',
     },
   ];
 

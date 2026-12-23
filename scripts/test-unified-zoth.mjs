@@ -50,7 +50,7 @@ test('Zoth unified product build includes workspace, get, devices, brand kit, an
 
   const sitemap = asset('sitemap.xml');
   for (const route of ['/projects', '/get', '/devices', '/brand']) {
-    assert.ok(sitemap.includes(`https://zoth.nullai.tech${route}`), `sitemap missing ${route}`);
+    assert.ok(sitemap.includes(`https://zoth.tech${route}`), `sitemap missing ${route}`);
   }
 
   const manifest = JSON.parse(asset('manifest.json'));

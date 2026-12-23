@@ -770,24 +770,24 @@ test('parseGithubDeepLink and buildGithubDeepLink validate params, cap lengths, 
 
   // Default values omitted by buildGithubDeepLink
   assert.equal(
-    buildGithubDeepLink('https://zoth.nullai.tech', '/tools/github', {
+    buildGithubDeepLink('https://zoth.tech', '/tools/github', {
       tab: 'fleet',
       filter: 'all',
       q: '',
       repo: '../bad',
     }),
-    'https://zoth.nullai.tech/tools/github'
+    'https://zoth.tech/tools/github'
   );
 
   // Round-trip non-default params
-  const built = buildGithubDeepLink('https://zoth.nullai.tech', '/tools/github', {
+  const built = buildGithubDeepLink('https://zoth.tech', '/tools/github', {
     tab: 'signing',
     filter: 'missing-mirror',
     q: 'edge sandbox',
     repo: 'zoth-os',
   });
   const url = new URL(built);
-  assert.equal(url.origin, 'https://zoth.nullai.tech');
+  assert.equal(url.origin, 'https://zoth.tech');
   assert.equal(url.pathname, '/tools/github');
   assert.deepEqual(parseGithubDeepLink(url.search), {
     tab: 'signing',

@@ -216,7 +216,7 @@ test('isLocalRuntime handles SSR, local origins, public hosts, and edge cases', 
   // Public deployment domains and arbitrary remote hosts are NEVER local.
   const remoteCases = [
     { hostname: 'nullai.tech' },
-    { hostname: 'zoth.nullai.tech' },
+    { hostname: 'zoth.tech' },
     { hostname: 'ZOTH.NULLAI.TECH' },
     { hostname: 'studio.netlify.app' },
     { hostname: 'APP.NETLIFY.APP' },
@@ -228,7 +228,7 @@ test('isLocalRuntime handles SSR, local origins, public hosts, and edge cases', 
     // Denylisted domains remain remote even with .local/.test suffix or file: protocol.
     { hostname: 'nullai.tech.local' },
     { hostname: 'netlify.app.test' },
-    { hostname: 'zoth.nullai.tech', protocol: 'file:' },
+    { hostname: 'zoth.tech', protocol: 'file:' },
   ];
 
   for (const loc of remoteCases) {
@@ -263,7 +263,7 @@ test('isLocalRuntime honors query parameter overrides and remote-over-local prec
     `?ref=${demoParam}&mock_local=true`,
     `?local=1&ref=${demoParam}`,
   ]) {
-    await withBrowserEnv({ window: makeWindow({ hostname: 'zoth.nullai.tech', search }) }, () => {
+    await withBrowserEnv({ window: makeWindow({ hostname: 'zoth.tech', search }) }, () => {
       assert.equal(isLocalRuntime(), true, `expected local override for ${search}`);
     });
   }
@@ -276,7 +276,7 @@ test('isLocalRuntime honors query parameter overrides and remote-over-local prec
     },
   );
   await withBrowserEnv(
-    { window: makeWindow({ hostname: 'zoth.nullai.tech', search: '?local=1&remote=1' }) },
+    { window: makeWindow({ hostname: 'zoth.tech', search: '?local=1&remote=1' }) },
     () => {
       assert.equal(isLocalRuntime(), false);
     },
@@ -303,7 +303,7 @@ test('resolveLocalOrFallbackUrl selects local or fallback URL deterministically'
   });
 
   // Remote runtime returns fallbackUrl (or default).
-  await withBrowserEnv({ window: makeWindow({ hostname: 'zoth.nullai.tech' }) }, () => {
+  await withBrowserEnv({ window: makeWindow({ hostname: 'zoth.tech' }) }, () => {
     assert.equal(resolveLocalOrFallbackUrl(localUrl, customFallback), customFallback);
     assert.equal(resolveLocalOrFallbackUrl(localUrl), DEFAULT_FALLBACK_URL);
   });
@@ -316,7 +316,7 @@ test('resolveLocalOrFallbackUrl selects local or fallback URL deterministically'
     },
   );
   await withBrowserEnv(
-    { window: makeWindow({ hostname: 'zoth.nullai.tech', search: '?mock_local=true' }) },
+    { window: makeWindow({ hostname: 'zoth.tech', search: '?mock_local=true' }) },
     () => {
       assert.equal(resolveLocalOrFallbackUrl(localUrl, customFallback), localUrl);
     },
@@ -334,12 +334,12 @@ test('detectZothOSLoopback returns a Promise matching isLocalRuntime across orig
     assert.equal(await detectZothOSLoopback(), true);
   });
 
-  await withBrowserEnv({ window: makeWindow({ hostname: 'zoth.nullai.tech' }) }, async () => {
+  await withBrowserEnv({ window: makeWindow({ hostname: 'zoth.tech' }) }, async () => {
     assert.equal(await detectZothOSLoopback(), false);
   });
 
   await withBrowserEnv(
-    { window: makeWindow({ hostname: 'zoth.nullai.tech', search: '?local=1' }) },
+    { window: makeWindow({ hostname: 'zoth.tech', search: '?local=1' }) },
     async () => {
       assert.equal(await detectZothOSLoopback(), true);
     },
@@ -563,7 +563,7 @@ test('installSovereignLoopbackGuard is SSR-safe, idempotent, and handles missing
 
   const nativeCalls = [];
   const win = makeWindow({
-    hostname: 'zoth.nullai.tech',
+    hostname: 'zoth.tech',
     fetchImpl(input, init) {
       nativeCalls.push({ input, init, receiver: this });
       return Promise.resolve(new Response('native-ok', { status: 200 }));
@@ -593,7 +593,7 @@ test('installSovereignLoopbackGuard is SSR-safe, idempotent, and handles missing
   // Also safe when window exists without fetch or document.
   const modMinimal = await importFreshRuntime('guard_minimal_window');
   await withBrowserEnv(
-    { window: makeWindow({ hostname: 'zoth.nullai.tech' }), document: undefined },
+    { window: makeWindow({ hostname: 'zoth.tech' }), document: undefined },
     () => {
       assert.doesNotThrow(() => modMinimal.installSovereignLoopbackGuard());
     },
@@ -604,7 +604,7 @@ test('installSovereignLoopbackGuard intercepts loopback fetch on remote origins 
   const mod = await importFreshRuntime('guard_fetch');
   const nativeCalls = [];
   const win = makeWindow({
-    hostname: 'zoth.nullai.tech',
+    hostname: 'zoth.tech',
     protocol: 'https:',
     fetchImpl(input, init) {
       nativeCalls.push({ input, init, receiver: this });
@@ -675,7 +675,7 @@ test('installSovereignLoopbackGuard intercepts loopback anchor clicks on remote 
   const scrolled = [];
   const elements = new Map();
 
-  const win = makeWindow({ hostname: 'zoth.nullai.tech', protocol: 'https:' });
+  const win = makeWindow({ hostname: 'zoth.tech', protocol: 'https:' });
   const doc = {
     addEventListener(type, handler, useCapture) {
       if (type === 'click' && useCapture === true) {
@@ -815,7 +815,7 @@ test('useSovereignRuntime derives local_sovereign, public_webgpu, and public_sta
     const adapter = { name: 'Browser Tensor GPU' };
     await withBrowserEnv(
       {
-        window: makeWindow({ hostname: 'zoth.nullai.tech', protocol: 'https:' }),
+        window: makeWindow({ hostname: 'zoth.tech', protocol: 'https:' }),
         navigator: { gpu: { async requestAdapter() { return adapter; } } },
       },
       async () => {
@@ -845,7 +845,7 @@ test('useSovereignRuntime derives local_sovereign, public_webgpu, and public_sta
     const mod = await importFreshRuntime('hook_remote_standard');
     await withBrowserEnv(
       {
-        window: makeWindow({ hostname: 'zoth.nullai.tech', protocol: 'https:' }),
+        window: makeWindow({ hostname: 'zoth.tech', protocol: 'https:' }),
         navigator: {},
       },
       async () => {

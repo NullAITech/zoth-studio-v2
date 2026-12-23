@@ -303,7 +303,7 @@ export default function ZothOSGodModeTool() {
     if (outputTab === 'systemd') {
       return `[Unit]
 Description=ZothOS Sovereign Enclave — ${d.name} (:${d.port})
-Documentation=https://zoth.nullai.tech/tools/zoth-os
+Documentation=https://zoth.tech/tools/zoth-os
 After=network-online.target
 
 [Service]
@@ -461,7 +461,7 @@ nice -n ${niceLevel} qemu-system-x86_64 \\
           <Button
             size="small"
             variant="outlined"
-            href="https://zothos.nullai.tech"
+            href="https://zoth.tech/os"
             target="_blank"
             rel="noopener noreferrer"
             sx={{
@@ -472,7 +472,7 @@ nice -n ${niceLevel} qemu-system-x86_64 \\
               borderColor: 'rgba(56,189,248,0.35)',
             }}
           >
-            zothos.nullai.tech ↗
+            zoth.tech/os ↗
           </Button>
           <Button
             size="small"

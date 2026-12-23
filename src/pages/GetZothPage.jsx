@@ -241,7 +241,7 @@ export default function GetZothPage() {
                 <Button component={RouterLink} to="/zoth-os" size="small" variant="contained" sx={{ minHeight: 40, textTransform: 'none', fontWeight: 700, bgcolor: isDark ? '#D4AF37' : '#101828', color: isDark ? '#08080B' : '#FFFFFF' }}>
                   Details
                 </Button>
-                <Button href="https://zothos.nullai.tech" target="_blank" rel="noopener noreferrer" size="small" variant="outlined" endIcon={<OpenInNewIcon />} sx={{ minHeight: 40, textTransform: 'none', color: primaryText, borderColor: borderCol }}>
+                <Button href="https://zoth.tech/os" target="_blank" rel="noopener noreferrer" size="small" variant="outlined" endIcon={<OpenInNewIcon />} sx={{ minHeight: 40, textTransform: 'none', color: primaryText, borderColor: borderCol }}>
                   Downloads
                 </Button>
               </Box>
@@ -265,7 +265,7 @@ export default function GetZothPage() {
                 <Button component={RouterLink} to="/tools/zothos-lite" size="small" variant="contained" sx={{ minHeight: 40, textTransform: 'none', fontWeight: 700, bgcolor: isDark ? '#34D399' : '#047857', color: isDark ? '#061510' : '#FFFFFF' }}>
                   Details
                 </Button>
-                <Button href="https://zothos-lite.nullai.tech" target="_blank" rel="noopener noreferrer" size="small" variant="outlined" endIcon={<OpenInNewIcon />} sx={{ minHeight: 40, textTransform: 'none', color: primaryText, borderColor: borderCol }}>
+                <Button href="https://zoth.tech/lite" target="_blank" rel="noopener noreferrer" size="small" variant="outlined" endIcon={<OpenInNewIcon />} sx={{ minHeight: 40, textTransform: 'none', color: primaryText, borderColor: borderCol }}>
                   USB Image
                 </Button>
               </Box>
@@ -289,7 +289,7 @@ export default function GetZothPage() {
                 <Button component={RouterLink} to="/devices" size="small" variant="contained" sx={{ minHeight: 40, textTransform: 'none', fontWeight: 700, bgcolor: isDark ? '#38BDF8' : '#0369A1', color: isDark ? '#06131F' : '#FFFFFF' }}>
                   Devices &amp; Network
                 </Button>
-                <Button href="https://zothnet.nullai.tech" target="_blank" rel="noopener noreferrer" size="small" variant="outlined" endIcon={<OpenInNewIcon />} sx={{ minHeight: 40, textTransform: 'none', color: primaryText, borderColor: borderCol }}>
+                <Button href="https://zoth.tech/net" target="_blank" rel="noopener noreferrer" size="small" variant="outlined" endIcon={<OpenInNewIcon />} sx={{ minHeight: 40, textTransform: 'none', color: primaryText, borderColor: borderCol }}>
                   ZothNet
                 </Button>
               </Box>

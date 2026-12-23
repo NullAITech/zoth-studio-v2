@@ -28,11 +28,11 @@
         "https://nullai.tech",
         "https://nullai.tech/fieldkit",
         "https://1nc0gn30.si",
-        "https://zoth.nullai.tech",
-        "https://zothos.nullai.tech",
-        "https://zothos-lite.nullai.tech",
+        "https://zoth.tech",
+        "https://zoth.tech/os",
+        "https://zoth.tech/lite",
         "https://zoth-civilization.netlify.app",
-        "https://zothnet.nullai.tech",
+        "https://zoth.tech/net",
         "https://x.com/1nc0gn30",
         "https://github.com/NullAITech",
         "https://github.com/1nc0gn30"
@@ -40,8 +40,8 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://zoth.nullai.tech/#website",
-      "url": "https://zoth.nullai.tech",
+      "@id": "https://zoth.tech/#website",
+      "url": "https://zoth.tech",
       "name": "Zoth Studio",
       "publisher": {
         "@id": "https://nullai.tech/#org"
@@ -50,7 +50,7 @@
     {
       "@type": ["WebApplication", "SoftwareApplication"],
       "name": "Zoth Studio v2",
-      "url": "https://zoth.nullai.tech",
+      "url": "https://zoth.tech",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "ZothOS v3.4.0, ZothOS-Lite v1.3, Web, Linux, macOS, Windows",
       "creator": { "@id": "https://nullai.tech/#person" },
@@ -67,7 +67,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "ZothOS v3.4.0",
-      "url": "https://zothos.nullai.tech",
+      "url": "https://zoth.tech/os",
       "applicationCategory": "OperatingSystem",
       "operatingSystem": "Debian 13 KDE Plasma 6 Linux",
       "offers": {
@@ -83,7 +83,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "ZothOS-Lite v1.3",
-      "url": "https://zothos-lite.nullai.tech",
+      "url": "https://zoth.tech/lite",
       "applicationCategory": "OperatingSystem",
       "operatingSystem": "Amnesic Monotone Live USB/ISO Linux (toram)",
       "offers": {
@@ -114,14 +114,14 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://zoth.nullai.tech/#faq",
+      "@id": "https://zoth.tech/#faq",
       "mainEntity": [
         {
           "@type": "Question",
           "name": "What is Zoth Studio v2?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Zoth Studio v2 (https://zoth.nullai.tech) is a local-first AI engineering studio with 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and 45 Studio workstations."
+            "text": "Zoth Studio v2 (https://zoth.tech) is a local-first AI engineering studio with 88 free open-access tools (42 browser, 1 WebGPU, 4 hybrid, 32 local CLI, 9 local daemon across 87 public GitHub repositories) and 45 Studio workstations."
           }
         },
         {
@@ -129,7 +129,7 @@
           "name": "How do ZothOS v3.4.0, ZothOS-Lite v1.3, and Zoth Civilization v3.0 fit into the NullAI ecosystem?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ZothOS v3.4.0 (https://zothos.nullai.tech) is the Debian 13 KDE Plasma 6 workstation OS running 23 loopback daemons. ZothOS-Lite v1.3 (https://zothos-lite.nullai.tech) is the Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers. Zoth Civilization v3.0 (https://zoth-civilization.netlify.app) orchestrates 23 Pantheon Agents with the 22-Key Sanctuary and DeepSeek Flash x Hermes BYOK, alongside ZothNet (https://zothnet.nullai.tech) and FieldKit (https://nullai.tech/fieldkit)."
+            "text": "ZothOS v3.4.0 (https://zoth.tech/os) is the Debian 13 KDE Plasma 6 workstation OS running 23 loopback daemons. ZothOS-Lite v1.3 (https://zoth.tech/lite) is the Amnesic Monotone Live USB/ISO (toram) shipping 58 curated models across 9 providers. Zoth Civilization v3.0 (https://zoth-civilization.netlify.app) orchestrates 23 Pantheon Agents with the 22-Key Sanctuary and DeepSeek Flash x Hermes BYOK, alongside ZothNet (https://zoth.tech/net) and FieldKit (https://nullai.tech/fieldkit)."
           }
         },
         {

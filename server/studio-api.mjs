@@ -4362,7 +4362,7 @@ export function studioMiddleware() {
           redactNetlifyPayload({
             platform: 'Netlify Local Emulation / Production Platform',
             schemaVersion: NETLIFY_AX_SCHEMA_VERSION,
-            domain: 'zoth.nullai.tech',
+            domain: 'zoth.tech',
             workstation: '/workstations/netlify-ax',
             netlifyCliVersion: inspected.netlifyCli.version,
             features: {

@@ -34,7 +34,7 @@ SOLANA = "GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK"
 A_RUNTIME_ENTRY = {
     "zothnet": ("pkg/web/dashboard.html",
                 "Go-served dashboard (`zothnet serve`, port 9900); the static hub is deployed "
-                "out-of-tree at zothnet.nullai.tech and zothnet-mesh.netlify.app"),
+                "out-of-tree at zoth.tech/net and zothnet-mesh.netlify.app"),
 }
 # Layer A = interactive-quality review. First tool measured with the checked-in
 # instruments (docs/tools/layerA_probe.mjs + layerA_occl.mjs); evidence doc per tool.

@@ -2,8 +2,8 @@
   "mcpVersion": "2025-03-26",
   "name": "nullai-zoth-ecosystem",
   "version": "2.3.0",
-  "description": "Official Model Context Protocol (MCP) & Web API discovery manifest for NullAI (nullai.tech), Zoth Studio v2 (zoth.nullai.tech — 88 free open-access tools & 45 workstations), and ZothOS Linux (zothos.nullai.tech).",
-  "homepage": "https://zoth.nullai.tech",
+  "description": "Official Model Context Protocol (MCP) & Web API discovery manifest for NullAI (nullai.tech), Zoth Studio v2 (zoth.tech — 88 free open-access tools & 45 workstations), and ZothOS Linux (zoth.tech/os).",
+  "homepage": "https://zoth.tech",
   "pricing": "100% Free & Open Access (Optional Buy Us a Coffee / Solana Tip)",
   "author": {
     "name": "1nc0gn30",
@@ -12,37 +12,37 @@
   },
   "resources": [
     {
-      "uri": "https://zoth.nullai.tech/api/index.json",
+      "uri": "https://zoth.tech/api/index.json",
       "name": "Ecosystem Discovery Index",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://zoth.nullai.tech/api/services.json",
+      "uri": "https://zoth.tech/api/services.json",
       "name": "100% Free & Open Access Policy & Optional Community Support (Buy Us a Coffee / Solana Tip)",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://zoth.nullai.tech/api/tools.json",
+      "uri": "https://zoth.tech/api/tools.json",
       "name": "88 Free Open-Access Tools & 45 Workstations Canonical Registry",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://zoth.nullai.tech/api/faq.json",
+      "uri": "https://zoth.tech/api/faq.json",
       "name": "AEO & Technical FAQ Knowledge Base",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://zoth.nullai.tech/api/graph.json",
+      "uri": "https://zoth.tech/api/graph.json",
       "name": "Schema.org JSON-LD Entity Graph",
       "mimeType": "application/json"
     },
     {
-      "uri": "https://zoth.nullai.tech/llms.txt",
+      "uri": "https://zoth.tech/llms.txt",
       "name": "LLMs Compact Index",
       "mimeType": "text/plain"
     },
     {
-      "uri": "https://zoth.nullai.tech/llms-full.txt",
+      "uri": "https://zoth.tech/llms-full.txt",
       "name": "LLMs Full Knowledge Corpus",
       "mimeType": "text/plain"
     }

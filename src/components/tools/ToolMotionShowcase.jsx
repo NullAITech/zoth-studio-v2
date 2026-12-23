@@ -609,7 +609,7 @@ export default function ToolMotionShowcase({ tool, onReplayRouteIntro }) {
         end: 15.0,
         kicker: 'SCENE 06 · RESOLVE LOCKUP',
         headline: (tool?.name || 'Zoth Tool').toUpperCase(),
-        sub: `Engineered by 1nc0gn30 • zoth.nullai.tech/tools/${tool?.id || ''}`,
+        sub: `Engineered by 1nc0gn30 • zoth.tech/tools/${tool?.id || ''}`,
       },
     ];
   }, [tool, meta]);
@@ -630,7 +630,7 @@ Scene Breakdown & Exact On-Screen Copy:
 - Scene 3 (0:05.5 - 0:08.5): High-contrast telemetry snap zoom. Text: "${meta.execLabel || (tool?.executionType === 'local_cli' ? `127.0.0.1:${tool?.localPort || 'CLI'} LOOPBACK ENCLAVE` : '100% IN-BROWSER CLIENT ENGINE')}"
 - Scene 4 (0:08.5 - 0:11.5): 3D isometric MCP JSON-RPC dispatch stream. Text: "${meta.mcpLabel || `${(tool?.id || 'tool').replace(/-/g, '_')}_execute`}"
 - Scene 5 (0:11.5 - 0:13.5): Climax gauge rises to 100/100 Sovereign Grade. Text: "ZERO EGRESS. INSTANT ACCESS."
-- Scene 6 (0:13.5 - 0:15.0): Branded resolve lockup. Text: "${tool?.name} — zoth.nullai.tech/tools/${tool?.id}"`;
+- Scene 6 (0:13.5 - 0:15.0): Branded resolve lockup. Text: "${tool?.name} — zoth.tech/tools/${tool?.id}"`;
   }, [tool, meta]);
 
   useEffect(() => {
