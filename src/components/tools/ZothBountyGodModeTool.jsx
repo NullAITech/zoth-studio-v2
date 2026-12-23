@@ -532,7 +532,7 @@ ${remediation.trim() || '_Describe server-side fix and regression test._'}
     {
       label: 'zoth-bounty on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/zoth-bounty',
+      href: 'https://github.com/NullAITech/zoth-bounty',
     },
   ];
 

@@ -686,7 +686,7 @@ export default function ZothBotGodModeTool() {
     {
       label: 'zoth-bot on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/zoth-bot',
+      href: 'https://github.com/NullAITech/zoth-bot',
     },
   ];
 

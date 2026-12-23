@@ -101,9 +101,9 @@ flowchart LR
 | `/voice` | **Voice Call & Likeness Desk** | `:8114` | [`NullAITech/agent-voice-call`](https://github.com/NullAITech/agent-voice-call) | Local Kokoro ONNX neural TTS, full-duplex audio & avatar sync |
 | `/vaelor` | **Vaelor L1 Lattice** | `:8140` | [`NullAITech/zoth-os`](https://github.com/NullAITech/zoth-os) | Feeless account-lattice DAG ledger, PoUW compute & 17 MCP tools |
 | `/consensus` | **Byzantine Quorum Guard** | `:8106` | [`NullAITech/agent-policy-auditor`](https://github.com/NullAITech/agent-policy-auditor) | Proposer/Skeptic/Auditor quorum & OWASP LLM policy verification |
-| `/agora` | **Zoth Civilization v3.0** | `:9393` | [`1nc0gn30/zoth-civilization`](https://github.com/1nc0gn30/zoth-civilization) | Multi-agent autonomous society simulation with Hermes/Flash support |
-| `/tools/zoth-bot-os` | **Zoth Bot OS v2.1.0** | `:8190` | [`1nc0gn30/zoth-bot-os`](https://github.com/1nc0gn30/zoth-bot-os) | Mobile-first PWA, Android APK & desktop multi-agent command deck |
-| `/tools/zoth-autobot` · `/autobot` | **Zoth AutoBot v4.2.0** | `:8192` | [`1nc0gn30/zoth-autobot`](https://github.com/1nc0gn30/zoth-autobot) | Context-window governor, native AGY/Hermes/Muse auto-router, Bot Fleet Studio, Workspace Auto-Harvest, corpus backfill, 60fps showreel & 18 stdio MCP tools |
+| `/agora` | **Zoth Civilization v3.0** | `:9393` | [`1nc0gn30/zoth-civilization`](https://github.com/NullAITech/zoth-civilization) | Multi-agent autonomous society simulation with Hermes/Flash support |
+| `/tools/zoth-bot-os` | **Zoth Bot OS v2.1.0** | `:8190` | [`1nc0gn30/zoth-bot-os`](https://github.com/NullAITech/zoth-bot-os) | Mobile-first PWA, Android APK & desktop multi-agent command deck |
+| `/tools/zoth-autobot` · `/autobot` | **Zoth AutoBot v4.2.0** | `:8192` | [`1nc0gn30/zoth-autobot`](https://github.com/NullAITech/zoth-autobot) | Context-window governor, native AGY/Hermes/Muse auto-router, Bot Fleet Studio, Workspace Auto-Harvest, corpus backfill, 60fps showreel & 18 stdio MCP tools |
 
 ---
 

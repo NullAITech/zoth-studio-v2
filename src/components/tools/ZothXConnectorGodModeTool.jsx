@@ -263,7 +263,7 @@ Here is the exact architecture behind running real browser workbenches alongside
 
 2. Local connectors expose loopback HTTP endpoints (127.0.0.1) plus scriptable CLI flags with --dry-run enabled by default so agents never fire live network writes by accident.
 
-Explore the full open-access studio and source repos at https://zoth.tech/tools and https://github.com/1nc0gn30/zoth-x-connector`;
+Explore the full open-access studio and source repos at https://zoth.tech/tools and https://github.com/NullAITech/zoth-x-connector`;
 
 export default function ZothXConnectorGodModeTool() {
   const theme = useTheme();
@@ -428,7 +428,7 @@ export default function ZothXConnectorGodModeTool() {
     {
       label: 'zoth-x-connector on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/zoth-x-connector',
+      href: 'https://github.com/NullAITech/zoth-x-connector',
     },
   ];
 

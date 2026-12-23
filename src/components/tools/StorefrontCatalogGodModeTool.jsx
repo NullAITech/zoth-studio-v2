@@ -683,7 +683,7 @@ export default function StorefrontCatalogGodModeTool() {
     {
       label: 'storefront-catalog on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/storefront-catalog',
+      href: 'https://github.com/NullAITech/storefront-catalog',
     },
   ];
 

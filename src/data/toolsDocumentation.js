@@ -1255,7 +1255,7 @@ export const toolsDocumentation = {
       }
     },
     quickstart: [
-      'git clone https://github.com/1nc0gn30/robots-txt-auditor.git',
+      'git clone https://github.com/NullAITech/robots-txt-auditor.git',
       'cd robots-txt-auditor && python3 -m http.server 8080'
     ],
     features: [
@@ -3800,7 +3800,7 @@ export const toolsDocumentation = {
           }
       },
       "quickstart": [
-          "git clone https://github.com/1nc0gn30/zoth-x-connector.git",
+          "git clone https://github.com/NullAITech/zoth-x-connector.git",
           "cd zoth-x-connector && node server.mjs",
           "zoth-x-connector --status --json"
       ],
@@ -3869,7 +3869,7 @@ export const toolsDocumentation = {
           }
       },
       "quickstart": [
-          "git clone https://github.com/1nc0gn30/zoth-obsidian-tracker.git",
+          "git clone https://github.com/NullAITech/zoth-obsidian-tracker.git",
           "cd zoth-obsidian-tracker && python3 server.py",
           "zoth-obsidian-tracker --status  # or: zoth-obsidian-tracker-tui | zoth-obsidian-tracker --pillars"
       ],

@@ -680,7 +680,7 @@ export default function ZothAutoBotGodModeTool() {
     { label: 'Showcase ↗', icon: <MovieFilterIcon fontSize="small" />, onClick: () => navigate('/autobot') },
     { label: 'Re-Probe :8192', icon: <RefreshIcon fontSize="small" />, onClick: refresh, disabled: loading },
     { label: 'Open Standalone Deck', icon: <OpenInNewIcon fontSize="small" />, href: BASE, target: '_blank' },
-    { label: 'GitHub Repo', icon: <GitHubIcon fontSize="small" />, href: 'https://github.com/1nc0gn30/zoth-autobot', target: '_blank' },
+    { label: 'GitHub Repo', icon: <GitHubIcon fontSize="small" />, href: 'https://github.com/NullAITech/zoth-autobot', target: '_blank' },
   ];
 
   const leftPane = (

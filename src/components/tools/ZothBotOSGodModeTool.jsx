@@ -218,7 +218,7 @@ export default function ZothBotOSGodModeTool() {
       case 'tailscale':
         return `tailscale serve --bg --https=${sanitizedPort} http://127.0.0.1:${sanitizedPort}\ntailscale serve status`;
       case 'install':
-        return `git clone https://github.com/1nc0gn30/zoth-bot-os.git\ncd zoth-bot-os\npython3 server.py --port ${sanitizedPort}`;
+        return `git clone https://github.com/NullAITech/zoth-bot-os.git\ncd zoth-bot-os\npython3 server.py --port ${sanitizedPort}`;
       case 'status':
       default:
         return `zoth-bot-os status && zoth-bot-os version && zoth-bot-os threads && zoth-bot-os jobs`;
@@ -323,7 +323,7 @@ export default function ZothBotOSGodModeTool() {
           {
             label: 'Get zoth-bot-os on GitHub',
             icon: <GitHubIcon fontSize="small" />,
-            href: 'https://github.com/1nc0gn30/zoth-bot-os',
+            href: 'https://github.com/NullAITech/zoth-bot-os',
             primary: true,
           },
         ]),
@@ -634,7 +634,7 @@ export default function ZothBotOSGodModeTool() {
               size="small"
               variant="outlined"
               startIcon={<TerminalIcon fontSize="small" />}
-              onClick={() => copy('git clone https://github.com/1nc0gn30/zoth-bot-os.git && cd zoth-bot-os && python3 server.py --port 8190', 'quick-run')}
+              onClick={() => copy('git clone https://github.com/NullAITech/zoth-bot-os.git && cd zoth-bot-os && python3 server.py --port 8190', 'quick-run')}
               sx={{ minHeight: 38, fontFamily: MONO, fontSize: '0.72rem', textTransform: 'none' }}
             >
               {copied === 'quick-run' ? 'Copied Quickstart' : 'Copy Local Install One-Liner'}

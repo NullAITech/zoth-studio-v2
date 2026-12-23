@@ -687,7 +687,7 @@ console.log(JSON.stringify(data, null, 2));`;
     {
       label: 'shopify-connector on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/shopify-connector',
+      href: 'https://github.com/NullAITech/shopify-connector',
     },
   ];
 

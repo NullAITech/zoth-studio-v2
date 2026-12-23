@@ -456,8 +456,8 @@ export default function AutoBotShowcasePage() {
       subtitle="Zoth AutoBot v4.3.0 runs as a zero-dependency local Python loopback daemon on 127.0.0.1:8192 watching Antigravity (AGY), multi-profile Hermes Agent, and Meta Muse Code sessions in real time. Its 5-axis equilibrium governor blocks Q&A noise and broad sweeps while distilling focused sprints and >= 68% pre-compaction contexts into specialist bots managed through Bot Fleet Studio, Auto-Router, Full-History Corpus Backfill, OpenAPI 3.1 (/api/openapi.json · 56 routes), 10/10 Doctor diagnostics, and 18 Annotated MCP Tools."
       toolRoute="/tools/zoth-autobot"
       toolLabel="Open AutoBot Workstation"
-      cloneCommand="git clone https://github.com/1nc0gn30/zoth-autobot.git && cd zoth-autobot && zoth-autobot serve"
-      repoUrl="https://github.com/1nc0gn30/zoth-autobot"
+      cloneCommand="git clone https://github.com/NullAITech/zoth-autobot.git && cd zoth-autobot && zoth-autobot serve"
+      repoUrl="https://github.com/NullAITech/zoth-autobot"
       repoLabel="Get Zoth AutoBot Repo"
       showSupportStrip={true}
       overviewTitle="Zero Over-Bot / Zero Under-Bot Equilibrium"

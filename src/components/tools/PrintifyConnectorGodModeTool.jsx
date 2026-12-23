@@ -541,7 +541,7 @@ printify-connector draft --shop ${cleanShopId} --file printify-product.json`,
     {
       label: 'printify-connector on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/printify-connector',
+      href: 'https://github.com/NullAITech/printify-connector',
     },
   ];
 

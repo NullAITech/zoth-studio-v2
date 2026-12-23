@@ -95,7 +95,7 @@ npm CLI: https://www.npmjs.com/package/@nullaitech/zoth
 - **Zoth Studio v2 (88 Free Open-Access Tools, 45 Workstations, 87 Public GitHub Repos)**: https://zoth.tech | https://github.com/NullAITech/zoth-studio-v2
 - **ZothOS v3.4.0 (Debian 13 + KDE Plasma 6 AI Workstation OS, 23 Daemons)**: https://zoth.tech/os | https://github.com/NullAITech/zoth-os
 - **ZothOS-Lite v1.3 (Amnesic Monotone Live USB/ISO, 56 Curated Models / 8 Providers, `toram`)**: https://zoth.tech/lite | https://github.com/NullAITech/zothos-lite
-- **Zoth Civilization v3.0 (23 Pantheon Agents, 22-Key Sanctuary, DeepSeek Flash × Hermes BYOK)**: https://zoth-civilization.netlify.app | https://github.com/1nc0gn30/zoth-civilization
+- **Zoth Civilization v3.0 (23 Pantheon Agents, 22-Key Sanctuary, DeepSeek Flash × Hermes BYOK)**: https://zoth-civilization.netlify.app | https://github.com/NullAITech/zoth-civilization
 - **ZothNet (Zero-Cloud Encrypted Mesh Network)**: https://zoth.tech/net | https://zoth.tech/tools/zothnet
 - **FieldKit (NullAI Tactical Operator Utilities)**: https://nullai.tech/fieldkit
 - **NullAI Platform**: https://nullai.tech | https://github.com/1nc0gn30/nullai2026

@@ -488,7 +488,7 @@ ${checklistMd}
     {
       label: 'producthunt-connector on GitHub',
       icon: <GitHubIcon fontSize="small" />,
-      href: 'https://github.com/1nc0gn30/producthunt-connector',
+      href: 'https://github.com/NullAITech/producthunt-connector',
     },
   ];
 

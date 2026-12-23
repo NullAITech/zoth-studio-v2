@@ -10,8 +10,8 @@ export default function AgoraPage() {
       title="Structured Multi-Agent"
       accentWord="Dialectics."
       subtitle="The Agora is our structured adversarial debate protocol where proponent, skeptic, and arbiter agents cross-examine architectural proposals before a single line of code is written. Clone Zoth Civilization or Zoth Studio v2 to run live multi-model dialectic sessions against your own local inference endpoints."
-      cloneCommand="git clone https://github.com/1nc0gn30/zoth-civilization.git && cd zoth-civilization"
-      repoUrl="https://github.com/1nc0gn30/zoth-civilization"
+      cloneCommand="git clone https://github.com/NullAITech/zoth-civilization.git && cd zoth-civilization"
+      repoUrl="https://github.com/NullAITech/zoth-civilization"
       repoLabel="Get Zoth Civilization Repo"
       docsRoute="/consensus"
       docsLabel="Byzantine Consensus Specs"
@@ -47,7 +47,7 @@ export default function AgoraPage() {
       ]}
       quickstartLines={[
         '# Clone Zoth Civilization to run multi-agent Agora sessions locally',
-        'git clone https://github.com/1nc0gn30/zoth-civilization.git',
+        'git clone https://github.com/NullAITech/zoth-civilization.git',
         'cd zoth-civilization && npm install',
         'npm run dev',
       ]}
