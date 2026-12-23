@@ -44,7 +44,7 @@ const LOOPBACK_CSP = [
   "media-src 'self' data: blob:",
   "worker-src 'self' blob:",
   "frame-src 'self' http://127.0.0.1:* http://localhost:*",
-  "frame-ancestors 'self' https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*",
+  "frame-ancestors 'self' https://zoth.tech https://zoth.nullai.tech https://*.nullai.tech http://127.0.0.1:* http://localhost:*",
   "connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:*",
   "object-src 'none'",
   "base-uri 'self'",
@@ -56,6 +56,17 @@ const server = http.createServer((req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Content-Security-Policy', LOOPBACK_CSP);
+  const reqPath = (req.url || '/').split('?')[0];
+  if ((reqPath === '/health' || reqPath === '/api/health') && (req.method === 'GET' || req.method === 'HEAD')) {
+    const payload = JSON.stringify({ ok: true, service: 'zoth-studio-v2', port: PORT });
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Content-Length': Buffer.byteLength(payload),
+    });
+    res.end(req.method === 'HEAD' ? undefined : payload);
+    return;
+  }
   boltProxyMiddleware(req, res, () => api(req, res, () => {
     const cleanPath = (req.url || '/').split('?')[0];
     if (cleanPath.startsWith('/api/')) {
