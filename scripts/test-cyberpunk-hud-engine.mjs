@@ -89,7 +89,7 @@ test('redactHomePaths & buildCyberpunkHudSnapshot redact /home/<user> and produc
   const fakeHome = '/home/operator/NullAITech/zoth-studio-v2';
   const cleaned = redactHomePaths(`Log path ${fakeHome} and file:///home/operator/.config`);
   assert.ok(!cleaned.includes('/home/operator'), 'Must redact /home/operator');
-  assert.ok(cleaned.includes('/opt/zoth-studio-v2'));
+  assert.ok(cleaned.includes('~/NullAITech/zoth-studio-v2'));
   assert.ok(cleaned.includes('~/.config'));
 
   const snap = buildCyberpunkHudSnapshot({

@@ -74,7 +74,7 @@ test('sanitizeChronicleText redacts host home paths (including file:// URIs), co
   assert.ok(!clean.includes('/Users/bob/'), 'Must redact /Users/bob/');
   assert.ok(!clean.includes('\x00'), 'Must strip NUL bytes');
   assert.ok(!clean.includes(synthToken), 'Must redact API keys');
-  assert.ok(clean.includes('/opt/zoth-studio-v2'));
+  assert.ok(clean.includes('~/NullAITech/zoth-studio-v2'));
   assert.ok(clean.includes('[REDACTED_SECRET]'));
 });
 

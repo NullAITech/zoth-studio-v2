@@ -399,9 +399,16 @@ function resolveToolRootDir(id, repo) {
     repo ? `ai-${repo}` : '',
     repo ? `${repo}-ai` : '',
   ].filter(Boolean);
+  const searchBases = [...new Set([
+    path.dirname(STUDIO_ROOT),
+    path.join(HOME_DIR, 'NullAITech'),
+    NULLAITECH_ROOT,
+    path.join(NULLAITECH_ROOT, 'ecosystem'),
+    '/opt',
+  ])];
   for (const name of candidates) {
     if (!/^[a-zA-Z0-9._-]+$/.test(name)) continue;
-    for (const base of [NULLAITECH_ROOT, '/opt']) {
+    for (const base of searchBases) {
       const dir = path.join(base, name);
       if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
         return dir;

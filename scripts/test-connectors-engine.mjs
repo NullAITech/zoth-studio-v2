@@ -160,7 +160,7 @@ test('sanitizeConnectorText, sanitizeConnectorPayload & redactMcpServerConfig sc
   });
   assert.equal(payload.apiKey, '[REDACTED_SECRET]');
   assert.equal(payload.envKeyVar, 'ZOTH_API_KEY');
-  assert.equal(payload.nestedPath, '/opt');
+  assert.equal(payload.nestedPath, '~/NullAITech');
 });
 
 test('Config generators emit valid MCP JSON, OpenAI .env, Hermes YAML, and Codex TOML strictly with ${ENV_VAR} placeholders', () => {

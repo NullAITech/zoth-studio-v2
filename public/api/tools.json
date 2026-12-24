@@ -12,7 +12,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/zoth-memory-vault/",
       "version": "1.0.0",
-      "pull": "zoth-memory-vault --help  # or: git clone https://github.com/1nc0gn30/zoth-memory-vault.git",
+      "pull": "zoth-memory-vault --help  # or: git clone https://github.com/NullAITech/zoth-memory-vault.git",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -32,7 +32,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/pixel-cast/",
       "version": "1.0.0",
-      "pull": "pixel-cast --help  # or: git clone https://github.com/1nc0gn30/pixel-cast.git",
+      "pull": "pixel-cast --help  # or: git clone https://github.com/NullAITech/pixel-cast.git",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -52,7 +52,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/aether-observatory/",
       "version": "2.0.0",
-      "pull": "aether-observatory --help  # or: git clone https://github.com/1nc0gn30/aether-observatory.git",
+      "pull": "aether-observatory --help  # or: git clone https://github.com/NullAITech/aether-observatory.git",
       "execution_type": "local_cli",
       "runtimes": [
         "node",
@@ -68,11 +68,11 @@
       "name": "Adytum Planner",
       "description": "Adytum Planner \u2014 22-Key Hermetic AI Workbench: BOTA contemplation deck, offline AI-Chemistry lessons, and negation-aware 15-rule architectural spec gatekeeper.",
       "category": "Planning",
-      "github": "https://github.com/1nc0gn30/adytum-alchemist-ai-workflow",
+      "github": "https://github.com/NullAITech/adytum-alchemist-ai-workflow",
       "published": true,
       "studio_url": "https://zoth.tech/tools/adytum-alchemist-ai-workflow/",
       "version": "2.4.0",
-      "pull": "adytum --help  # or: git clone https://github.com/1nc0gn30/adytum-alchemist-ai-workflow.git",
+      "pull": "adytum --help  # or: git clone https://github.com/NullAITech/adytum-alchemist-ai-workflow.git",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -172,7 +172,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/vector-search-engine/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/vector-search-engine.git && cd vector-search-engine && python3 -m http.server 8121 --directory public",
+      "pull": "git clone https://github.com/NullAITech/vector-search-engine.git && cd vector-search-engine && python3 -m http.server 8121 --directory public",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -192,7 +192,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/deepsearch-research-agent/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/deepsearch-research-agent.git && cd deepsearch-research-agent && python3 server.py --host 127.0.0.1 --port 8122",
+      "pull": "git clone https://github.com/NullAITech/deepsearch-research-agent.git && cd deepsearch-research-agent && python3 server.py --host 127.0.0.1 --port 8122",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -212,7 +212,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/promptmaster-studio/",
       "version": "3.2.0",
-      "pull": "git clone https://github.com/1nc0gn30/promptmaster-studio.git && cd promptmaster-studio && python3 -m http.server 8123 --directory public",
+      "pull": "git clone https://github.com/NullAITech/promptmaster-studio.git && cd promptmaster-studio && python3 -m http.server 8123 --directory public",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -252,7 +252,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/envguard-secrets-vault/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/envguard-secrets-vault.git && cd envguard-secrets-vault && python3 server.py",
+      "pull": "git clone https://github.com/NullAITech/envguard-secrets-vault.git && cd envguard-secrets-vault && python3 server.py",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -273,7 +273,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/jwt-inspector-guard/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/jwt-inspector-guard.git && cd jwt-inspector-guard && python3 server.py",
+      "pull": "git clone https://github.com/NullAITech/jwt-inspector-guard.git && cd jwt-inspector-guard && python3 server.py",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -294,7 +294,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/payload-entropy-studio/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/payload-entropy-studio.git && cd payload-entropy-studio && python3 -m http.server 8080 --directory public",
+      "pull": "git clone https://github.com/NullAITech/payload-entropy-studio.git && cd payload-entropy-studio && python3 -m http.server 8080 --directory public",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -314,7 +314,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/web-security-guard/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/web-security-guard.git && cd web-security-guard && python3 -m http.server 8125 --directory public",
+      "pull": "git clone https://github.com/NullAITech/web-security-guard.git && cd web-security-guard && python3 -m http.server 8125 --directory public",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -334,7 +334,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/polyglot-framework-exporter/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/polyglot-framework-exporter.git && cd polyglot-framework-exporter && python3 -m http.server 8126 --directory public",
+      "pull": "git clone https://github.com/NullAITech/polyglot-framework-exporter.git && cd polyglot-framework-exporter && python3 -m http.server 8126 --directory public",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -354,7 +354,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/aeo-graph-engine/",
       "version": "2.2.0",
-      "pull": "git clone https://github.com/1nc0gn30/aeo-graph-engine.git && cd aeo-graph-engine && python3 server.py --port 8127",
+      "pull": "git clone https://github.com/NullAITech/aeo-graph-engine.git && cd aeo-graph-engine && python3 server.py --port 8127",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -374,7 +374,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/cwv-speed-engine/",
       "version": "2.8.0",
-      "pull": "git clone https://github.com/1nc0gn30/cwv-speed-engine.git && cd cwv-speed-engine && python3 server.py --port 8128",
+      "pull": "git clone https://github.com/NullAITech/cwv-speed-engine.git && cd cwv-speed-engine && python3 server.py --port 8128",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -394,7 +394,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/vision-gesture-control/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/vision-gesture-control.git && cd vision-gesture-control && python3 server.py --port 8089",
+      "pull": "git clone https://github.com/NullAITech/vision-gesture-control.git && cd vision-gesture-control && python3 server.py --port 8089",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -433,7 +433,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/subsweep-lead-scanner/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/subsweep-lead-scanner.git && cd subsweep-lead-scanner && python3 server.py --port 8090",
+      "pull": "git clone https://github.com/NullAITech/subsweep-lead-scanner.git && cd subsweep-lead-scanner && python3 server.py --port 8090",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -453,7 +453,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/omnipost-social-engine/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/omnipost-social-engine.git && cd omnipost-social-engine && python3 server.py --port 8091",
+      "pull": "git clone https://github.com/NullAITech/omnipost-social-engine.git && cd omnipost-social-engine && python3 server.py --port 8091",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -473,7 +473,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/cron-rhythm-studio/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/cron-rhythm-studio.git && cd cron-rhythm-studio && python3 server.py --port 5174",
+      "pull": "git clone https://github.com/NullAITech/cron-rhythm-studio.git && cd cron-rhythm-studio && python3 server.py --port 5174",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -493,7 +493,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/certpath-roadmap-studio/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/certpath-roadmap-studio.git && cd certpath-roadmap-studio && PYTHONPATH=src python3 -m certpath_roadmap_studio.cli serve --host 127.0.0.1 --port 8093 --no-browser",
+      "pull": "git clone https://github.com/NullAITech/certpath-roadmap-studio.git && cd certpath-roadmap-studio && PYTHONPATH=src python3 -m certpath_roadmap_studio.cli serve --host 127.0.0.1 --port 8093 --no-browser",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -513,7 +513,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/pwa-manifest-builder/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/pwa-manifest-builder.git && cd pwa-manifest-builder && python3 server.py --port 8100",
+      "pull": "git clone https://github.com/NullAITech/pwa-manifest-builder.git && cd pwa-manifest-builder && python3 server.py --port 8100",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -533,7 +533,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/regex-droid-builder/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/regex-droid-builder.git && cd regex-droid-builder && python3 server.py --port 8101",
+      "pull": "git clone https://github.com/NullAITech/regex-droid-builder.git && cd regex-droid-builder && python3 server.py --port 8101",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -553,7 +553,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/schema-illustrator-studio/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/schema-illustrator-studio.git && cd schema-illustrator-studio && python3 server.py --port 8099",
+      "pull": "git clone https://github.com/NullAITech/schema-illustrator-studio.git && cd schema-illustrator-studio && python3 server.py --port 8099",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -795,7 +795,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/agent-flight-recorder/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-flight-recorder.git && cd agent-flight-recorder && python3 server.py --port 8104  # or: agent-flight-recorder serve",
+      "pull": "git clone https://github.com/NullAITech/agent-flight-recorder.git && cd agent-flight-recorder && python3 server.py --port 8104  # or: agent-flight-recorder serve",
       "execution_type": "local-daemon",
       "runtimes": [
         "local-daemon",
@@ -815,7 +815,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/agent-capsule-jail/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-capsule-jail.git && cd agent-capsule-jail && python3 server.py --port 8105  # or: agent-capsule-jail serve",
+      "pull": "git clone https://github.com/NullAITech/agent-capsule-jail.git && cd agent-capsule-jail && python3 server.py --port 8105  # or: agent-capsule-jail serve",
       "execution_type": "local-daemon",
       "runtimes": [
         "local-daemon",
@@ -834,7 +834,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/agent-policy-auditor/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-policy-auditor.git && cd agent-policy-auditor && python3 server.py --port 8106  # or: agent-policy-auditor serve",
+      "pull": "git clone https://github.com/NullAITech/agent-policy-auditor.git && cd agent-policy-auditor && python3 server.py --port 8106  # or: agent-policy-auditor serve",
       "execution_type": "local-daemon",
       "runtimes": [
         "local-daemon",
@@ -853,7 +853,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/etsy-pod-forge/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/etsy-pod-forge.git && cd etsy-pod-forge && python3 server.py --port 8107  # or: etsy-pod-forge serve --port 8107",
+      "pull": "git clone https://github.com/NullAITech/etsy-pod-forge.git && cd etsy-pod-forge && python3 server.py --port 8107  # or: etsy-pod-forge serve --port 8107",
       "execution_type": "browser",
       "runtimes": [
         "local-daemon",
@@ -873,7 +873,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/etsy-connector/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/etsy-connector.git && cd etsy-connector && python3 server.py --host 127.0.0.1 --port 8108  # or: etsy-connector --status",
+      "pull": "git clone https://github.com/NullAITech/etsy-connector.git && cd etsy-connector && python3 server.py --host 127.0.0.1 --port 8108  # or: etsy-connector --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -893,7 +893,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/mcp-lens/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/mcp-lens.git && cd mcp-lens && python3 server.py --port 8109  # or: mcp-lens --status",
+      "pull": "git clone https://github.com/NullAITech/mcp-lens.git && cd mcp-lens && python3 server.py --port 8109  # or: mcp-lens --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -913,7 +913,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/agent-budget-sentinel/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-budget-sentinel.git && cd agent-budget-sentinel && python3 server.py --web-port 8110 --proxy-port 8111  # or: agent-budget --status",
+      "pull": "git clone https://github.com/NullAITech/agent-budget-sentinel.git && cd agent-budget-sentinel && python3 server.py --web-port 8110 --proxy-port 8111  # or: agent-budget --status",
       "execution_type": "hybrid",
       "runtimes": [
         "python",
@@ -933,7 +933,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/agent-gods-eye/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-gods-eye.git && cd agent-gods-eye && python3 server.py --port 8112  # or: agent-gods-eye serve",
+      "pull": "git clone https://github.com/NullAITech/agent-gods-eye.git && cd agent-gods-eye && python3 server.py --port 8112  # or: agent-gods-eye serve",
       "execution_type": "local-daemon",
       "runtimes": [
         "local-daemon",
@@ -992,7 +992,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/gelato-connector/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/gelato-connector.git && cd gelato-connector && python3 server.py --host 127.0.0.1 --port 8116  # or: gelato-connector status",
+      "pull": "git clone https://github.com/NullAITech/gelato-connector.git && cd gelato-connector && python3 server.py --host 127.0.0.1 --port 8116  # or: gelato-connector status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1012,7 +1012,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/agent-voice-call/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/agent-voice-call.git && cd agent-voice-call && python3 server.py --port 8114  # or: agent-voice-call status",
+      "pull": "git clone https://github.com/NullAITech/agent-voice-call.git && cd agent-voice-call && python3 server.py --port 8114  # or: agent-voice-call status",
       "execution_type": "local-daemon",
       "runtimes": [
         "local-daemon",
@@ -1032,7 +1032,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/pod-smart-router/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/pod-smart-router.git && cd pod-smart-router && python3 server.py --port 8117  # or: pod-smart-router status",
+      "pull": "git clone https://github.com/NullAITech/pod-smart-router.git && cd pod-smart-router && python3 server.py --port 8117  # or: pod-smart-router status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1052,7 +1052,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/digital-asset-forge/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/digital-asset-forge.git && cd digital-asset-forge && python3 server.py --port 8118  # or: digital-asset-forge status",
+      "pull": "git clone https://github.com/NullAITech/digital-asset-forge.git && cd digital-asset-forge && python3 server.py --port 8118  # or: digital-asset-forge status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1068,11 +1068,11 @@
       "name": "POD Mockup Forge",
       "description": "Autonomous photorealistic mockup studio with 60fps Lumen Matrix, fabric ink blending, and Etsy 2026 photo standards compliance auditor.",
       "category": "Commerce & MCP",
-      "github": "https://github.com/1nc0gn30/pod-mockup-forge",
+      "github": "https://github.com/NullAITech/pod-mockup-forge",
       "published": true,
       "studio_url": "https://zoth.tech/tools/pod-mockup-forge/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/pod-mockup-forge.git && cd pod-mockup-forge && python3 server.py --port 8119  # or: pod-mockup-forge status",
+      "pull": "git clone https://github.com/NullAITech/pod-mockup-forge.git && cd pod-mockup-forge && python3 server.py --port 8119  # or: pod-mockup-forge status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1092,7 +1092,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/pod-margin-sentinel/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/pod-margin-sentinel.git && cd pod-margin-sentinel && python3 server.py --port 8120  # or: pod-margin-sentinel status",
+      "pull": "git clone https://github.com/NullAITech/pod-margin-sentinel.git && cd pod-margin-sentinel && python3 server.py --port 8120  # or: pod-margin-sentinel status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1134,7 +1134,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/cyber-turtle-studio/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/cyber-turtle-studio.git && cd cyber-turtle-studio && python3 server.py --port 8129  # or: cyber-turtle-studio --status",
+      "pull": "git clone https://github.com/NullAITech/cyber-turtle-studio.git && cd cyber-turtle-studio && python3 server.py --port 8129  # or: cyber-turtle-studio --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1154,7 +1154,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/datamosh-glitch-studio/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/datamosh-glitch-studio.git && cd datamosh-glitch-studio && python3 server.py --port 8081  # or: datamosh-glitch-studio --status",
+      "pull": "git clone https://github.com/NullAITech/datamosh-glitch-studio.git && cd datamosh-glitch-studio && python3 server.py --port 8081  # or: datamosh-glitch-studio --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1174,7 +1174,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/nexus-3d-scene-studio/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/nexus-3d-scene-studio.git && cd nexus-3d-scene-studio && python3 -m nexus_3d_scene_studio.cli serve --port 8082  # or: nexus-3d-scene-studio --status",
+      "pull": "git clone https://github.com/NullAITech/nexus-3d-scene-studio.git && cd nexus-3d-scene-studio && python3 -m nexus_3d_scene_studio.cli serve --port 8082  # or: nexus-3d-scene-studio --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1194,7 +1194,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/ufo-sacred-geometry/",
       "version": "2.5.0",
-      "pull": "git clone https://github.com/1nc0gn30/ufo-sacred-geometry.git && cd ufo-sacred-geometry && python3 -m ufo_sacred_geometry.cli serve --port 8083  # or: ufo-sacred-geometry --status",
+      "pull": "git clone https://github.com/NullAITech/ufo-sacred-geometry.git && cd ufo-sacred-geometry && python3 -m ufo_sacred_geometry.cli serve --port 8083  # or: ufo-sacred-geometry --status",
       "execution_type": "browser",
       "runtimes": [
         "browser",
@@ -1214,7 +1214,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/likeness-desk/",
       "version": "2.6.0",
-      "pull": "git clone https://github.com/1nc0gn30/likeness-desk.git && cd likeness-desk && LIKENESS_LAZY_GPU=1 node server.js  # or: likeness-desk --status",
+      "pull": "git clone https://github.com/NullAITech/likeness-desk.git && cd likeness-desk && LIKENESS_LAZY_GPU=1 node server.js  # or: likeness-desk --status",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1613,7 +1613,7 @@
       "name": "CreatorPlaybooks",
       "description": "Curated reading lists, tactical playbooks, and business mental models from top creators and operators with zero-tracking client-side search on :5185.",
       "category": "Education & Growth",
-      "github": "https://github.com/1nc0gn30/creatorplaybooks",
+      "github": "https://github.com/NullAITech/creatorplaybooks",
       "live_url": "https://creatorplaybooks.netlify.app",
       "published": true,
       "studio_url": "https://zoth.tech/tools/creatorplaybooks/",
@@ -1680,7 +1680,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/zoth-egregore/",
       "version": "0.1.0-beta",
-      "pull": "git clone https://github.com/1nc0gn30/zoth-egregore.git && cd zoth-egregore && pip install -e . && zoth-egregore serve --port 8147",
+      "pull": "git clone https://github.com/NullAITech/zoth-egregore.git && cd zoth-egregore && pip install -e . && zoth-egregore serve --port 8147",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1742,7 +1742,7 @@
       "published": true,
       "studio_url": "https://zoth.tech/tools/zoth-comfy-foundry/",
       "version": "1.2.0",
-      "pull": "zoth-comfy --help  # or: git clone https://github.com/1nc0gn30/zoth-comfy-foundry.git",
+      "pull": "zoth-comfy --help  # or: git clone https://github.com/NullAITech/zoth-comfy-foundry.git",
       "execution_type": "local_cli",
       "runtimes": [
         "python",
@@ -1758,7 +1758,7 @@
       "name": "Zoth Red/Blue Arena",
       "description": "Zoth Red/Blue Team Wing (:8162) uniting a zero-upload browser-local PE32/PE32+ & ELF32/ELF64 Binary Dissector (Shannon entropy, mitigations, strings, CAPA-style ATT&CK capabilities), live Sigma YAML & YARA Detection Forge (Splunk SPL, Elastic KQL, Wazuh XML, SQL transpiler + byte-offset scanner), PCAP/PCAPNG & Zeek Flow/Beacon Analyzer (RITA beacon scoring, DNS tunneling entropy, TLS ClientHello MD5 JA3, Sigma/Suricata rule synthesis), interactive 10x30 MITRE ATT&CK Coverage Matrix with Navigator v4.5 JSON export, loopback ZothOS sensor telemetry, and 7-tool stdio MCP server.",
       "category": "Security & Network",
-      "github": "https://github.com/1nc0gn30/zoth-redblue-arena",
+      "github": "https://github.com/NullAITech/zoth-redblue-arena",
       "published": true,
       "studio_url": "https://zoth.tech/tools/zoth-redblue-arena/",
       "version": "1.1.0",

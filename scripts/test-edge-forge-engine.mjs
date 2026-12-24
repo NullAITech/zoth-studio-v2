@@ -170,7 +170,7 @@ test('redactHomePaths, buildHostToolchainSnapshot, and sanitized JSON/MD/CSV exp
   const fakeHome = '/home/operator/NullAITech/zoth-studio-v2';
   const redacted = redactHomePaths(`Binary at ${fakeHome}/bin and file:///home/operator/.cargo/bin/rustc`);
   assert.ok(!redacted.includes('/home/operator'));
-  assert.ok(redacted.includes('/opt/zoth-studio-v2/bin'));
+  assert.ok(redacted.includes('~/NullAITech/zoth-studio-v2/bin'));
   assert.ok(redacted.includes('~/.cargo/bin/rustc'));
 
   const snap = buildHostToolchainSnapshot({
